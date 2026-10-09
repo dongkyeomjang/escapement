@@ -1,0 +1,5345 @@
+{
+ "inputs": {
+  "n": 24,
+  "c_long_ms_per_token": 0.00021077919439089056,
+  "gamma_ms_per_token2": 6.618300194105586e-06,
+  "d_result_sha256": "c7c55fbc2cd950f81e5f07f6f8dfee23c7807f2f10d5e1d7237687513a0b5719",
+  "L_PRICE": 128,
+  "long_segment": 512,
+  "gpu_long_base_blocks": 3617,
+  "gpu_long_kv_blocks": 4379,
+  "gpu_cost_sha256": "1bbfcd6f560aca4f43c803ef527c996802d77184366c2044dad2dfc108e58e5e",
+  "gpu_mt_sim_sha256": "31c237ac5c6a99c06ce7cdb818c943f47996f836bd3a7a18a8025b1f7cd4a781",
+  "gpu_mt_sim_qL_sha256": "2d5f025411f44ac1eee5cb0737622a592cdb6a86abb97c8049430946336db2a0",
+  "regression_gamma0_equal": true,
+  "python": "3.12.13 (main, Jun 11 2026, 04:03:26) [Clang 22.1.3 ]"
+ },
+ "plans": [
+  {
+   "plan_id": "g11c-n24-r0",
+   "rep": 0,
+   "seed": 20265200,
+   "cycle_s": 7.539,
+   "SHORT_TOOL": {
+    "file": "g11c-n24-r0-short.json",
+    "content_sha256": "810a5251fe7fd459bc0d4653d57b1bb9f6bcdb7f39ad0fc4eb049cece92d7550",
+    "file_sha256": "813b8bb70b9778b50090965d16d17a579f71e64253bef4ac98d3c3f09a473dc1",
+    "max_context": 3192,
+    "preemption_blocks_needed": 1601
+   },
+   "LONG_TOOL": {
+    "file": "g11c-n24-r0-long.json",
+    "content_sha256": "fab3f2048fc8b96c690dc137694d929d63c1f8cfc298469239db9868773bcfa6",
+    "file_sha256": "f3759a004f04ed6a11f6b59b94913fe54a7ab633ecb754ba575388d063a51078",
+    "max_context": 6720,
+    "preemption_blocks_needed": 3361
+   }
+  },
+  {
+   "plan_id": "g11c-n24-r1",
+   "rep": 1,
+   "seed": 20265201,
+   "cycle_s": 7.668,
+   "SHORT_TOOL": {
+    "file": "g11c-n24-r1-short.json",
+    "content_sha256": "d026bff8cc65818ad069f82c7b03129ed7cc5d6c9a0712832d726d4d742f008d",
+    "file_sha256": "2395018d4e0801ebfff67236283ee8e668bd22c6d36593b7e68843ede3f70aa0",
+    "max_context": 3225,
+    "preemption_blocks_needed": 1617
+   },
+   "LONG_TOOL": {
+    "file": "g11c-n24-r1-long.json",
+    "content_sha256": "6766be7b9919c4a012df516c725f8cf0c9a4bec311c5cbe32facac6f5d12a7d4",
+    "file_sha256": "5b7560d8c126bf666a582d59a3315c22a1b17c0a6d7bbceecf6561eecd144f6d",
+    "max_context": 6753,
+    "preemption_blocks_needed": 3385
+   }
+  },
+  {
+   "plan_id": "g11c-n24-r2",
+   "rep": 2,
+   "seed": 20265202,
+   "cycle_s": 7.798,
+   "SHORT_TOOL": {
+    "file": "g11c-n24-r2-short.json",
+    "content_sha256": "2b7ad41e482bf3cb3439b50b491a9f7feb1e2793ed6d50e80cc097615ee9d32b",
+    "file_sha256": "97b5d3e951493fd57fb36601ef4159655b59531e1b239e2afa818f10845a27f6",
+    "max_context": 3272,
+    "preemption_blocks_needed": 1641
+   },
+   "LONG_TOOL": {
+    "file": "g11c-n24-r2-long.json",
+    "content_sha256": "6ff1ec8ce9fef6d8beab42f52c4d109b08c6032bd280022acb42a5bea28658cc",
+    "file_sha256": "7b83220742f0525809f4beabda4892e4d3b50f57bdbb1c74320140bd0ffc0aa1",
+    "max_context": 6800,
+    "preemption_blocks_needed": 3401
+   }
+  },
+  {
+   "plan_id": "g11c-n24-r3",
+   "rep": 3,
+   "seed": 20265203,
+   "cycle_s": 7.639,
+   "SHORT_TOOL": {
+    "file": "g11c-n24-r3-short.json",
+    "content_sha256": "c33fb16fd59549481c7eaed449fffda31d2a03ea6a88476f816edb141d0e5f54",
+    "file_sha256": "a352e8238175f3a9ac1445d1fb94efb63c21913a9b07a94d20b0b03fb6a3eeb0",
+    "max_context": 3145,
+    "preemption_blocks_needed": 1577
+   },
+   "LONG_TOOL": {
+    "file": "g11c-n24-r3-long.json",
+    "content_sha256": "02065fc6559c34f6060796a83f7f43f22e1047cf371b133ebe931ca05254020d",
+    "file_sha256": "d2cf7d90b9ec8a9e3c31af9dc4d1269fc765e40d260db4170090878d43a88387",
+    "max_context": 6673,
+    "preemption_blocks_needed": 3345
+   }
+  },
+  {
+   "plan_id": "g11c-n24-r4",
+   "rep": 4,
+   "seed": 20265204,
+   "cycle_s": 7.544,
+   "SHORT_TOOL": {
+    "file": "g11c-n24-r4-short.json",
+    "content_sha256": "0af12bb1a59c8585910d613ad16a4dc957a71f9130f03aca727df9ffa23a400a",
+    "file_sha256": "bfa1afe78b0c7bcc202b9c628aed9b7e2d05bf0121b37026ed290e7d76327b2d",
+    "max_context": 3119,
+    "preemption_blocks_needed": 1561
+   },
+   "LONG_TOOL": {
+    "file": "g11c-n24-r4-long.json",
+    "content_sha256": "0d6eb8a3a4fd6ec88ce0fd3b50ba58cd7a913d1cd1da66980440a071f4b5b80a",
+    "file_sha256": "ee74bbd30d42e172f028f62b61bc2ebf3c33cc7b9559a13d5dca154bc8cc6bc3",
+    "max_context": 6647,
+    "preemption_blocks_needed": 3329
+   }
+  },
+  {
+   "plan_id": "g11c-n24-r5",
+   "rep": 5,
+   "seed": 20265205,
+   "cycle_s": 7.677,
+   "SHORT_TOOL": {
+    "file": "g11c-n24-r5-short.json",
+    "content_sha256": "9c7f5a2ac7b5071e0cc791e2555a21bece8773f400c5fa841701d26e536e08c8",
+    "file_sha256": "50fbcfbf66c80f45261713e0194661725782d4f099f6db5449ee809301c05922",
+    "max_context": 3241,
+    "preemption_blocks_needed": 1625
+   },
+   "LONG_TOOL": {
+    "file": "g11c-n24-r5-long.json",
+    "content_sha256": "7f8786faf37d3bb0ac35b984877d43f3c19b855bd064df6a40bb022f536b2c3e",
+    "file_sha256": "28b111133114dbb54fa4a1aa4aa462b8548332745d4ee10e3422837e43c52b7b",
+    "max_context": 6769,
+    "preemption_blocks_needed": 3393
+   }
+  },
+  {
+   "plan_id": "g11c-n24-r6",
+   "rep": 6,
+   "seed": 20265206,
+   "cycle_s": 7.743,
+   "SHORT_TOOL": {
+    "file": "g11c-n24-r6-short.json",
+    "content_sha256": "406bfd1eeda7bc169a217f9d055e80b9b2d76a505f382ee6d9cc9039c2dc2bcd",
+    "file_sha256": "1dc9e93de33d3f1279c6ce5144608e2b5e7a7cc88d0dc1999866d36271207bd5",
+    "max_context": 3187,
+    "preemption_blocks_needed": 1601
+   },
+   "LONG_TOOL": {
+    "file": "g11c-n24-r6-long.json",
+    "content_sha256": "2da8a432a7dc9cd4923eb95ac26aedadde09b69cbf70f45ef3e44199e9c14ae6",
+    "file_sha256": "4c0b4f118ac4060ee31916316fd4e7f34f0c1ed553b893f5ead43fa79ac6971b",
+    "max_context": 6715,
+    "preemption_blocks_needed": 3361
+   }
+  },
+  {
+   "plan_id": "g11c-n24-r7",
+   "rep": 7,
+   "seed": 20265207,
+   "cycle_s": 7.675,
+   "SHORT_TOOL": {
+    "file": "g11c-n24-r7-short.json",
+    "content_sha256": "68176eb1336940b6a25c5e7cb4c9bccf113aa36691ed547c332e01e8e4911846",
+    "file_sha256": "a7d7d2cd1fb687b111811dbc742ec9df5a5fed9745ef2320235fca4d94d409fa",
+    "max_context": 3113,
+    "preemption_blocks_needed": 1561
+   },
+   "LONG_TOOL": {
+    "file": "g11c-n24-r7-long.json",
+    "content_sha256": "c63ee77087f4f0f44c759832e96f0ad766e650efe5235de156bb418dfc95902c",
+    "file_sha256": "de92b529b3d02674997975a145b231b61518a21deb02b0e1fd7f4a4679ed7613",
+    "max_context": 6641,
+    "preemption_blocks_needed": 3329
+   }
+  },
+  {
+   "plan_id": "g11c-n24-r8",
+   "rep": 8,
+   "seed": 20265208,
+   "cycle_s": 7.62,
+   "SHORT_TOOL": {
+    "file": "g11c-n24-r8-short.json",
+    "content_sha256": "dce4390b8615244efabda7132cbc0d2ae5c650df16bf36e44cb69da715fb2dfb",
+    "file_sha256": "4cee685f3c87460c2511e720131bb76dbbd825a1d8b92ebe9a079c70cb6f6cfd",
+    "max_context": 3151,
+    "preemption_blocks_needed": 1577
+   },
+   "LONG_TOOL": {
+    "file": "g11c-n24-r8-long.json",
+    "content_sha256": "29cef37655b14e4f2c2e6ffd020f1c5a1649ce2b7c800129e8d6f8c5d2c0fb05",
+    "file_sha256": "5eedc8dfa174924326b62f80fb2af2ebd9274a456d548fe1d0fe6214ee5ed5a4",
+    "max_context": 6679,
+    "preemption_blocks_needed": 3345
+   }
+  },
+  {
+   "plan_id": "g11c-n24-r9",
+   "rep": 9,
+   "seed": 20265209,
+   "cycle_s": 7.591,
+   "SHORT_TOOL": {
+    "file": "g11c-n24-r9-short.json",
+    "content_sha256": "c8871e0982962203f1230bdfabcde8676791b6547ba630fb9c8da0d8c51436b6",
+    "file_sha256": "b0546db5a2d997c46a98e38c95d907509dbffee292226ef872639418721a001f",
+    "max_context": 3134,
+    "preemption_blocks_needed": 1569
+   },
+   "LONG_TOOL": {
+    "file": "g11c-n24-r9-long.json",
+    "content_sha256": "abd0534cfb5b225f30e0c4bea40242aac6ca0c5d77e5c99fd1e838f52ba7ad04",
+    "file_sha256": "f7b80ceb25ff7d6998a427a92078f007f1427b52e489bb8777c9f6c398482107",
+    "max_context": 6662,
+    "preemption_blocks_needed": 3337
+   }
+  }
+ ],
+ "cells": {
+  "current": {
+   "SHORT_TOOL": {
+    "lo": {
+     "GPU_LONG_BASE": {
+      "reuse": [
+       3128,
+       3300
+      ],
+      "reuse_rate": 0.9478787878787879,
+      "hit_tokens": 5597680,
+      "reusable_tokens": 5918688,
+      "token_reuse_ratio": 0.9457636557291075,
+      "hit_shape": {
+       "zero": 172,
+       "partial": 13,
+       "full": 3115
+      },
+      "partial_fraction": 0.00393939393939394,
+      "prefill_tokens_computed_later": 375504,
+      "price_per_turn_s_pooled": 0.2662510303522194,
+      "queue_wait_mean_s": 1.2629728725977618,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         311,
+         328
+        ],
+        "reuse_rate": 0.948170731707317,
+        "hit_tokens": 573808,
+        "reusable_tokens": 606112,
+        "token_reuse_ratio": 0.9467029195924186,
+        "hit_shape": {
+         "zero": 17,
+         "partial": 2,
+         "full": 309
+        },
+        "prefill_tokens_computed_later": 37814,
+        "prompt_tokens_later": 611622,
+        "requests_in_window": 378,
+        "price_s": 100.36066604841268,
+        "price_per_turn_s": 0.26550440753548327,
+        "simwall_per_turn_s": 0.3174645296749873,
+        "queue_wait_mean_s": 0.9679685736283824,
+        "max_running": 8,
+        "warmup_end_s": 69.60610025052944
+       },
+       {
+        "rep": 1,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         322,
+         337
+        ],
+        "reuse_rate": 0.9554896142433235,
+        "hit_tokens": 584624,
+        "reusable_tokens": 610864,
+        "token_reuse_ratio": 0.9570444485188192,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 1,
+         "full": 321
+        },
+        "prefill_tokens_computed_later": 31836,
+        "prompt_tokens_later": 616460,
+        "requests_in_window": 385,
+        "price_s": 100.00014085946154,
+        "price_per_turn_s": 0.259740625608991,
+        "simwall_per_turn_s": 0.31172689131346476,
+        "queue_wait_mean_s": 1.8483969703854135,
+        "max_running": 8,
+        "warmup_end_s": 77.2790948673424
+       },
+       {
+        "rep": 2,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         323,
+         342
+        ],
+        "reuse_rate": 0.9444444444444444,
+        "hit_tokens": 569984,
+        "reusable_tokens": 608864,
+        "token_reuse_ratio": 0.936143375203658,
+        "hit_shape": {
+         "zero": 19,
+         "partial": 2,
+         "full": 321
+        },
+        "prefill_tokens_computed_later": 44565,
+        "prompt_tokens_later": 614549,
+        "requests_in_window": 387,
+        "price_s": 100.87994263355738,
+        "price_per_turn_s": 0.26067168639162114,
+        "simwall_per_turn_s": 0.3101035969170169,
+        "queue_wait_mean_s": 1.0478463393346362,
+        "max_running": 8,
+        "warmup_end_s": 73.92014836832743
+       },
+       {
+        "rep": 3,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         319,
+         334
+        ],
+        "reuse_rate": 0.9550898203592815,
+        "hit_tokens": 550656,
+        "reusable_tokens": 581104,
+        "token_reuse_ratio": 0.9476031829070184,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 2,
+         "full": 317
+        },
+        "prefill_tokens_computed_later": 36060,
+        "prompt_tokens_later": 586716,
+        "requests_in_window": 383,
+        "price_s": 101.3379439976668,
+        "price_per_turn_s": 0.2645899321087906,
+        "simwall_per_turn_s": 0.31332859454383505,
+        "queue_wait_mean_s": 0.8034005296868703,
+        "max_running": 8,
+        "warmup_end_s": 71.33360633521984
+       },
+       {
+        "rep": 4,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         307,
+         328
+        ],
+        "reuse_rate": 0.9359756097560976,
+        "hit_tokens": 545888,
+        "reusable_tokens": 584528,
+        "token_reuse_ratio": 0.9338953822571374,
+        "hit_shape": {
+         "zero": 21,
+         "partial": 0,
+         "full": 307
+        },
+        "prefill_tokens_computed_later": 43997,
+        "prompt_tokens_later": 589885,
+        "requests_in_window": 377,
+        "price_s": 100.88399822811432,
+        "price_per_turn_s": 0.26759681227616533,
+        "simwall_per_turn_s": 0.31832583714293394,
+        "queue_wait_mean_s": 0.6908380099830708,
+        "max_running": 8,
+        "warmup_end_s": 35.88329943584765
+       },
+       {
+        "rep": 5,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         314,
+         324
+        ],
+        "reuse_rate": 0.9691358024691358,
+        "hit_tokens": 571728,
+        "reusable_tokens": 590896,
+        "token_reuse_ratio": 0.9675611275080556,
+        "hit_shape": {
+         "zero": 10,
+         "partial": 2,
+         "full": 312
+        },
+        "prefill_tokens_computed_later": 24356,
+        "prompt_tokens_later": 596084,
+        "requests_in_window": 371,
+        "price_s": 100.24696617129538,
+        "price_per_turn_s": 0.2702074559873191,
+        "simwall_per_turn_s": 0.3235707354027415,
+        "queue_wait_mean_s": 1.6511305020698914,
+        "max_running": 8,
+        "warmup_end_s": 33.140582713677
+       },
+       {
+        "rep": 6,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         297,
+         319
+        ],
+        "reuse_rate": 0.9310344827586207,
+        "hit_tokens": 541200,
+        "reusable_tokens": 583600,
+        "token_reuse_ratio": 0.9273474982864977,
+        "hit_shape": {
+         "zero": 22,
+         "partial": 0,
+         "full": 297
+        },
+        "prefill_tokens_computed_later": 47649,
+        "prompt_tokens_later": 588849,
+        "requests_in_window": 368,
+        "price_s": 100.35104342944769,
+        "price_per_turn_s": 0.2726930527974122,
+        "simwall_per_turn_s": 0.32612541419064206,
+        "queue_wait_mean_s": 1.3947774274801557,
+        "max_running": 8,
+        "warmup_end_s": 75.64244238250538
+       },
+       {
+        "rep": 7,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         312,
+         331
+        ],
+        "reuse_rate": 0.9425981873111783,
+        "hit_tokens": 545696,
+        "reusable_tokens": 580672,
+        "token_reuse_ratio": 0.9397663396891877,
+        "hit_shape": {
+         "zero": 19,
+         "partial": 1,
+         "full": 311
+        },
+        "prefill_tokens_computed_later": 40439,
+        "prompt_tokens_later": 586135,
+        "requests_in_window": 380,
+        "price_s": 101.05296920401709,
+        "price_per_turn_s": 0.26592886632636076,
+        "simwall_per_turn_s": 0.31580924737930294,
+        "queue_wait_mean_s": 1.2595162300818772,
+        "max_running": 8,
+        "warmup_end_s": 70.78737245283331
+       },
+       {
+        "rep": 8,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         311,
+         330
+        ],
+        "reuse_rate": 0.9424242424242424,
+        "hit_tokens": 552128,
+        "reusable_tokens": 582048,
+        "token_reuse_ratio": 0.9485953048545824,
+        "hit_shape": {
+         "zero": 19,
+         "partial": 0,
+         "full": 311
+        },
+        "prefill_tokens_computed_later": 35456,
+        "prompt_tokens_later": 587584,
+        "requests_in_window": 380,
+        "price_s": 101.00954187381976,
+        "price_per_turn_s": 0.26581458387847307,
+        "simwall_per_turn_s": 0.3158131005683683,
+        "queue_wait_mean_s": 1.4626193965821648,
+        "max_running": 8,
+        "warmup_end_s": 66.78064659552432
+       },
+       {
+        "rep": 9,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         312,
+         327
+        ],
+        "reuse_rate": 0.9541284403669725,
+        "hit_tokens": 561968,
+        "reusable_tokens": 590000,
+        "token_reuse_ratio": 0.9524881355932203,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 3,
+         "full": 309
+        },
+        "prefill_tokens_computed_later": 33332,
+        "prompt_tokens_later": 595300,
+        "requests_in_window": 373,
+        "price_s": 100.8381843463012,
+        "price_per_turn_s": 0.27034365776488256,
+        "simwall_per_turn_s": 0.3218727078399801,
+        "queue_wait_mean_s": 1.5032347467451552,
+        "max_running": 8,
+        "warmup_end_s": 56.91324146124039
+       }
+      ]
+     },
+     "GPU_LONG_KV": {
+      "reuse": [
+       3192,
+       3319
+      ],
+      "reuse_rate": 0.9617354624887015,
+      "hit_tokens": 5723296,
+      "reusable_tokens": 5954160,
+      "token_reuse_ratio": 0.9612264366426162,
+      "hit_shape": {
+       "zero": 127,
+       "partial": 4,
+       "full": 3188
+      },
+      "partial_fraction": 0.0012051822838204278,
+      "prefill_tokens_computed_later": 285703,
+      "price_per_turn_s_pooled": 0.26488592728691746,
+      "queue_wait_mean_s": 1.2419605139069243,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         318,
+         333
+        ],
+        "reuse_rate": 0.954954954954955,
+        "hit_tokens": 588832,
+        "reusable_tokens": 615296,
+        "token_reuse_ratio": 0.9569898065321406,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 0,
+         "full": 318
+        },
+        "prefill_tokens_computed_later": 32050,
+        "prompt_tokens_later": 620882,
+        "requests_in_window": 383,
+        "price_s": 100.2477370268841,
+        "price_per_turn_s": 0.2617434387124911,
+        "simwall_per_turn_s": 0.31333027289770543,
+        "queue_wait_mean_s": 0.9506072488635686,
+        "max_running": 8,
+        "warmup_end_s": 69.48790427389031
+       },
+       {
+        "rep": 1,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         332,
+         342
+        ],
+        "reuse_rate": 0.9707602339181286,
+        "hit_tokens": 604384,
+        "reusable_tokens": 620880,
+        "token_reuse_ratio": 0.9734312588583945,
+        "hit_shape": {
+         "zero": 10,
+         "partial": 0,
+         "full": 332
+        },
+        "prefill_tokens_computed_later": 22180,
+        "prompt_tokens_later": 626564,
+        "requests_in_window": 390,
+        "price_s": 99.9131584100061,
+        "price_per_turn_s": 0.2561875856666823,
+        "simwall_per_turn_s": 0.3076990169020662,
+        "queue_wait_mean_s": 1.8310933816644424,
+        "max_running": 8,
+        "warmup_end_s": 77.3293228741761
+       },
+       {
+        "rep": 2,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         332,
+         345
+        ],
+        "reuse_rate": 0.9623188405797102,
+        "hit_tokens": 588880,
+        "reusable_tokens": 615168,
+        "token_reuse_ratio": 0.9572669579692051,
+        "hit_shape": {
+         "zero": 13,
+         "partial": 1,
+         "full": 331
+        },
+        "prefill_tokens_computed_later": 32027,
+        "prompt_tokens_later": 620907,
+        "requests_in_window": 390,
+        "price_s": 100.60119295718792,
+        "price_per_turn_s": 0.25795177681330234,
+        "simwall_per_turn_s": 0.30769952989386407,
+        "queue_wait_mean_s": 0.9978187708510436,
+        "max_running": 8,
+        "warmup_end_s": 74.00583920547915
+       },
+       {
+        "rep": 3,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         324,
+         335
+        ],
+        "reuse_rate": 0.9671641791044776,
+        "hit_tokens": 562080,
+        "reusable_tokens": 583104,
+        "token_reuse_ratio": 0.9639446822522226,
+        "hit_shape": {
+         "zero": 11,
+         "partial": 1,
+         "full": 323
+        },
+        "prefill_tokens_computed_later": 26650,
+        "prompt_tokens_later": 588730,
+        "requests_in_window": 383,
+        "price_s": 101.46184010517231,
+        "price_per_turn_s": 0.26491342064013657,
+        "simwall_per_turn_s": 0.313319368942341,
+        "queue_wait_mean_s": 0.811712393484057,
+        "max_running": 8,
+        "warmup_end_s": 71.46074110647903
+       },
+       {
+        "rep": 4,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         315,
+         330
+        ],
+        "reuse_rate": 0.9545454545454546,
+        "hit_tokens": 560128,
+        "reusable_tokens": 587344,
+        "token_reuse_ratio": 0.9536625895556948,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 0,
+         "full": 315
+        },
+        "prefill_tokens_computed_later": 32617,
+        "prompt_tokens_later": 592745,
+        "requests_in_window": 380,
+        "price_s": 100.81528556331695,
+        "price_per_turn_s": 0.26530338306136036,
+        "simwall_per_turn_s": 0.3158305140022328,
+        "queue_wait_mean_s": 0.662610512851285,
+        "max_running": 8,
+        "warmup_end_s": 35.88329943584765
+       },
+       {
+        "rep": 5,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         312,
+         322
+        ],
+        "reuse_rate": 0.968944099378882,
+        "hit_tokens": 570832,
+        "reusable_tokens": 587024,
+        "token_reuse_ratio": 0.9724168006759519,
+        "hit_shape": {
+         "zero": 10,
+         "partial": 0,
+         "full": 312
+        },
+        "prefill_tokens_computed_later": 21347,
+        "prompt_tokens_later": 592179,
+        "requests_in_window": 368,
+        "price_s": 100.37736002676546,
+        "price_per_turn_s": 0.27276456529012355,
+        "simwall_per_turn_s": 0.3260999373243779,
+        "queue_wait_mean_s": 1.638782677372324,
+        "max_running": 8,
+        "warmup_end_s": 33.08810378008325
+       },
+       {
+        "rep": 6,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         301,
+         320
+        ],
+        "reuse_rate": 0.940625,
+        "hit_tokens": 549520,
+        "reusable_tokens": 584992,
+        "token_reuse_ratio": 0.939363273343909,
+        "hit_shape": {
+         "zero": 19,
+         "partial": 0,
+         "full": 301
+        },
+        "prefill_tokens_computed_later": 40728,
+        "prompt_tokens_later": 590248,
+        "requests_in_window": 368,
+        "price_s": 100.28860864416676,
+        "price_per_turn_s": 0.27252339305480094,
+        "simwall_per_turn_s": 0.326090039696253,
+        "queue_wait_mean_s": 1.3854924550991345,
+        "max_running": 8,
+        "warmup_end_s": 75.58979339586698
+       },
+       {
+        "rep": 7,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         319,
+         332
+        ],
+        "reuse_rate": 0.9608433734939759,
+        "hit_tokens": 558672,
+        "reusable_tokens": 582912,
+        "token_reuse_ratio": 0.9584156785243741,
+        "hit_shape": {
+         "zero": 13,
+         "partial": 1,
+         "full": 318
+        },
+        "prefill_tokens_computed_later": 29730,
+        "prompt_tokens_later": 588402,
+        "requests_in_window": 381,
+        "price_s": 100.95475735191833,
+        "price_per_turn_s": 0.2649731164092345,
+        "simwall_per_turn_s": 0.3149989375652514,
+        "queue_wait_mean_s": 1.2543817738091145,
+        "max_running": 8,
+        "warmup_end_s": 70.78737245283331
+       },
+       {
+        "rep": 8,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         320,
+         333
+        ],
+        "reuse_rate": 0.960960960960961,
+        "hit_tokens": 565936,
+        "reusable_tokens": 586864,
+        "token_reuse_ratio": 0.9643392677008642,
+        "hit_shape": {
+         "zero": 13,
+         "partial": 0,
+         "full": 320
+        },
+        "prefill_tokens_computed_later": 26523,
+        "prompt_tokens_later": 592459,
+        "requests_in_window": 383,
+        "price_s": 100.87437636980614,
+        "price_per_turn_s": 0.2633795727671179,
+        "simwall_per_turn_s": 0.3133577852684013,
+        "queue_wait_mean_s": 1.376948899551319,
+        "max_running": 8,
+        "warmup_end_s": 66.53758534530644
+       },
+       {
+        "rep": 9,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         319,
+         327
+        ],
+        "reuse_rate": 0.9755351681957186,
+        "hit_tokens": 574032,
+        "reusable_tokens": 590576,
+        "token_reuse_ratio": 0.9719866706401885,
+        "hit_shape": {
+         "zero": 8,
+         "partial": 1,
+         "full": 318
+        },
+        "prefill_tokens_computed_later": 21851,
+        "prompt_tokens_later": 595883,
+        "requests_in_window": 373,
+        "price_s": 100.7673213077753,
+        "price_per_turn_s": 0.27015367642835203,
+        "simwall_per_turn_s": 0.3217503182487565,
+        "queue_wait_mean_s": 1.5101570255229526,
+        "max_running": 8,
+        "warmup_end_s": 56.49029121680791
+       }
+      ]
+     },
+     "R_PRED": {
+      "per_rep": [
+       0.9858346275381906,
+       0.9863208154905371,
+       0.9895657652122888,
+       1.0012226033272231,
+       0.9914295346222656,
+       1.0094635038602504,
+       0.9993778362122878,
+       0.9964059940903395,
+       0.9908394374912535,
+       0.9992972598724851
+      ],
+      "median": 0.9939177643563025
+     }
+    },
+    "hi": {
+     "GPU_LONG_BASE": {
+      "reuse": [
+       3096,
+       3281
+      ],
+      "reuse_rate": 0.9436147516001219,
+      "hit_tokens": 5547024,
+      "reusable_tokens": 5886320,
+      "token_reuse_ratio": 0.9423585533915927,
+      "hit_shape": {
+       "zero": 185,
+       "partial": 7,
+       "full": 3089
+      },
+      "partial_fraction": 0.0021334958854007926,
+      "prefill_tokens_computed_later": 393528,
+      "price_per_turn_s_pooled": 0.2685061719894318,
+      "queue_wait_mean_s": 1.2835627103542027,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         308,
+         326
+        ],
+        "reuse_rate": 0.9447852760736196,
+        "hit_tokens": 569008,
+        "reusable_tokens": 602288,
+        "token_reuse_ratio": 0.9447440427171054,
+        "hit_shape": {
+         "zero": 18,
+         "partial": 1,
+         "full": 307
+        },
+        "prefill_tokens_computed_later": 38765,
+        "prompt_tokens_later": 607773,
+        "requests_in_window": 374,
+        "price_s": 100.44796435093505,
+        "price_per_turn_s": 0.2685774447885964,
+        "simwall_per_turn_s": 0.3208648404548247,
+        "queue_wait_mean_s": 0.9929217032872896,
+        "max_running": 8,
+        "warmup_end_s": 70.23530353688382
+       },
+       {
+        "rep": 1,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         322,
+         338
+        ],
+        "reuse_rate": 0.9526627218934911,
+        "hit_tokens": 586752,
+        "reusable_tokens": 613776,
+        "token_reuse_ratio": 0.9559709079533901,
+        "hit_shape": {
+         "zero": 16,
+         "partial": 0,
+         "full": 322
+        },
+        "prefill_tokens_computed_later": 32655,
+        "prompt_tokens_later": 619407,
+        "requests_in_window": 385,
+        "price_s": 100.088973624489,
+        "price_per_turn_s": 0.25997136006360777,
+        "simwall_per_turn_s": 0.31170997554406815,
+        "queue_wait_mean_s": 1.8788572152130256,
+        "max_running": 8,
+        "warmup_end_s": 77.70644716010878
+       },
+       {
+        "rep": 2,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         314,
+         336
+        ],
+        "reuse_rate": 0.9345238095238095,
+        "hit_tokens": 554096,
+        "reusable_tokens": 596480,
+        "token_reuse_ratio": 0.9289431330472103,
+        "hit_shape": {
+         "zero": 22,
+         "partial": 0,
+         "full": 314
+        },
+        "prefill_tokens_computed_later": 47976,
+        "prompt_tokens_later": 602072,
+        "requests_in_window": 381,
+        "price_s": 100.93423777953662,
+        "price_per_turn_s": 0.2649192592638756,
+        "simwall_per_turn_s": 0.31500075212884465,
+        "queue_wait_mean_s": 1.0809525490005154,
+        "max_running": 8,
+        "warmup_end_s": 74.92295362955944
+       },
+       {
+        "rep": 3,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         320,
+         336
+        ],
+        "reuse_rate": 0.9523809523809523,
+        "hit_tokens": 554272,
+        "reusable_tokens": 583920,
+        "token_reuse_ratio": 0.9492259213590903,
+        "hit_shape": {
+         "zero": 16,
+         "partial": 0,
+         "full": 320
+        },
+        "prefill_tokens_computed_later": 35292,
+        "prompt_tokens_later": 589564,
+        "requests_in_window": 383,
+        "price_s": 101.47111376843401,
+        "price_per_turn_s": 0.264937633860141,
+        "simwall_per_turn_s": 0.3133335071369885,
+        "queue_wait_mean_s": 0.8105732110137156,
+        "max_running": 8,
+        "warmup_end_s": 72.30865169770233
+       },
+       {
+        "rep": 4,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         303,
+         323
+        ],
+        "reuse_rate": 0.9380804953560371,
+        "hit_tokens": 538368,
+        "reusable_tokens": 576544,
+        "token_reuse_ratio": 0.9337847588388744,
+        "hit_shape": {
+         "zero": 20,
+         "partial": 1,
+         "full": 302
+        },
+        "prefill_tokens_computed_later": 43456,
+        "prompt_tokens_later": 581824,
+        "requests_in_window": 372,
+        "price_s": 101.09042174134946,
+        "price_per_turn_s": 0.271748445541262,
+        "simwall_per_turn_s": 0.32261139899023134,
+        "queue_wait_mean_s": 0.7208231308115374,
+        "max_running": 8,
+        "warmup_end_s": 35.96243195484617
+       },
+       {
+        "rep": 5,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         308,
+         320
+        ],
+        "reuse_rate": 0.9625,
+        "hit_tokens": 563184,
+        "reusable_tokens": 583616,
+        "token_reuse_ratio": 0.9649906788025002,
+        "hit_shape": {
+         "zero": 12,
+         "partial": 0,
+         "full": 308
+        },
+        "prefill_tokens_computed_later": 25545,
+        "prompt_tokens_later": 588729,
+        "requests_in_window": 368,
+        "price_s": 100.46740741646653,
+        "price_per_turn_s": 0.2730092592838764,
+        "simwall_per_turn_s": 0.326096701717959,
+        "queue_wait_mean_s": 1.6105975912764159,
+        "max_running": 8,
+        "warmup_end_s": 33.48091072040622
+       },
+       {
+        "rep": 6,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         297,
+         321
+        ],
+        "reuse_rate": 0.9252336448598131,
+        "hit_tokens": 541488,
+        "reusable_tokens": 587456,
+        "token_reuse_ratio": 0.9217507353742238,
+        "hit_shape": {
+         "zero": 24,
+         "partial": 1,
+         "full": 296
+        },
+        "prefill_tokens_computed_later": 51238,
+        "prompt_tokens_later": 592726,
+        "requests_in_window": 369,
+        "price_s": 100.54743419811382,
+        "price_per_turn_s": 0.27248627153960386,
+        "simwall_per_turn_s": 0.3252794263355503,
+        "queue_wait_mean_s": 1.4238931263881676,
+        "max_running": 8,
+        "warmup_end_s": 76.41261589490502
+       },
+       {
+        "rep": 7,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         309,
+         329
+        ],
+        "reuse_rate": 0.939209726443769,
+        "hit_tokens": 537552,
+        "reusable_tokens": 575104,
+        "token_reuse_ratio": 0.9347039839750724,
+        "hit_shape": {
+         "zero": 20,
+         "partial": 2,
+         "full": 307
+        },
+        "prefill_tokens_computed_later": 42995,
+        "prompt_tokens_later": 580547,
+        "requests_in_window": 376,
+        "price_s": 101.20033421269609,
+        "price_per_turn_s": 0.2691498250337662,
+        "simwall_per_turn_s": 0.3191856822138893,
+        "queue_wait_mean_s": 1.2801871777867027,
+        "max_running": 8,
+        "warmup_end_s": 71.7258670095005
+       },
+       {
+        "rep": 8,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         309,
+         328
+        ],
+        "reuse_rate": 0.9420731707317073,
+        "hit_tokens": 548688,
+        "reusable_tokens": 579200,
+        "token_reuse_ratio": 0.9473204419889503,
+        "hit_shape": {
+         "zero": 19,
+         "partial": 1,
+         "full": 308
+        },
+        "prefill_tokens_computed_later": 36028,
+        "prompt_tokens_later": 584716,
+        "requests_in_window": 378,
+        "price_s": 101.09982042830106,
+        "price_per_turn_s": 0.2674598424029129,
+        "simwall_per_turn_s": 0.31748870128904416,
+        "queue_wait_mean_s": 1.5175152658798785,
+        "max_running": 8,
+        "warmup_end_s": 66.63165403795382
+       },
+       {
+        "rep": 9,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         306,
+         324
+        ],
+        "reuse_rate": 0.9444444444444444,
+        "hit_tokens": 553616,
+        "reusable_tokens": 587936,
+        "token_reuse_ratio": 0.9416262994611658,
+        "hit_shape": {
+         "zero": 18,
+         "partial": 1,
+         "full": 305
+        },
+        "prefill_tokens_computed_later": 39578,
+        "prompt_tokens_later": 593194,
+        "requests_in_window": 369,
+        "price_s": 100.89296829999462,
+        "price_per_turn_s": 0.27342267831976863,
+        "simwall_per_turn_s": 0.3252424525111486,
+        "queue_wait_mean_s": 1.5193061328847792,
+        "max_running": 8,
+        "warmup_end_s": 56.555033823073096
+       }
+      ]
+     },
+     "GPU_LONG_KV": {
+      "reuse": [
+       3186,
+       3308
+      ],
+      "reuse_rate": 0.9631197097944377,
+      "hit_tokens": 5719760,
+      "reusable_tokens": 5940640,
+      "token_reuse_ratio": 0.9628188208677853,
+      "hit_shape": {
+       "zero": 122,
+       "partial": 4,
+       "full": 3182
+      },
+      "partial_fraction": 0.0012091898428053204,
+      "prefill_tokens_computed_later": 275612,
+      "price_per_turn_s_pooled": 0.2660925122068843,
+      "queue_wait_mean_s": 1.253700429039665,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         317,
+         331
+        ],
+        "reuse_rate": 0.9577039274924471,
+        "hit_tokens": 587456,
+        "reusable_tokens": 612432,
+        "token_reuse_ratio": 0.9592183295451576,
+        "hit_shape": {
+         "zero": 14,
+         "partial": 0,
+         "full": 317
+        },
+        "prefill_tokens_computed_later": 30527,
+        "prompt_tokens_later": 617983,
+        "requests_in_window": 380,
+        "price_s": 100.2655715005654,
+        "price_per_turn_s": 0.26385676710675104,
+        "simwall_per_turn_s": 0.31580337111837575,
+        "queue_wait_mean_s": 0.9000596591483775,
+        "max_running": 8,
+        "warmup_end_s": 70.15781454469632
+       },
+       {
+        "rep": 1,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         329,
+         339
+        ],
+        "reuse_rate": 0.9705014749262537,
+        "hit_tokens": 598848,
+        "reusable_tokens": 615472,
+        "token_reuse_ratio": 0.972989835443367,
+        "hit_shape": {
+         "zero": 10,
+         "partial": 1,
+         "full": 328
+        },
+        "prefill_tokens_computed_later": 22276,
+        "prompt_tokens_later": 621124,
+        "requests_in_window": 389,
+        "price_s": 99.9602502776057,
+        "price_per_turn_s": 0.2569672243640249,
+        "simwall_per_turn_s": 0.30850000159786123,
+        "queue_wait_mean_s": 1.8378936053309836,
+        "max_running": 8,
+        "warmup_end_s": 77.97651892494625
+       },
+       {
+        "rep": 2,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         331,
+         344
+        ],
+        "reuse_rate": 0.9622093023255814,
+        "hit_tokens": 586272,
+        "reusable_tokens": 612144,
+        "token_reuse_ratio": 0.957735434799655,
+        "hit_shape": {
+         "zero": 13,
+         "partial": 0,
+         "full": 331
+        },
+        "prefill_tokens_computed_later": 31607,
+        "prompt_tokens_later": 617879,
+        "requests_in_window": 389,
+        "price_s": 100.73244866646628,
+        "price_per_turn_s": 0.25895231019657144,
+        "simwall_per_turn_s": 0.30852011925187856,
+        "queue_wait_mean_s": 1.0274852764179976,
+        "max_running": 8,
+        "warmup_end_s": 74.78593078282644
+       },
+       {
+        "rep": 3,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         322,
+         333
+        ],
+        "reuse_rate": 0.9669669669669669,
+        "hit_tokens": 557200,
+        "reusable_tokens": 578416,
+        "token_reuse_ratio": 0.9633205167215292,
+        "hit_shape": {
+         "zero": 11,
+         "partial": 1,
+         "full": 321
+        },
+        "prefill_tokens_computed_later": 26826,
+        "prompt_tokens_later": 584026,
+        "requests_in_window": 380,
+        "price_s": 101.45935929366269,
+        "price_per_turn_s": 0.2669983139306913,
+        "simwall_per_turn_s": 0.31582160515220187,
+        "queue_wait_mean_s": 0.7857309730469159,
+        "max_running": 8,
+        "warmup_end_s": 72.24924509831
+       },
+       {
+        "rep": 4,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         310,
+         325
+        ],
+        "reuse_rate": 0.9538461538461539,
+        "hit_tokens": 553488,
+        "reusable_tokens": 580704,
+        "token_reuse_ratio": 0.9531327492147462,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 0,
+         "full": 310
+        },
+        "prefill_tokens_computed_later": 32531,
+        "prompt_tokens_later": 586019,
+        "requests_in_window": 374,
+        "price_s": 101.10352641366387,
+        "price_per_turn_s": 0.27033028452851304,
+        "simwall_per_turn_s": 0.3208937831027641,
+        "queue_wait_mean_s": 0.7304977654573448,
+        "max_running": 8,
+        "warmup_end_s": 35.96243195484617
+       },
+       {
+        "rep": 5,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         314,
+         323
+        ],
+        "reuse_rate": 0.9721362229102167,
+        "hit_tokens": 575120,
+        "reusable_tokens": 589280,
+        "token_reuse_ratio": 0.9759706760792832,
+        "hit_shape": {
+         "zero": 9,
+         "partial": 0,
+         "full": 314
+        },
+        "prefill_tokens_computed_later": 19324,
+        "prompt_tokens_later": 594444,
+        "requests_in_window": 369,
+        "price_s": 100.34361254153146,
+        "price_per_turn_s": 0.2719339093266435,
+        "simwall_per_turn_s": 0.32522102145173243,
+        "queue_wait_mean_s": 1.6384324305659486,
+        "max_running": 8,
+        "warmup_end_s": 33.41572089423435
+       },
+       {
+        "rep": 6,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         309,
+         325
+        ],
+        "reuse_rate": 0.9507692307692308,
+        "hit_tokens": 564768,
+        "reusable_tokens": 595136,
+        "token_reuse_ratio": 0.9489730078503065,
+        "hit_shape": {
+         "zero": 16,
+         "partial": 1,
+         "full": 308
+        },
+        "prefill_tokens_computed_later": 35723,
+        "prompt_tokens_later": 600491,
+        "requests_in_window": 373,
+        "price_s": 100.38587028665327,
+        "price_per_turn_s": 0.26913101953526347,
+        "simwall_per_turn_s": 0.3217435605634646,
+        "queue_wait_mean_s": 1.401775847627953,
+        "max_running": 8,
+        "warmup_end_s": 76.21473433172699
+       },
+       {
+        "rep": 7,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         320,
+         333
+        ],
+        "reuse_rate": 0.960960960960961,
+        "hit_tokens": 559792,
+        "reusable_tokens": 583808,
+        "token_reuse_ratio": 0.9588631878973909,
+        "hit_shape": {
+         "zero": 13,
+         "partial": 0,
+         "full": 320
+        },
+        "prefill_tokens_computed_later": 29526,
+        "prompt_tokens_later": 589318,
+        "requests_in_window": 380,
+        "price_s": 101.00495330789134,
+        "price_per_turn_s": 0.26580250870497724,
+        "simwall_per_turn_s": 0.3158263821319577,
+        "queue_wait_mean_s": 1.242884383321763,
+        "max_running": 8,
+        "warmup_end_s": 71.68153456028176
+       },
+       {
+        "rep": 8,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         314,
+         327
+        ],
+        "reuse_rate": 0.9602446483180428,
+        "hit_tokens": 557824,
+        "reusable_tokens": 578752,
+        "token_reuse_ratio": 0.9638394338162114,
+        "hit_shape": {
+         "zero": 13,
+         "partial": 0,
+         "full": 314
+        },
+        "prefill_tokens_computed_later": 26436,
+        "prompt_tokens_later": 584260,
+        "requests_in_window": 377,
+        "price_s": 100.98811707306132,
+        "price_per_turn_s": 0.267872989583717,
+        "simwall_per_turn_s": 0.3183174535925219,
+        "queue_wait_mean_s": 1.4935661113262397,
+        "max_running": 8,
+        "warmup_end_s": 66.41677738561008
+       },
+       {
+        "rep": 9,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         320,
+         328
+        ],
+        "reuse_rate": 0.975609756097561,
+        "hit_tokens": 578992,
+        "reusable_tokens": 594496,
+        "token_reuse_ratio": 0.9739207664980084,
+        "hit_shape": {
+         "zero": 8,
+         "partial": 1,
+         "full": 319
+        },
+        "prefill_tokens_computed_later": 20836,
+        "prompt_tokens_later": 599828,
+        "requests_in_window": 373,
+        "price_s": 100.65035682974894,
+        "price_per_turn_s": 0.2698400987392733,
+        "simwall_per_turn_s": 0.3217254927985181,
+        "queue_wait_mean_s": 1.478678238153127,
+        "max_running": 8,
+        "warmup_end_s": 56.68853453280163
+       }
+      ]
+     },
+     "R_PRED": {
+      "per_rep": [
+       0.9824234023614264,
+       0.9884443590292107,
+       0.9774763485150745,
+       1.00777798171036,
+       0.9947813463664005,
+       0.9960611227617201,
+       0.9876865282592678,
+       0.9875633717080475,
+       1.0015447073365944,
+       0.9868972844443228
+      ],
+      "median": 0.9880654436442393
+     }
+    }
+   },
+   "LONG_TOOL": {
+    "lo": {
+     "GPU_LONG_BASE": {
+      "reuse": [
+       921,
+       2082
+      ],
+      "reuse_rate": 0.4423631123919308,
+      "hit_tokens": 2697392,
+      "reusable_tokens": 6845696,
+      "token_reuse_ratio": 0.39402742978946187,
+      "hit_shape": {
+       "zero": 1161,
+       "partial": 170,
+       "full": 751
+      },
+      "partial_fraction": 0.08165225744476465,
+      "prefill_tokens_computed_later": 5231846,
+      "price_per_turn_s_pooled": 0.4026705164636248,
+      "queue_wait_mean_s": 4.435982020746283,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         166,
+         237
+        ],
+        "reuse_rate": 0.70042194092827,
+        "hit_tokens": 533088,
+        "reusable_tokens": 781632,
+        "token_reuse_ratio": 0.6820191599115696,
+        "hit_shape": {
+         "zero": 71,
+         "partial": 9,
+         "full": 157
+        },
+        "prefill_tokens_computed_later": 371839,
+        "prompt_tokens_later": 904927,
+        "requests_in_window": 272,
+        "price_s": 93.0748402557226,
+        "price_per_turn_s": 0.3421869127048625,
+        "simwall_per_turn_s": 0.4411970396805503,
+        "queue_wait_mean_s": 2.712618744633137,
+        "max_running": 8,
+        "warmup_end_s": 74.94268307900106
+       },
+       {
+        "rep": 1,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         43,
+         193
+        ],
+        "reuse_rate": 0.22279792746113988,
+        "hit_tokens": 119488,
+        "reusable_tokens": 619872,
+        "token_reuse_ratio": 0.19276237674874813,
+        "hit_shape": {
+         "zero": 150,
+         "partial": 15,
+         "full": 28
+        },
+        "prefill_tokens_computed_later": 600686,
+        "prompt_tokens_later": 720174,
+        "requests_in_window": 220,
+        "price_s": 98.0871881462045,
+        "price_per_turn_s": 0.44585085521002044,
+        "simwall_per_turn_s": 0.5454664562564356,
+        "queue_wait_mean_s": 5.935071503410292,
+        "max_running": 8,
+        "warmup_end_s": 85.58755665762585
+       },
+       {
+        "rep": 2,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         173,
+         230
+        ],
+        "reuse_rate": 0.7521739130434782,
+        "hit_tokens": 543280,
+        "reusable_tokens": 744688,
+        "token_reuse_ratio": 0.7295404249833487,
+        "hit_shape": {
+         "zero": 57,
+         "partial": 18,
+         "full": 155
+        },
+        "prefill_tokens_computed_later": 321002,
+        "prompt_tokens_later": 864282,
+        "requests_in_window": 264,
+        "price_s": 93.09497708162843,
+        "price_per_turn_s": 0.3526324889455622,
+        "simwall_per_turn_s": 0.45455524104965267,
+        "queue_wait_mean_s": 2.9997628587359086,
+        "max_running": 8,
+        "warmup_end_s": 82.90075307340415
+       },
+       {
+        "rep": 3,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         58,
+         195
+        ],
+        "reuse_rate": 0.29743589743589743,
+        "hit_tokens": 145312,
+        "reusable_tokens": 657536,
+        "token_reuse_ratio": 0.22099474401401598,
+        "hit_shape": {
+         "zero": 137,
+         "partial": 27,
+         "full": 31
+        },
+        "prefill_tokens_computed_later": 613761,
+        "prompt_tokens_later": 759073,
+        "requests_in_window": 225,
+        "price_s": 97.1068632738569,
+        "price_per_turn_s": 0.4315860589949196,
+        "simwall_per_turn_s": 0.533358122199969,
+        "queue_wait_mean_s": 4.861553548950168,
+        "max_running": 8,
+        "warmup_end_s": 75.94676217768935
+       },
+       {
+        "rep": 4,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         142,
+         221
+        ],
+        "reuse_rate": 0.6425339366515838,
+        "hit_tokens": 401056,
+        "reusable_tokens": 729680,
+        "token_reuse_ratio": 0.5496327157109966,
+        "hit_shape": {
+         "zero": 79,
+         "partial": 28,
+         "full": 114
+        },
+        "prefill_tokens_computed_later": 443682,
+        "prompt_tokens_later": 844738,
+        "requests_in_window": 255,
+        "price_s": 94.08728910602692,
+        "price_per_turn_s": 0.36896976120010555,
+        "simwall_per_turn_s": 0.47066016121619364,
+        "queue_wait_mean_s": 3.168424936407536,
+        "max_running": 8,
+        "warmup_end_s": 40.14342127055762
+       },
+       {
+        "rep": 5,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         54,
+         194
+        ],
+        "reuse_rate": 0.27835051546391754,
+        "hit_tokens": 151232,
+        "reusable_tokens": 642144,
+        "token_reuse_ratio": 0.23551103802262421,
+        "hit_shape": {
+         "zero": 140,
+         "partial": 8,
+         "full": 46
+        },
+        "prefill_tokens_computed_later": 591938,
+        "prompt_tokens_later": 743170,
+        "requests_in_window": 220,
+        "price_s": 96.95549437313821,
+        "price_per_turn_s": 0.44070679260517365,
+        "simwall_per_turn_s": 0.5459764746426682,
+        "queue_wait_mean_s": 5.2692803099605,
+        "max_running": 8,
+        "warmup_end_s": 34.789412068873276
+       },
+       {
+        "rep": 6,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         66,
+         197
+        ],
+        "reuse_rate": 0.3350253807106599,
+        "hit_tokens": 191072,
+        "reusable_tokens": 654576,
+        "token_reuse_ratio": 0.29190193346532717,
+        "hit_shape": {
+         "zero": 131,
+         "partial": 23,
+         "full": 43
+        },
+        "prefill_tokens_computed_later": 565988,
+        "prompt_tokens_later": 757060,
+        "requests_in_window": 224,
+        "price_s": 96.35089397847213,
+        "price_per_turn_s": 0.43013791954675057,
+        "simwall_per_turn_s": 0.5357219577260859,
+        "queue_wait_mean_s": 4.786988288347438,
+        "max_running": 8,
+        "warmup_end_s": 79.00802333669536
+       },
+       {
+        "rep": 7,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         98,
+         206
+        ],
+        "reuse_rate": 0.47572815533980584,
+        "hit_tokens": 285152,
+        "reusable_tokens": 690576,
+        "token_reuse_ratio": 0.41291907045712567,
+        "hit_shape": {
+         "zero": 108,
+         "partial": 21,
+         "full": 77
+        },
+        "prefill_tokens_computed_later": 512722,
+        "prompt_tokens_later": 797874,
+        "requests_in_window": 237,
+        "price_s": 95.26781935361151,
+        "price_per_turn_s": 0.4019739213232553,
+        "simwall_per_turn_s": 0.5063564644429038,
+        "queue_wait_mean_s": 4.044441879645789,
+        "max_running": 8,
+        "warmup_end_s": 77.80726375161393
+       },
+       {
+        "rep": 8,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         91,
+         210
+        ],
+        "reuse_rate": 0.43333333333333335,
+        "hit_tokens": 253776,
+        "reusable_tokens": 675488,
+        "token_reuse_ratio": 0.3756928324411388,
+        "hit_shape": {
+         "zero": 119,
+         "partial": 12,
+         "full": 79
+        },
+        "prefill_tokens_computed_later": 531024,
+        "prompt_tokens_later": 784800,
+        "requests_in_window": 242,
+        "price_s": 96.34218577771404,
+        "price_per_turn_s": 0.3981082056930332,
+        "simwall_per_turn_s": 0.4959155439633102,
+        "queue_wait_mean_s": 4.462238677027928,
+        "max_running": 8,
+        "warmup_end_s": 66.83442731404168
+       },
+       {
+        "rep": 9,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         30,
+         199
+        ],
+        "reuse_rate": 0.1507537688442211,
+        "hit_tokens": 73936,
+        "reusable_tokens": 649504,
+        "token_reuse_ratio": 0.11383455683105878,
+        "hit_shape": {
+         "zero": 169,
+         "partial": 9,
+         "full": 21
+        },
+        "prefill_tokens_computed_later": 679204,
+        "prompt_tokens_later": 753140,
+        "requests_in_window": 222,
+        "price_s": 98.3909483535154,
+        "price_per_turn_s": 0.44320247006088015,
+        "simwall_per_turn_s": 0.5405498516573375,
+        "queue_wait_mean_s": 6.119439460344138,
+        "max_running": 8,
+        "warmup_end_s": 60.666257448044725
+       }
+      ]
+     },
+     "GPU_LONG_KV": {
+      "reuse": [
+       1964,
+       2432
+      ],
+      "reuse_rate": 0.8075657894736842,
+      "hit_tokens": 6237712,
+      "reusable_tokens": 7984416,
+      "token_reuse_ratio": 0.7812358474307952,
+      "hit_shape": {
+       "zero": 468,
+       "partial": 122,
+       "full": 1842
+      },
+      "partial_fraction": 0.05016447368421053,
+      "prefill_tokens_computed_later": 3012303,
+      "price_per_turn_s_pooled": 0.3278552668369116,
+      "queue_wait_mean_s": 3.130940842146175,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         200,
+         248
+        ],
+        "reuse_rate": 0.8064516129032258,
+        "hit_tokens": 652240,
+        "reusable_tokens": 827472,
+        "token_reuse_ratio": 0.7882321093644257,
+        "hit_shape": {
+         "zero": 48,
+         "partial": 8,
+         "full": 192
+        },
+        "prefill_tokens_computed_later": 304208,
+        "prompt_tokens_later": 956448,
+        "requests_in_window": 286,
+        "price_s": 91.3672501536561,
+        "price_per_turn_s": 0.3194659096281682,
+        "simwall_per_turn_s": 0.4198910694145264,
+        "queue_wait_mean_s": 2.395385937826263,
+        "max_running": 8,
+        "warmup_end_s": 73.11355064579102
+       },
+       {
+        "rep": 1,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         173,
+         237
+        ],
+        "reuse_rate": 0.729957805907173,
+        "hit_tokens": 506448,
+        "reusable_tokens": 771712,
+        "token_reuse_ratio": 0.6562655498424282,
+        "hit_shape": {
+         "zero": 64,
+         "partial": 26,
+         "full": 147
+        },
+        "prefill_tokens_computed_later": 388450,
+        "prompt_tokens_later": 894898,
+        "requests_in_window": 271,
+        "price_s": 93.2630101318951,
+        "price_per_turn_s": 0.34414394882618116,
+        "simwall_per_turn_s": 0.4428521154501381,
+        "queue_wait_mean_s": 4.206949576818162,
+        "max_running": 8,
+        "warmup_end_s": 82.47981718464462
+       },
+       {
+        "rep": 2,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         223,
+         255
+        ],
+        "reuse_rate": 0.8745098039215686,
+        "hit_tokens": 730944,
+        "reusable_tokens": 838016,
+        "token_reuse_ratio": 0.8722315564380633,
+        "hit_shape": {
+         "zero": 32,
+         "partial": 2,
+         "full": 221
+        },
+        "prefill_tokens_computed_later": 239642,
+        "prompt_tokens_later": 970586,
+        "requests_in_window": 290,
+        "price_s": 91.01256557852017,
+        "price_per_turn_s": 0.3138364330293799,
+        "simwall_per_turn_s": 0.41385989429475334,
+        "queue_wait_mean_s": 2.584952954143237,
+        "max_running": 8,
+        "warmup_end_s": 78.1305914024385
+       },
+       {
+        "rep": 3,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         212,
+         259
+        ],
+        "reuse_rate": 0.8185328185328186,
+        "hit_tokens": 694640,
+        "reusable_tokens": 854160,
+        "token_reuse_ratio": 0.8132434204364521,
+        "hit_shape": {
+         "zero": 47,
+         "partial": 10,
+         "full": 202
+        },
+        "prefill_tokens_computed_later": 294385,
+        "prompt_tokens_later": 989025,
+        "requests_in_window": 294,
+        "price_s": 90.67622524500527,
+        "price_per_turn_s": 0.3084225348469567,
+        "simwall_per_turn_s": 0.40818342277888864,
+        "queue_wait_mean_s": 2.8630477140635775,
+        "max_running": 8,
+        "warmup_end_s": 74.83902960592434
+       },
+       {
+        "rep": 4,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         219,
+         250
+        ],
+        "reuse_rate": 0.876,
+        "hit_tokens": 717264,
+        "reusable_tokens": 825264,
+        "token_reuse_ratio": 0.8691327865991973,
+        "hit_shape": {
+         "zero": 31,
+         "partial": 9,
+         "full": 210
+        },
+        "prefill_tokens_computed_later": 238141,
+        "prompt_tokens_later": 955405,
+        "requests_in_window": 288,
+        "price_s": 89.9949783418246,
+        "price_per_turn_s": 0.312482563686891,
+        "simwall_per_turn_s": 0.4167014610343124,
+        "queue_wait_mean_s": 2.140753390894899,
+        "max_running": 8,
+        "warmup_end_s": 39.35031507513583
+       },
+       {
+        "rep": 5,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         182,
+         235
+        ],
+        "reuse_rate": 0.774468085106383,
+        "hit_tokens": 558880,
+        "reusable_tokens": 771680,
+        "token_reuse_ratio": 0.7242380261248186,
+        "hit_shape": {
+         "zero": 53,
+         "partial": 16,
+         "full": 166
+        },
+        "prefill_tokens_computed_later": 335140,
+        "prompt_tokens_later": 894020,
+        "requests_in_window": 270,
+        "price_s": 92.08552575700182,
+        "price_per_turn_s": 0.34105750280371044,
+        "simwall_per_turn_s": 0.44450728814388474,
+        "queue_wait_mean_s": 3.7611155967498995,
+        "max_running": 8,
+        "warmup_end_s": 35.24825400480514
+       },
+       {
+        "rep": 6,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         194,
+         236
+        ],
+        "reuse_rate": 0.8220338983050848,
+        "hit_tokens": 623120,
+        "reusable_tokens": 779632,
+        "token_reuse_ratio": 0.7992488763929649,
+        "hit_shape": {
+         "zero": 42,
+         "partial": 12,
+         "full": 182
+        },
+        "prefill_tokens_computed_later": 279291,
+        "prompt_tokens_later": 902411,
+        "requests_in_window": 272,
+        "price_s": 90.83688021042143,
+        "price_per_turn_s": 0.333959118420667,
+        "simwall_per_turn_s": 0.44159247021440895,
+        "queue_wait_mean_s": 3.1532705307307407,
+        "max_running": 8,
+        "warmup_end_s": 77.84764755333156
+       },
+       {
+        "rep": 7,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         193,
+         236
+        ],
+        "reuse_rate": 0.8177966101694916,
+        "hit_tokens": 620832,
+        "reusable_tokens": 770064,
+        "token_reuse_ratio": 0.8062083151530263,
+        "hit_shape": {
+         "zero": 43,
+         "partial": 2,
+         "full": 191
+        },
+        "prefill_tokens_computed_later": 272134,
+        "prompt_tokens_later": 892966,
+        "requests_in_window": 273,
+        "price_s": 91.04175569626604,
+        "price_per_turn_s": 0.3334862846017071,
+        "simwall_per_turn_s": 0.4395895909585493,
+        "queue_wait_mean_s": 2.7696633450974004,
+        "max_running": 8,
+        "warmup_end_s": 74.40827892333901
+       },
+       {
+        "rep": 8,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         198,
+         245
+        ],
+        "reuse_rate": 0.8081632653061225,
+        "hit_tokens": 622240,
+        "reusable_tokens": 790464,
+        "token_reuse_ratio": 0.7871832240304428,
+        "hit_shape": {
+         "zero": 47,
+         "partial": 16,
+         "full": 182
+        },
+        "prefill_tokens_computed_later": 295762,
+        "prompt_tokens_later": 918002,
+        "requests_in_window": 283,
+        "price_s": 91.65589432453916,
+        "price_per_turn_s": 0.32387241810791223,
+        "simwall_per_turn_s": 0.4240283597138008,
+        "queue_wait_mean_s": 3.2580611200217042,
+        "max_running": 8,
+        "warmup_end_s": 65.8764239656322
+       },
+       {
+        "rep": 9,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "current",
+        "reuse": [
+         170,
+         231
+        ],
+        "reuse_rate": 0.7359307359307359,
+        "hit_tokens": 511104,
+        "reusable_tokens": 755952,
+        "token_reuse_ratio": 0.6761064194552036,
+        "hit_shape": {
+         "zero": 61,
+         "partial": 21,
+         "full": 149
+        },
+        "prefill_tokens_computed_later": 365150,
+        "prompt_tokens_later": 876254,
+        "requests_in_window": 263,
+        "price_s": 92.78210903585371,
+        "price_per_turn_s": 0.3527836845469723,
+        "simwall_per_turn_s": 0.45629195160611563,
+        "queue_wait_mean_s": 4.1762082551158635,
+        "max_running": 8,
+        "warmup_end_s": 59.960646765704254
+       }
+      ]
+     },
+     "R_PRED": {
+      "per_rep": [
+       0.9336006076413236,
+       0.7718813248974712,
+       0.8899816178815803,
+       0.7146258050253363,
+       0.8469056181474461,
+       0.7738875563673502,
+       0.7764000876104341,
+       0.8296216916358797,
+       0.8135286172866242,
+       0.7959876317893997
+      ],
+      "median": 0.804758124538012
+     }
+    },
+    "hi": {
+     "GPU_LONG_BASE": {
+      "reuse": [
+       833,
+       2013
+      ],
+      "reuse_rate": 0.4138102334823646,
+      "hit_tokens": 2337904,
+      "reusable_tokens": 6613648,
+      "token_reuse_ratio": 0.35349689006732743,
+      "hit_shape": {
+       "zero": 1180,
+       "partial": 201,
+       "full": 632
+      },
+      "partial_fraction": 0.09985096870342772,
+      "prefill_tokens_computed_later": 5323388,
+      "price_per_turn_s_pooled": 0.41876724201262844,
+      "queue_wait_mean_s": 4.684023375843467,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         162,
+         234
+        ],
+        "reuse_rate": 0.6923076923076923,
+        "hit_tokens": 506016,
+        "reusable_tokens": 769792,
+        "token_reuse_ratio": 0.6573412038576655,
+        "hit_shape": {
+         "zero": 72,
+         "partial": 19,
+         "full": 143
+        },
+        "prefill_tokens_computed_later": 385514,
+        "prompt_tokens_later": 891530,
+        "requests_in_window": 270,
+        "price_s": 93.75227603901767,
+        "price_per_turn_s": 0.34723065199636177,
+        "simwall_per_turn_s": 0.44461874855862776,
+        "queue_wait_mean_s": 2.93977077398733,
+        "max_running": 8,
+        "warmup_end_s": 74.81719287124032
+       },
+       {
+        "rep": 1,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         28,
+         183
+        ],
+        "reuse_rate": 0.15300546448087432,
+        "hit_tokens": 73568,
+        "reusable_tokens": 590016,
+        "token_reuse_ratio": 0.12468814405033084,
+        "hit_shape": {
+         "zero": 155,
+         "partial": 14,
+         "full": 14
+        },
+        "prefill_tokens_computed_later": 611570,
+        "prompt_tokens_later": 685138,
+        "requests_in_window": 207,
+        "price_s": 99.00242561232314,
+        "price_per_turn_s": 0.4782725874991456,
+        "simwall_per_turn_s": 0.5797210546647525,
+        "queue_wait_mean_s": 6.40249592646836,
+        "max_running": 8,
+        "warmup_end_s": 85.04142414738479
+       },
+       {
+        "rep": 2,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         156,
+         215
+        ],
+        "reuse_rate": 0.7255813953488373,
+        "hit_tokens": 460240,
+        "reusable_tokens": 690720,
+        "token_reuse_ratio": 0.6663192031503359,
+        "hit_shape": {
+         "zero": 59,
+         "partial": 33,
+         "full": 123
+        },
+        "prefill_tokens_computed_later": 342272,
+        "prompt_tokens_later": 802512,
+        "requests_in_window": 248,
+        "price_s": 94.06612778287811,
+        "price_per_turn_s": 0.379298902350315,
+        "simwall_per_turn_s": 0.4838805098008748,
+        "queue_wait_mean_s": 3.4656723813807297,
+        "max_running": 8,
+        "warmup_end_s": 82.75603696203126
+       },
+       {
+        "rep": 3,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         66,
+         197
+        ],
+        "reuse_rate": 0.3350253807106599,
+        "hit_tokens": 180416,
+        "reusable_tokens": 659840,
+        "token_reuse_ratio": 0.2734238603297769,
+        "hit_shape": {
+         "zero": 131,
+         "partial": 24,
+         "full": 42
+        },
+        "prefill_tokens_computed_later": 581995,
+        "prompt_tokens_later": 762411,
+        "requests_in_window": 226,
+        "price_s": 97.18108559169532,
+        "price_per_turn_s": 0.4300048035030766,
+        "simwall_per_turn_s": 0.5309750819316019,
+        "queue_wait_mean_s": 4.817216550387079,
+        "max_running": 8,
+        "warmup_end_s": 77.08038617581597
+       },
+       {
+        "rep": 4,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         130,
+         213
+        ],
+        "reuse_rate": 0.6103286384976526,
+        "hit_tokens": 359536,
+        "reusable_tokens": 705344,
+        "token_reuse_ratio": 0.5097314218310498,
+        "hit_shape": {
+         "zero": 83,
+         "partial": 24,
+         "full": 106
+        },
+        "prefill_tokens_computed_later": 456707,
+        "prompt_tokens_later": 816243,
+        "requests_in_window": 247,
+        "price_s": 94.80547248622057,
+        "price_per_turn_s": 0.3838278238308525,
+        "simwall_per_turn_s": 0.48588257160206433,
+        "queue_wait_mean_s": 3.3874498333376355,
+        "max_running": 8,
+        "warmup_end_s": 39.92585585615578
+       },
+       {
+        "rep": 5,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         64,
+         194
+        ],
+        "reuse_rate": 0.32989690721649484,
+        "hit_tokens": 153792,
+        "reusable_tokens": 639136,
+        "token_reuse_ratio": 0.24062484353877736,
+        "hit_shape": {
+         "zero": 130,
+         "partial": 27,
+         "full": 37
+        },
+        "prefill_tokens_computed_later": 586363,
+        "prompt_tokens_later": 740155,
+        "requests_in_window": 219,
+        "price_s": 97.06250772781635,
+        "price_per_turn_s": 0.4432077978439103,
+        "simwall_per_turn_s": 0.5479826570376835,
+        "queue_wait_mean_s": 5.355590240595088,
+        "max_running": 8,
+        "warmup_end_s": 34.946518360533005
+       },
+       {
+        "rep": 6,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         48,
+         188
+        ],
+        "reuse_rate": 0.2553191489361702,
+        "hit_tokens": 122416,
+        "reusable_tokens": 622800,
+        "token_reuse_ratio": 0.19655748233782916,
+        "hit_shape": {
+         "zero": 140,
+         "partial": 14,
+         "full": 34
+        },
+        "prefill_tokens_computed_later": 598195,
+        "prompt_tokens_later": 720611,
+        "requests_in_window": 216,
+        "price_s": 97.15806636084534,
+        "price_per_turn_s": 0.4498058627816914,
+        "simwall_per_turn_s": 0.5555565091238546,
+        "queue_wait_mean_s": 5.115487802919934,
+        "max_running": 8,
+        "warmup_end_s": 78.29888445445113
+       },
+       {
+        "rep": 7,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         72,
+         194
+        ],
+        "reuse_rate": 0.3711340206185567,
+        "hit_tokens": 205392,
+        "reusable_tokens": 648768,
+        "token_reuse_ratio": 0.3165877478543948,
+        "hit_shape": {
+         "zero": 122,
+         "partial": 18,
+         "full": 54
+        },
+        "prefill_tokens_computed_later": 544407,
+        "prompt_tokens_later": 749799,
+        "requests_in_window": 223,
+        "price_s": 96.44493088632967,
+        "price_per_turn_s": 0.4324884793108954,
+        "simwall_per_turn_s": 0.5381286769001024,
+        "queue_wait_mean_s": 4.393476236242335,
+        "max_running": 8,
+        "warmup_end_s": 76.49557880824676
+       },
+       {
+        "rep": 8,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         73,
+         202
+        ],
+        "reuse_rate": 0.3613861386138614,
+        "hit_tokens": 193920,
+        "reusable_tokens": 654448,
+        "token_reuse_ratio": 0.29631078405006966,
+        "hit_shape": {
+         "zero": 129,
+         "partial": 16,
+         "full": 57
+        },
+        "prefill_tokens_computed_later": 565669,
+        "prompt_tokens_later": 759589,
+        "requests_in_window": 233,
+        "price_s": 97.24389910889924,
+        "price_per_turn_s": 0.4173557901669495,
+        "simwall_per_turn_s": 0.5151381997845883,
+        "queue_wait_mean_s": 4.753714952588314,
+        "max_running": 8,
+        "warmup_end_s": 65.11491606020931
+       },
+       {
+        "rep": 9,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         34,
+         193
+        ],
+        "reuse_rate": 0.17616580310880828,
+        "hit_tokens": 82608,
+        "reusable_tokens": 632784,
+        "token_reuse_ratio": 0.13054691648334976,
+        "hit_shape": {
+         "zero": 159,
+         "partial": 12,
+         "full": 22
+        },
+        "prefill_tokens_computed_later": 650696,
+        "prompt_tokens_later": 733304,
+        "requests_in_window": 216,
+        "price_s": 98.54170124308304,
+        "price_per_turn_s": 0.45621157982908817,
+        "simwall_per_turn_s": 0.5555934098582005,
+        "queue_wait_mean_s": 6.2093590605278655,
+        "max_running": 8,
+        "warmup_end_s": 61.598154229008934
+       }
+      ]
+     },
+     "GPU_LONG_KV": {
+      "reuse": [
+       1933,
+       2407
+      ],
+      "reuse_rate": 0.8030743664312422,
+      "hit_tokens": 6163680,
+      "reusable_tokens": 7889456,
+      "token_reuse_ratio": 0.7812553869366912,
+      "hit_shape": {
+       "zero": 474,
+       "partial": 123,
+       "full": 1810
+      },
+      "partial_fraction": 0.051100955546323226,
+      "prefill_tokens_computed_later": 2978370,
+      "price_per_turn_s_pooled": 0.3328487421456705,
+      "queue_wait_mean_s": 3.2389372153158007,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         210,
+         254
+        ],
+        "reuse_rate": 0.8267716535433071,
+        "hit_tokens": 691024,
+        "reusable_tokens": 845888,
+        "token_reuse_ratio": 0.8169213891200726,
+        "hit_shape": {
+         "zero": 44,
+         "partial": 4,
+         "full": 206
+        },
+        "prefill_tokens_computed_later": 286971,
+        "prompt_tokens_later": 977995,
+        "requests_in_window": 290,
+        "price_s": 91.42115484666452,
+        "price_per_turn_s": 0.3152453615402225,
+        "simwall_per_turn_s": 0.41379550603662074,
+        "queue_wait_mean_s": 2.41779178467038,
+        "max_running": 8,
+        "warmup_end_s": 72.69972164267676
+       },
+       {
+        "rep": 1,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         163,
+         232
+        ],
+        "reuse_rate": 0.7025862068965517,
+        "hit_tokens": 493088,
+        "reusable_tokens": 761664,
+        "token_reuse_ratio": 0.6473825728930342,
+        "hit_shape": {
+         "zero": 69,
+         "partial": 29,
+         "full": 134
+        },
+        "prefill_tokens_computed_later": 389140,
+        "prompt_tokens_later": 882228,
+        "requests_in_window": 265,
+        "price_s": 93.68908922598376,
+        "price_per_turn_s": 0.3535437329282406,
+        "simwall_per_turn_s": 0.4528801604928774,
+        "queue_wait_mean_s": 4.327831521671147,
+        "max_running": 8,
+        "warmup_end_s": 85.0081504397849
+       },
+       {
+        "rep": 2,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         224,
+         254
+        ],
+        "reuse_rate": 0.8818897637795275,
+        "hit_tokens": 728336,
+        "reusable_tokens": 827472,
+        "token_reuse_ratio": 0.8801941334570837,
+        "hit_shape": {
+         "zero": 30,
+         "partial": 2,
+         "full": 222
+        },
+        "prefill_tokens_computed_later": 231191,
+        "prompt_tokens_later": 959527,
+        "requests_in_window": 289,
+        "price_s": 91.18318529486368,
+        "price_per_turn_s": 0.31551275188534145,
+        "simwall_per_turn_s": 0.41525804692488516,
+        "queue_wait_mean_s": 2.599661142980644,
+        "max_running": 8,
+        "warmup_end_s": 80.31355179882635
+       },
+       {
+        "rep": 3,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         203,
+         254
+        ],
+        "reuse_rate": 0.7992125984251969,
+        "hit_tokens": 675168,
+        "reusable_tokens": 841568,
+        "token_reuse_ratio": 0.8022738507167573,
+        "hit_shape": {
+         "zero": 51,
+         "partial": 8,
+         "full": 195
+        },
+        "prefill_tokens_computed_later": 298675,
+        "prompt_tokens_later": 973843,
+        "requests_in_window": 289,
+        "price_s": 91.08639968828619,
+        "price_per_turn_s": 0.3151778535926858,
+        "simwall_per_turn_s": 0.41525840278699516,
+        "queue_wait_mean_s": 2.9596897492418,
+        "max_running": 8,
+        "warmup_end_s": 75.61147212368449
+       },
+       {
+        "rep": 4,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         218,
+         249
+        ],
+        "reuse_rate": 0.8755020080321285,
+        "hit_tokens": 707264,
+        "reusable_tokens": 819488,
+        "token_reuse_ratio": 0.8630559568901558,
+        "hit_shape": {
+         "zero": 31,
+         "partial": 13,
+         "full": 205
+        },
+        "prefill_tokens_computed_later": 241827,
+        "prompt_tokens_later": 949091,
+        "requests_in_window": 287,
+        "price_s": 90.6210490228603,
+        "price_per_turn_s": 0.3157527840517781,
+        "simwall_per_turn_s": 0.41835011875458833,
+        "queue_wait_mean_s": 2.237529485365603,
+        "max_running": 8,
+        "warmup_end_s": 39.327500324583525
+       },
+       {
+        "rep": 5,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         186,
+         231
+        ],
+        "reuse_rate": 0.8051948051948052,
+        "hit_tokens": 571968,
+        "reusable_tokens": 756816,
+        "token_reuse_ratio": 0.7557556922686623,
+        "hit_shape": {
+         "zero": 45,
+         "partial": 20,
+         "full": 166
+        },
+        "prefill_tokens_computed_later": 305108,
+        "prompt_tokens_later": 877076,
+        "requests_in_window": 265,
+        "price_s": 92.11577283559231,
+        "price_per_turn_s": 0.3476066899456314,
+        "simwall_per_turn_s": 0.4528483440084098,
+        "queue_wait_mean_s": 3.8097798678660646,
+        "max_running": 8,
+        "warmup_end_s": 34.464362393044425
+       },
+       {
+        "rep": 6,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         191,
+         234
+        ],
+        "reuse_rate": 0.8162393162393162,
+        "hit_tokens": 604144,
+        "reusable_tokens": 765136,
+        "token_reuse_ratio": 0.789590347336944,
+        "hit_shape": {
+         "zero": 43,
+         "partial": 13,
+         "full": 178
+        },
+        "prefill_tokens_computed_later": 282747,
+        "prompt_tokens_later": 886891,
+        "requests_in_window": 269,
+        "price_s": 91.16598321870478,
+        "price_per_turn_s": 0.33890700081302894,
+        "simwall_per_turn_s": 0.4461431757630994,
+        "queue_wait_mean_s": 3.291456600277644,
+        "max_running": 8,
+        "warmup_end_s": 78.09091864209084
+       },
+       {
+        "rep": 7,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         189,
+         233
+        ],
+        "reuse_rate": 0.8111587982832618,
+        "hit_tokens": 592192,
+        "reusable_tokens": 760000,
+        "token_reuse_ratio": 0.7792,
+        "hit_shape": {
+         "zero": 44,
+         "partial": 7,
+         "full": 182
+        },
+        "prefill_tokens_computed_later": 289160,
+        "prompt_tokens_later": 881352,
+        "requests_in_window": 270,
+        "price_s": 91.62113185539282,
+        "price_per_turn_s": 0.3393375253903438,
+        "simwall_per_turn_s": 0.4445102190848056,
+        "queue_wait_mean_s": 2.9530066195498748,
+        "max_running": 8,
+        "warmup_end_s": 76.2234024977901
+       },
+       {
+        "rep": 8,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         187,
+         239
+        ],
+        "reuse_rate": 0.7824267782426778,
+        "hit_tokens": 589936,
+        "reusable_tokens": 764288,
+        "token_reuse_ratio": 0.7718765700887623,
+        "hit_shape": {
+         "zero": 52,
+         "partial": 11,
+         "full": 176
+        },
+        "prefill_tokens_computed_later": 298749,
+        "prompt_tokens_later": 888685,
+        "requests_in_window": 276,
+        "price_s": 92.46889313078594,
+        "price_per_turn_s": 0.3350322214883549,
+        "simwall_per_turn_s": 0.4351529230489689,
+        "queue_wait_mean_s": 3.4574267544717574,
+        "max_running": 8,
+        "warmup_end_s": 66.57442294955577
+       },
+       {
+        "rep": 9,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "current",
+        "reuse": [
+         162,
+         227
+        ],
+        "reuse_rate": 0.7136563876651982,
+        "hit_tokens": 510560,
+        "reusable_tokens": 747136,
+        "token_reuse_ratio": 0.6833561761178688,
+        "hit_shape": {
+         "zero": 65,
+         "partial": 16,
+         "full": 146
+        },
+        "prefill_tokens_computed_later": 354802,
+        "prompt_tokens_later": 865362,
+        "requests_in_window": 259,
+        "price_s": 92.95702046077065,
+        "price_per_turn_s": 0.3589074149064504,
+        "simwall_per_turn_s": 0.4633637208924584,
+        "queue_wait_mean_s": 4.33519862706309,
+        "max_running": 8,
+        "warmup_end_s": 59.88088476973718
+       }
+      ]
+     },
+     "R_PRED": {
+      "per_rep": [
+       0.9078845998409311,
+       0.739209693737407,
+       0.8318314393484282,
+       0.7329635646510417,
+       0.8226417274817625,
+       0.7842973242723769,
+       0.7534517196311288,
+       0.7846163345923722,
+       0.8027496667875057,
+       0.7867126368009091
+      ],
+      "median": 0.7856644856966406
+     }
+    }
+   }
+  },
+  "qL": {
+   "SHORT_TOOL": {
+    "lo": {
+     "GPU_LONG_BASE": {
+      "reuse": [
+       3122,
+       3299
+      ],
+      "reuse_rate": 0.9463473779933314,
+      "hit_tokens": 5590048,
+      "reusable_tokens": 5914832,
+      "token_reuse_ratio": 0.9450899028070451,
+      "hit_shape": {
+       "zero": 177,
+       "partial": 7,
+       "full": 3115
+      },
+      "partial_fraction": 0.002121855107608366,
+      "prefill_tokens_computed_later": 379301,
+      "price_per_turn_s_pooled": 0.26623470697376966,
+      "queue_wait_mean_s": 1.2697170966661102,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         313,
+         330
+        ],
+        "reuse_rate": 0.9484848484848485,
+        "hit_tokens": 578512,
+        "reusable_tokens": 609920,
+        "token_reuse_ratio": 0.948504721930745,
+        "hit_shape": {
+         "zero": 17,
+         "partial": 1,
+         "full": 312
+        },
+        "prefill_tokens_computed_later": 36947,
+        "prompt_tokens_later": 615459,
+        "requests_in_window": 380,
+        "price_s": 100.35235404867447,
+        "price_per_turn_s": 0.2640851422333539,
+        "simwall_per_turn_s": 0.3158265201682128,
+        "queue_wait_mean_s": 0.9951220377858844,
+        "max_running": 8,
+        "warmup_end_s": 69.6362569156097
+       },
+       {
+        "rep": 1,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         325,
+         340
+        ],
+        "reuse_rate": 0.9558823529411765,
+        "hit_tokens": 589536,
+        "reusable_tokens": 615568,
+        "token_reuse_ratio": 0.9577106022405323,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 0,
+         "full": 325
+        },
+        "prefill_tokens_computed_later": 31690,
+        "prompt_tokens_later": 621226,
+        "requests_in_window": 389,
+        "price_s": 100.02840389612835,
+        "price_per_turn_s": 0.2571424264681963,
+        "simwall_per_turn_s": 0.30850716601309003,
+        "queue_wait_mean_s": 1.8528093025556605,
+        "max_running": 8,
+        "warmup_end_s": 78.11474188441846
+       },
+       {
+        "rep": 2,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         317,
+         338
+        ],
+        "reuse_rate": 0.9378698224852071,
+        "hit_tokens": 560640,
+        "reusable_tokens": 601088,
+        "token_reuse_ratio": 0.9327086882453152,
+        "hit_shape": {
+         "zero": 21,
+         "partial": 0,
+         "full": 317
+        },
+        "prefill_tokens_computed_later": 46076,
+        "prompt_tokens_later": 606716,
+        "requests_in_window": 383,
+        "price_s": 100.79155419277836,
+        "price_per_turn_s": 0.26316332687409494,
+        "simwall_per_turn_s": 0.313357267124944,
+        "queue_wait_mean_s": 1.0605825048565365,
+        "max_running": 8,
+        "warmup_end_s": 74.89089528969072
+       },
+       {
+        "rep": 3,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         317,
+         333
+        ],
+        "reuse_rate": 0.9519519519519519,
+        "hit_tokens": 548048,
+        "reusable_tokens": 577696,
+        "token_reuse_ratio": 0.9486788899351908,
+        "hit_shape": {
+         "zero": 16,
+         "partial": 0,
+         "full": 317
+        },
+        "prefill_tokens_computed_later": 35243,
+        "prompt_tokens_later": 583291,
+        "requests_in_window": 382,
+        "price_s": 101.25111617033419,
+        "price_per_turn_s": 0.26505527793281203,
+        "simwall_per_turn_s": 0.3141506039523324,
+        "queue_wait_mean_s": 0.7917953350716636,
+        "max_running": 8,
+        "warmup_end_s": 71.36738875780154
+       },
+       {
+        "rep": 4,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         308,
+         329
+        ],
+        "reuse_rate": 0.9361702127659575,
+        "hit_tokens": 547472,
+        "reusable_tokens": 586112,
+        "token_reuse_ratio": 0.9340740336317973,
+        "hit_shape": {
+         "zero": 21,
+         "partial": 0,
+         "full": 308
+        },
+        "prefill_tokens_computed_later": 44020,
+        "prompt_tokens_later": 591492,
+        "requests_in_window": 378,
+        "price_s": 100.82933559462019,
+        "price_per_turn_s": 0.26674427405984175,
+        "simwall_per_turn_s": 0.3174943275293775,
+        "queue_wait_mean_s": 0.6998179100069972,
+        "max_running": 8,
+        "warmup_end_s": 35.89689109480467
+       },
+       {
+        "rep": 5,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         314,
+         324
+        ],
+        "reuse_rate": 0.9691358024691358,
+        "hit_tokens": 571728,
+        "reusable_tokens": 590896,
+        "token_reuse_ratio": 0.9675611275080556,
+        "hit_shape": {
+         "zero": 10,
+         "partial": 2,
+         "full": 312
+        },
+        "prefill_tokens_computed_later": 24356,
+        "prompt_tokens_later": 596084,
+        "requests_in_window": 371,
+        "price_s": 100.18231364438506,
+        "price_per_turn_s": 0.2700331904161322,
+        "simwall_per_turn_s": 0.3234779753934923,
+        "queue_wait_mean_s": 1.6485387256392146,
+        "max_running": 8,
+        "warmup_end_s": 33.15643899612125
+       },
+       {
+        "rep": 6,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         297,
+         319
+        ],
+        "reuse_rate": 0.9310344827586207,
+        "hit_tokens": 541616,
+        "reusable_tokens": 584016,
+        "token_reuse_ratio": 0.9273992493356347,
+        "hit_shape": {
+         "zero": 22,
+         "partial": 0,
+         "full": 297
+        },
+        "prefill_tokens_computed_later": 47648,
+        "prompt_tokens_later": 589264,
+        "requests_in_window": 367,
+        "price_s": 100.28596004354311,
+        "price_per_turn_s": 0.27325874671265155,
+        "simwall_per_turn_s": 0.3269776158163977,
+        "queue_wait_mean_s": 1.4098892025318728,
+        "max_running": 8,
+        "warmup_end_s": 75.67869224222135
+       },
+       {
+        "rep": 7,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         307,
+         328
+        ],
+        "reuse_rate": 0.9359756097560976,
+        "hit_tokens": 536848,
+        "reusable_tokens": 575936,
+        "token_reuse_ratio": 0.9321313479275475,
+        "hit_shape": {
+         "zero": 21,
+         "partial": 1,
+         "full": 306
+        },
+        "prefill_tokens_computed_later": 44517,
+        "prompt_tokens_later": 581365,
+        "requests_in_window": 376,
+        "price_s": 100.99084889990219,
+        "price_per_turn_s": 0.2685926832444207,
+        "simwall_per_turn_s": 0.3191666918588351,
+        "queue_wait_mean_s": 1.2849705360506958,
+        "max_running": 8,
+        "warmup_end_s": 70.82023894483383
+       },
+       {
+        "rep": 8,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         313,
+         332
+        ],
+        "reuse_rate": 0.9427710843373494,
+        "hit_tokens": 555216,
+        "reusable_tokens": 585136,
+        "token_reuse_ratio": 0.9488665882803314,
+        "hit_shape": {
+         "zero": 19,
+         "partial": 0,
+         "full": 313
+        },
+        "prefill_tokens_computed_later": 35485,
+        "prompt_tokens_later": 590701,
+        "requests_in_window": 382,
+        "price_s": 100.91830404741779,
+        "price_per_turn_s": 0.2641840420089471,
+        "simwall_per_turn_s": 0.3141768566693706,
+        "queue_wait_mean_s": 1.4463451530781795,
+        "max_running": 8,
+        "warmup_end_s": 66.81521328913495
+       },
+       {
+        "rep": 9,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         311,
+         326
+        ],
+        "reuse_rate": 0.9539877300613497,
+        "hit_tokens": 560432,
+        "reusable_tokens": 588464,
+        "token_reuse_ratio": 0.9523641208298214,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 3,
+         "full": 308
+        },
+        "prefill_tokens_computed_later": 33319,
+        "prompt_tokens_later": 593751,
+        "requests_in_window": 372,
+        "price_s": 100.7370018230655,
+        "price_per_turn_s": 0.2707983919974879,
+        "simwall_per_turn_s": 0.32260894548639757,
+        "queue_wait_mean_s": 1.5073002590843982,
+        "max_running": 8,
+        "warmup_end_s": 56.93518181468708
+       }
+      ]
+     },
+     "GPU_LONG_KV": {
+      "reuse": [
+       3189,
+       3317
+      ],
+      "reuse_rate": 0.9614109134760326,
+      "hit_tokens": 5719248,
+      "reusable_tokens": 5952896,
+      "token_reuse_ratio": 0.9607505321779517,
+      "hit_shape": {
+       "zero": 128,
+       "partial": 4,
+       "full": 3185
+      },
+      "partial_fraction": 0.0012059089538739825,
+      "prefill_tokens_computed_later": 288461,
+      "price_per_turn_s_pooled": 0.26479391131072416,
+      "queue_wait_mean_s": 1.240935073186567,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         315,
+         330
+        ],
+        "reuse_rate": 0.9545454545454546,
+        "hit_tokens": 583984,
+        "reusable_tokens": 610448,
+        "token_reuse_ratio": 0.9566482321180511,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 0,
+         "full": 315
+        },
+        "prefill_tokens_computed_later": 32008,
+        "prompt_tokens_later": 615992,
+        "requests_in_window": 379,
+        "price_s": 100.15313146132368,
+        "price_per_turn_s": 0.2642562835391126,
+        "simwall_per_turn_s": 0.3166665913812571,
+        "queue_wait_mean_s": 0.9214372291274285,
+        "max_running": 8,
+        "warmup_end_s": 69.51832810651281
+       },
+       {
+        "rep": 1,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         331,
+         342
+        ],
+        "reuse_rate": 0.9678362573099415,
+        "hit_tokens": 602736,
+        "reusable_tokens": 621152,
+        "token_reuse_ratio": 0.9703518623460924,
+        "hit_shape": {
+         "zero": 11,
+         "partial": 0,
+         "full": 331
+        },
+        "prefill_tokens_computed_later": 24112,
+        "prompt_tokens_later": 626848,
+        "requests_in_window": 390,
+        "price_s": 99.86573709748039,
+        "price_per_turn_s": 0.256065992557642,
+        "simwall_per_turn_s": 0.3077349951398416,
+        "queue_wait_mean_s": 1.8582219330052925,
+        "max_running": 8,
+        "warmup_end_s": 77.8623612781744
+       },
+       {
+        "rep": 2,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         330,
+         343
+        ],
+        "reuse_rate": 0.9620991253644315,
+        "hit_tokens": 583024,
+        "reusable_tokens": 610512,
+        "token_reuse_ratio": 0.954975495977147,
+        "hit_shape": {
+         "zero": 13,
+         "partial": 3,
+         "full": 327
+        },
+        "prefill_tokens_computed_later": 33192,
+        "prompt_tokens_later": 616216,
+        "requests_in_window": 388,
+        "price_s": 100.62917789169943,
+        "price_per_turn_s": 0.25935355126726656,
+        "simwall_per_turn_s": 0.30929101622332733,
+        "queue_wait_mean_s": 1.0125849725586307,
+        "max_running": 8,
+        "warmup_end_s": 74.70032934501596
+       },
+       {
+        "rep": 3,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         323,
+         335
+        ],
+        "reuse_rate": 0.9641791044776119,
+        "hit_tokens": 561024,
+        "reusable_tokens": 583184,
+        "token_reuse_ratio": 0.9620017010068863,
+        "hit_shape": {
+         "zero": 12,
+         "partial": 0,
+         "full": 323
+        },
+        "prefill_tokens_computed_later": 27791,
+        "prompt_tokens_later": 588815,
+        "requests_in_window": 383,
+        "price_s": 101.3040184998159,
+        "price_per_turn_s": 0.2645013537854201,
+        "simwall_per_turn_s": 0.31333859790135765,
+        "queue_wait_mean_s": 0.8025907325224243,
+        "max_running": 8,
+        "warmup_end_s": 71.49342714390642
+       },
+       {
+        "rep": 4,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         314,
+         329
+        ],
+        "reuse_rate": 0.9544072948328267,
+        "hit_tokens": 558464,
+        "reusable_tokens": 585680,
+        "token_reuse_ratio": 0.9535309383963939,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 0,
+         "full": 314
+        },
+        "prefill_tokens_computed_later": 32600,
+        "prompt_tokens_later": 591064,
+        "requests_in_window": 378,
+        "price_s": 100.70677301891509,
+        "price_per_turn_s": 0.2664200344415743,
+        "simwall_per_turn_s": 0.3174789757399775,
+        "queue_wait_mean_s": 0.6809836611716776,
+        "max_running": 8,
+        "warmup_end_s": 35.89689109480467
+       },
+       {
+        "rep": 5,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         314,
+         324
+        ],
+        "reuse_rate": 0.9691358024691358,
+        "hit_tokens": 574704,
+        "reusable_tokens": 590896,
+        "token_reuse_ratio": 0.9725975467764209,
+        "hit_shape": {
+         "zero": 10,
+         "partial": 0,
+         "full": 314
+        },
+        "prefill_tokens_computed_later": 21380,
+        "prompt_tokens_later": 596084,
+        "requests_in_window": 371,
+        "price_s": 100.12133823068369,
+        "price_per_turn_s": 0.26986883620130375,
+        "simwall_per_turn_s": 0.32345419632774236,
+        "queue_wait_mean_s": 1.6171923195599,
+        "max_running": 8,
+        "warmup_end_s": 33.100301889751414
+       },
+       {
+        "rep": 6,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         302,
+         320
+        ],
+        "reuse_rate": 0.94375,
+        "hit_tokens": 551632,
+        "reusable_tokens": 586160,
+        "token_reuse_ratio": 0.9410945816841818,
+        "hit_shape": {
+         "zero": 18,
+         "partial": 0,
+         "full": 302
+        },
+        "prefill_tokens_computed_later": 39787,
+        "prompt_tokens_later": 591419,
+        "requests_in_window": 369,
+        "price_s": 100.22119565667954,
+        "price_per_turn_s": 0.2716021562511641,
+        "simwall_per_turn_s": 0.325228729941967,
+        "queue_wait_mean_s": 1.3928487502832403,
+        "max_running": 8,
+        "warmup_end_s": 75.62216048417145
+       },
+       {
+        "rep": 7,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         320,
+         333
+        ],
+        "reuse_rate": 0.960960960960961,
+        "hit_tokens": 560208,
+        "reusable_tokens": 584224,
+        "token_reuse_ratio": 0.958892479596867,
+        "hit_shape": {
+         "zero": 13,
+         "partial": 0,
+         "full": 320
+        },
+        "prefill_tokens_computed_later": 29523,
+        "prompt_tokens_later": 589731,
+        "requests_in_window": 382,
+        "price_s": 100.86436116538304,
+        "price_per_turn_s": 0.26404283027587183,
+        "simwall_per_turn_s": 0.3141612518915584,
+        "queue_wait_mean_s": 1.254264470172601,
+        "max_running": 8,
+        "warmup_end_s": 70.82023894483383
+       },
+       {
+        "rep": 8,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         320,
+         332
+        ],
+        "reuse_rate": 0.963855421686747,
+        "hit_tokens": 565568,
+        "reusable_tokens": 585952,
+        "token_reuse_ratio": 0.9652121675495604,
+        "hit_shape": {
+         "zero": 12,
+         "partial": 1,
+         "full": 319
+        },
+        "prefill_tokens_computed_later": 25962,
+        "prompt_tokens_later": 591530,
+        "requests_in_window": 382,
+        "price_s": 100.7933276151981,
+        "price_per_turn_s": 0.263856878573817,
+        "simwall_per_turn_s": 0.31414686427282384,
+        "queue_wait_mean_s": 1.4124038487633173,
+        "max_running": 8,
+        "warmup_end_s": 66.56946289118218
+       },
+       {
+        "rep": 9,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         320,
+         329
+        ],
+        "reuse_rate": 0.9726443768996961,
+        "hit_tokens": 577904,
+        "reusable_tokens": 594688,
+        "token_reuse_ratio": 0.9717767972449419,
+        "hit_shape": {
+         "zero": 9,
+         "partial": 0,
+         "full": 320
+        },
+        "prefill_tokens_computed_later": 22106,
+        "prompt_tokens_later": 600010,
+        "requests_in_window": 374,
+        "price_s": 100.49862669833011,
+        "price_per_turn_s": 0.2687129056105083,
+        "simwall_per_turn_s": 0.3208678182989938,
+        "queue_wait_mean_s": 1.456822814701157,
+        "max_running": 8,
+        "warmup_end_s": 56.51268553270149
+       }
+      ]
+     },
+     "R_PRED": {
+      "per_rep": [
+       1.0006480535190712,
+       0.9958138611144847,
+       0.9855231515269182,
+       0.997910156131536,
+       0.9987844551887375,
+       0.9993913555049466,
+       0.9939376489081629,
+       0.9830603986914697,
+       0.9987616078827388,
+       0.9922987490006996
+      ],
+      "median": 0.9968620086230103
+     }
+    },
+    "hi": {
+     "GPU_LONG_BASE": {
+      "reuse": [
+       3111,
+       3290
+      ],
+      "reuse_rate": 0.9455927051671732,
+      "hit_tokens": 5571232,
+      "reusable_tokens": 5905040,
+      "token_reuse_ratio": 0.9434706623494507,
+      "hit_shape": {
+       "zero": 179,
+       "partial": 9,
+       "full": 3102
+      },
+      "partial_fraction": 0.002735562310030395,
+      "prefill_tokens_computed_later": 388230,
+      "price_per_turn_s_pooled": 0.26759541683366295,
+      "queue_wait_mean_s": 1.2870343176373473,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         310,
+         328
+        ],
+        "reuse_rate": 0.9451219512195121,
+        "hit_tokens": 572912,
+        "reusable_tokens": 606608,
+        "token_reuse_ratio": 0.944451771160288,
+        "hit_shape": {
+         "zero": 18,
+         "partial": 1,
+         "full": 309
+        },
+        "prefill_tokens_computed_later": 39207,
+        "prompt_tokens_later": 612119,
+        "requests_in_window": 376,
+        "price_s": 100.3181551297231,
+        "price_per_turn_s": 0.26680360406841247,
+        "simwall_per_turn_s": 0.3191570665642384,
+        "queue_wait_mean_s": 0.9461462004290527,
+        "max_running": 8,
+        "warmup_end_s": 70.2677787839689
+       },
+       {
+        "rep": 1,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         323,
+         338
+        ],
+        "reuse_rate": 0.9556213017751479,
+        "hit_tokens": 586000,
+        "reusable_tokens": 613264,
+        "token_reuse_ratio": 0.9555428004904902,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 1,
+         "full": 322
+        },
+        "prefill_tokens_computed_later": 32903,
+        "prompt_tokens_later": 618903,
+        "requests_in_window": 385,
+        "price_s": 100.07466296735902,
+        "price_per_turn_s": 0.2599341895256078,
+        "simwall_per_turn_s": 0.31168959270409674,
+        "queue_wait_mean_s": 1.8890874948072218,
+        "max_running": 8,
+        "warmup_end_s": 77.59952943607802
+       },
+       {
+        "rep": 2,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         321,
+         340
+        ],
+        "reuse_rate": 0.9441176470588235,
+        "hit_tokens": 566000,
+        "reusable_tokens": 605216,
+        "token_reuse_ratio": 0.9352032993179294,
+        "hit_shape": {
+         "zero": 19,
+         "partial": 1,
+         "full": 320
+        },
+        "prefill_tokens_computed_later": 44879,
+        "prompt_tokens_later": 610879,
+        "requests_in_window": 385,
+        "price_s": 100.88920212419808,
+        "price_per_turn_s": 0.2620498756472677,
+        "simwall_per_turn_s": 0.3117156256295224,
+        "queue_wait_mean_s": 1.0743590612664795,
+        "max_running": 8,
+        "warmup_end_s": 74.21778549742656
+       },
+       {
+        "rep": 3,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         318,
+         334
+        ],
+        "reuse_rate": 0.9520958083832335,
+        "hit_tokens": 549216,
+        "reusable_tokens": 580288,
+        "token_reuse_ratio": 0.9464541744788795,
+        "hit_shape": {
+         "zero": 16,
+         "partial": 1,
+         "full": 317
+        },
+        "prefill_tokens_computed_later": 36706,
+        "prompt_tokens_later": 585922,
+        "requests_in_window": 381,
+        "price_s": 101.30875935785362,
+        "price_per_turn_s": 0.2659022555324242,
+        "simwall_per_turn_s": 0.31498191506610307,
+        "queue_wait_mean_s": 0.8419881460513009,
+        "max_running": 8,
+        "warmup_end_s": 71.29499027834477
+       },
+       {
+        "rep": 4,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         305,
+         325
+        ],
+        "reuse_rate": 0.9384615384615385,
+        "hit_tokens": 541264,
+        "reusable_tokens": 579440,
+        "token_reuse_ratio": 0.9341156979152285,
+        "hit_shape": {
+         "zero": 20,
+         "partial": 1,
+         "full": 304
+        },
+        "prefill_tokens_computed_later": 43488,
+        "prompt_tokens_later": 584752,
+        "requests_in_window": 374,
+        "price_s": 100.98916130942636,
+        "price_per_turn_s": 0.27002449547974966,
+        "simwall_per_turn_s": 0.32086582012332204,
+        "queue_wait_mean_s": 0.7264335408908202,
+        "max_running": 8,
+        "warmup_end_s": 35.975898554402725
+       },
+       {
+        "rep": 5,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         309,
+         321
+        ],
+        "reuse_rate": 0.9626168224299065,
+        "hit_tokens": 564496,
+        "reusable_tokens": 584928,
+        "token_reuse_ratio": 0.9650692050987472,
+        "hit_shape": {
+         "zero": 12,
+         "partial": 0,
+         "full": 309
+        },
+        "prefill_tokens_computed_later": 25569,
+        "prompt_tokens_later": 590065,
+        "requests_in_window": 369,
+        "price_s": 100.38914559325654,
+        "price_per_turn_s": 0.27205730513077653,
+        "simwall_per_turn_s": 0.32520711257497775,
+        "queue_wait_mean_s": 1.6208758056033623,
+        "max_running": 8,
+        "warmup_end_s": 33.499485482891785
+       },
+       {
+        "rep": 6,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         296,
+         320
+        ],
+        "reuse_rate": 0.925,
+        "hit_tokens": 539952,
+        "reusable_tokens": 585936,
+        "token_reuse_ratio": 0.9215204390923241,
+        "hit_shape": {
+         "zero": 24,
+         "partial": 1,
+         "full": 295
+        },
+        "prefill_tokens_computed_later": 51233,
+        "prompt_tokens_later": 591185,
+        "requests_in_window": 367,
+        "price_s": 100.44968722743376,
+        "price_per_turn_s": 0.27370486982951975,
+        "simwall_per_turn_s": 0.32700941381050475,
+        "queue_wait_mean_s": 1.4217801830800652,
+        "max_running": 8,
+        "warmup_end_s": 76.44787928273463
+       },
+       {
+        "rep": 7,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         311,
+         331
+        ],
+        "reuse_rate": 0.9395770392749244,
+        "hit_tokens": 543264,
+        "reusable_tokens": 580528,
+        "token_reuse_ratio": 0.9358101590276438,
+        "hit_shape": {
+         "zero": 20,
+         "partial": 1,
+         "full": 310
+        },
+        "prefill_tokens_computed_later": 42741,
+        "prompt_tokens_later": 586005,
+        "requests_in_window": 378,
+        "price_s": 101.0988737625885,
+        "price_per_turn_s": 0.26745733799626586,
+        "simwall_per_turn_s": 0.31747592826018006,
+        "queue_wait_mean_s": 1.2863038947059249,
+        "max_running": 8,
+        "warmup_end_s": 71.76340983357896
+       },
+       {
+        "rep": 8,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         309,
+         328
+        ],
+        "reuse_rate": 0.9420731707317073,
+        "hit_tokens": 548688,
+        "reusable_tokens": 579200,
+        "token_reuse_ratio": 0.9473204419889503,
+        "hit_shape": {
+         "zero": 19,
+         "partial": 1,
+         "full": 308
+        },
+        "prefill_tokens_computed_later": 36028,
+        "prompt_tokens_later": 584716,
+        "requests_in_window": 378,
+        "price_s": 101.03231192419646,
+        "price_per_turn_s": 0.2672812484767102,
+        "simwall_per_turn_s": 0.3174781076213882,
+        "queue_wait_mean_s": 1.527515575054726,
+        "max_running": 8,
+        "warmup_end_s": 66.66621183656895
+       },
+       {
+        "rep": 9,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         309,
+         325
+        ],
+        "reuse_rate": 0.9507692307692308,
+        "hit_tokens": 559440,
+        "reusable_tokens": 589632,
+        "token_reuse_ratio": 0.9487951807228916,
+        "hit_shape": {
+         "zero": 16,
+         "partial": 1,
+         "full": 308
+        },
+        "prefill_tokens_computed_later": 35476,
+        "prompt_tokens_later": 594916,
+        "requests_in_window": 371,
+        "price_s": 100.67918956587202,
+        "price_per_turn_s": 0.2713724786142103,
+        "simwall_per_turn_s": 0.32347912183827404,
+        "queue_wait_mean_s": 1.5358532744845184,
+        "max_running": 8,
+        "warmup_end_s": 56.3933102620673
+       }
+      ]
+     },
+     "GPU_LONG_KV": {
+      "reuse": [
+       3187,
+       3307
+      ],
+      "reuse_rate": 0.9637133353492592,
+      "hit_tokens": 5718816,
+      "reusable_tokens": 5937024,
+      "token_reuse_ratio": 0.9632462324558567,
+      "hit_shape": {
+       "zero": 120,
+       "partial": 2,
+       "full": 3185
+      },
+      "partial_fraction": 0.0006047777441790142,
+      "prefill_tokens_computed_later": 272941,
+      "price_per_turn_s_pooled": 0.26597543924344286,
+      "queue_wait_mean_s": 1.263659475845718,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         317,
+         331
+        ],
+        "reuse_rate": 0.9577039274924471,
+        "hit_tokens": 585728,
+        "reusable_tokens": 610704,
+        "token_reuse_ratio": 0.9591029369383531,
+        "hit_shape": {
+         "zero": 14,
+         "partial": 0,
+         "full": 317
+        },
+        "prefill_tokens_computed_later": 30541,
+        "prompt_tokens_later": 616269,
+        "requests_in_window": 379,
+        "price_s": 100.26149037052008,
+        "price_per_turn_s": 0.2645421909512403,
+        "simwall_per_turn_s": 0.3166240346180529,
+        "queue_wait_mean_s": 0.9159607887701264,
+        "max_running": 8,
+        "warmup_end_s": 70.19478790627171
+       },
+       {
+        "rep": 1,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         330,
+         339
+        ],
+        "reuse_rate": 0.9734513274336283,
+        "hit_tokens": 600064,
+        "reusable_tokens": 615424,
+        "token_reuse_ratio": 0.9750415973377704,
+        "hit_shape": {
+         "zero": 9,
+         "partial": 0,
+         "full": 330
+        },
+        "prefill_tokens_computed_later": 21009,
+        "prompt_tokens_later": 621073,
+        "requests_in_window": 388,
+        "price_s": 99.91684192615259,
+        "price_per_turn_s": 0.2575176338302902,
+        "simwall_per_turn_s": 0.3093044158753304,
+        "queue_wait_mean_s": 1.8699566794199296,
+        "max_running": 8,
+        "warmup_end_s": 78.01090517722044
+       },
+       {
+        "rep": 2,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         329,
+         341
+        ],
+        "reuse_rate": 0.9648093841642229,
+        "hit_tokens": 583168,
+        "reusable_tokens": 607472,
+        "token_reuse_ratio": 0.9599915716279928,
+        "hit_shape": {
+         "zero": 12,
+         "partial": 1,
+         "full": 328
+        },
+        "prefill_tokens_computed_later": 29979,
+        "prompt_tokens_later": 613147,
+        "requests_in_window": 386,
+        "price_s": 100.76123484363403,
+        "price_per_turn_s": 0.2610394685068239,
+        "simwall_per_turn_s": 0.31090203336526057,
+        "queue_wait_mean_s": 1.0379575113408774,
+        "max_running": 8,
+        "warmup_end_s": 74.08220888694827
+       },
+       {
+        "rep": 3,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         322,
+         333
+        ],
+        "reuse_rate": 0.9669669669669669,
+        "hit_tokens": 557616,
+        "reusable_tokens": 578288,
+        "token_reuse_ratio": 0.9642531057189497,
+        "hit_shape": {
+         "zero": 11,
+         "partial": 0,
+         "full": 322
+        },
+        "prefill_tokens_computed_later": 26283,
+        "prompt_tokens_later": 583899,
+        "requests_in_window": 381,
+        "price_s": 101.33488386913346,
+        "price_per_turn_s": 0.2659708238034999,
+        "simwall_per_turn_s": 0.31496531315656345,
+        "queue_wait_mean_s": 0.7980756554990815,
+        "max_running": 8,
+        "warmup_end_s": 71.95605054268735
+       },
+       {
+        "rep": 4,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         311,
+         326
+        ],
+        "reuse_rate": 0.9539877300613497,
+        "hit_tokens": 554512,
+        "reusable_tokens": 581728,
+        "token_reuse_ratio": 0.9532152483634964,
+        "hit_shape": {
+         "zero": 15,
+         "partial": 0,
+         "full": 311
+        },
+        "prefill_tokens_computed_later": 32541,
+        "prompt_tokens_later": 587053,
+        "requests_in_window": 375,
+        "price_s": 100.974658001585,
+        "price_per_turn_s": 0.2692657546708933,
+        "simwall_per_turn_s": 0.32003374327163603,
+        "queue_wait_mean_s": 0.7152817060759353,
+        "max_running": 8,
+        "warmup_end_s": 35.975898554402725
+       },
+       {
+        "rep": 5,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         314,
+         323
+        ],
+        "reuse_rate": 0.9721362229102167,
+        "hit_tokens": 575120,
+        "reusable_tokens": 589280,
+        "token_reuse_ratio": 0.9759706760792832,
+        "hit_shape": {
+         "zero": 9,
+         "partial": 0,
+         "full": 314
+        },
+        "prefill_tokens_computed_later": 19324,
+        "prompt_tokens_later": 594444,
+        "requests_in_window": 370,
+        "price_s": 100.3831043999985,
+        "price_per_turn_s": 0.2713056875675635,
+        "simwall_per_turn_s": 0.3245745300494649,
+        "queue_wait_mean_s": 1.6382129140890884,
+        "max_running": 8,
+        "warmup_end_s": 33.43070938515713
+       },
+       {
+        "rep": 6,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         309,
+         325
+        ],
+        "reuse_rate": 0.9507692307692308,
+        "hit_tokens": 563296,
+        "reusable_tokens": 595136,
+        "token_reuse_ratio": 0.9464996236154425,
+        "hit_shape": {
+         "zero": 16,
+         "partial": 1,
+         "full": 308
+        },
+        "prefill_tokens_computed_later": 37197,
+        "prompt_tokens_later": 600493,
+        "requests_in_window": 373,
+        "price_s": 100.32922524779241,
+        "price_per_turn_s": 0.2689791561603014,
+        "simwall_per_turn_s": 0.3217343209612856,
+        "queue_wait_mean_s": 1.4257926891061719,
+        "max_running": 8,
+        "warmup_end_s": 76.23141773850863
+       },
+       {
+        "rep": 7,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         321,
+         334
+        ],
+        "reuse_rate": 0.9610778443113772,
+        "hit_tokens": 560880,
+        "reusable_tokens": 584896,
+        "token_reuse_ratio": 0.9589397089397089,
+        "hit_shape": {
+         "zero": 13,
+         "partial": 0,
+         "full": 321
+        },
+        "prefill_tokens_computed_later": 29556,
+        "prompt_tokens_later": 590436,
+        "requests_in_window": 382,
+        "price_s": 100.9314736732752,
+        "price_per_turn_s": 0.2642185174693068,
+        "simwall_per_turn_s": 0.3141682937084472,
+        "queue_wait_mean_s": 1.2515707730409857,
+        "max_running": 8,
+        "warmup_end_s": 71.71448206027664
+       },
+       {
+        "rep": 8,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         314,
+         327
+        ],
+        "reuse_rate": 0.9602446483180428,
+        "hit_tokens": 557824,
+        "reusable_tokens": 578752,
+        "token_reuse_ratio": 0.9638394338162114,
+        "hit_shape": {
+         "zero": 13,
+         "partial": 0,
+         "full": 314
+        },
+        "prefill_tokens_computed_later": 26436,
+        "prompt_tokens_later": 584260,
+        "requests_in_window": 377,
+        "price_s": 100.93363915259015,
+        "price_per_turn_s": 0.267728485815889,
+        "simwall_per_turn_s": 0.3183184634174465,
+        "queue_wait_mean_s": 1.4964118585065802,
+        "max_running": 8,
+        "warmup_end_s": 66.4486347059604
+       },
+       {
+        "rep": 9,
+        "tool": "SHORT_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         320,
+         328
+        ],
+        "reuse_rate": 0.975609756097561,
+        "hit_tokens": 580608,
+        "reusable_tokens": 595344,
+        "token_reuse_ratio": 0.9752479238893816,
+        "hit_shape": {
+         "zero": 8,
+         "partial": 0,
+         "full": 320
+        },
+        "prefill_tokens_computed_later": 20075,
+        "prompt_tokens_later": 600683,
+        "requests_in_window": 373,
+        "price_s": 100.62451061250626,
+        "price_per_turn_s": 0.26977080593165215,
+        "simwall_per_turn_s": 0.3217386901999013,
+        "queue_wait_mean_s": 1.4873741826084037,
+        "max_running": 8,
+        "warmup_end_s": 56.708927233899004
+       }
+      ]
+     },
+     "R_PRED": {
+      "per_rep": [
+       0.9915240533385288,
+       0.990703201838404,
+       0.9961442182029353,
+       1.0002578702122644,
+       0.9971901037811095,
+       0.9972372821863699,
+       0.9827342726047884,
+       0.9878903284119118,
+       1.0016732836356,
+       0.9940978809246344
+      ],
+      "median": 0.9951210495637848
+     }
+    }
+   },
+   "LONG_TOOL": {
+    "lo": {
+     "GPU_LONG_BASE": {
+      "reuse": [
+       793,
+       1968
+      ],
+      "reuse_rate": 0.4029471544715447,
+      "hit_tokens": 2295552,
+      "reusable_tokens": 6469984,
+      "token_reuse_ratio": 0.3548002591660196,
+      "hit_shape": {
+       "zero": 1175,
+       "partial": 159,
+       "full": 634
+      },
+      "partial_fraction": 0.08079268292682927,
+      "prefill_tokens_computed_later": 5198662,
+      "price_per_turn_s_pooled": 0.4095492391229744,
+      "queue_wait_mean_s": 4.918053560627093,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         166,
+         225
+        ],
+        "reuse_rate": 0.7377777777777778,
+        "hit_tokens": 507968,
+        "reusable_tokens": 736032,
+        "token_reuse_ratio": 0.6901439067866615,
+        "hit_shape": {
+         "zero": 59,
+         "partial": 23,
+         "full": 143
+        },
+        "prefill_tokens_computed_later": 345142,
+        "prompt_tokens_later": 853110,
+        "requests_in_window": 259,
+        "price_s": 90.09381904772091,
+        "price_per_turn_s": 0.3478525831958336,
+        "simwall_per_turn_s": 0.46338718175460314,
+        "queue_wait_mean_s": 3.007907753901504,
+        "max_running": 8,
+        "warmup_end_s": 76.57098438610048
+       },
+       {
+        "rep": 1,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         12,
+         171
+        ],
+        "reuse_rate": 0.07017543859649122,
+        "hit_tokens": 24592,
+        "reusable_tokens": 546304,
+        "token_reuse_ratio": 0.04501522961574508,
+        "hit_shape": {
+         "zero": 159,
+         "partial": 7,
+         "full": 5
+        },
+        "prefill_tokens_computed_later": 610591,
+        "prompt_tokens_later": 635183,
+        "requests_in_window": 195,
+        "price_s": 94.8247494433149,
+        "price_per_turn_s": 0.48628076637597384,
+        "simwall_per_turn_s": 0.61557207727373,
+        "queue_wait_mean_s": 6.950723413446702,
+        "max_running": 8,
+        "warmup_end_s": 85.76515478254603
+       },
+       {
+        "rep": 2,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         156,
+         213
+        ],
+        "reuse_rate": 0.7323943661971831,
+        "hit_tokens": 479792,
+        "reusable_tokens": 687936,
+        "token_reuse_ratio": 0.6974369708810122,
+        "hit_shape": {
+         "zero": 57,
+         "partial": 32,
+         "full": 124
+        },
+        "prefill_tokens_computed_later": 318875,
+        "prompt_tokens_later": 798667,
+        "requests_in_window": 246,
+        "price_s": 90.24207799312448,
+        "price_per_turn_s": 0.36683771541920523,
+        "simwall_per_turn_s": 0.4878264847055612,
+        "queue_wait_mean_s": 3.5166084910349373,
+        "max_running": 8,
+        "warmup_end_s": 82.8980234380902
+       },
+       {
+        "rep": 3,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         58,
+         194
+        ],
+        "reuse_rate": 0.29896907216494845,
+        "hit_tokens": 151920,
+        "reusable_tokens": 655344,
+        "token_reuse_ratio": 0.23181718303669524,
+        "hit_shape": {
+         "zero": 136,
+         "partial": 26,
+         "full": 32
+        },
+        "prefill_tokens_computed_later": 604430,
+        "prompt_tokens_later": 756350,
+        "requests_in_window": 221,
+        "price_s": 92.56688024867553,
+        "price_per_turn_s": 0.41885466175871283,
+        "simwall_per_turn_s": 0.5432941280560301,
+        "queue_wait_mean_s": 5.173507147665265,
+        "max_running": 8,
+        "warmup_end_s": 77.04761856188497
+       },
+       {
+        "rep": 4,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         118,
+         210
+        ],
+        "reuse_rate": 0.5619047619047619,
+        "hit_tokens": 354496,
+        "reusable_tokens": 698272,
+        "token_reuse_ratio": 0.5076760918381376,
+        "hit_shape": {
+         "zero": 92,
+         "partial": 8,
+         "full": 110
+        },
+        "prefill_tokens_computed_later": 453117,
+        "prompt_tokens_later": 807613,
+        "requests_in_window": 243,
+        "price_s": 90.73625313231373,
+        "price_per_turn_s": 0.37340021865149686,
+        "simwall_per_turn_s": 0.4938437079877173,
+        "queue_wait_mean_s": 3.54195604883037,
+        "max_running": 8,
+        "warmup_end_s": 40.94772204914479
+       },
+       {
+        "rep": 5,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         54,
+         189
+        ],
+        "reuse_rate": 0.2857142857142857,
+        "hit_tokens": 142112,
+        "reusable_tokens": 625216,
+        "token_reuse_ratio": 0.22730064489712357,
+        "hit_shape": {
+         "zero": 135,
+         "partial": 9,
+         "full": 45
+        },
+        "prefill_tokens_computed_later": 581521,
+        "prompt_tokens_later": 723633,
+        "requests_in_window": 214,
+        "price_s": 92.98401699590354,
+        "price_per_turn_s": 0.4345047523173063,
+        "simwall_per_turn_s": 0.5611731247868633,
+        "queue_wait_mean_s": 5.630001054607348,
+        "max_running": 8,
+        "warmup_end_s": 35.19970157057369
+       },
+       {
+        "rep": 6,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         50,
+         185
+        ],
+        "reuse_rate": 0.2702702702702703,
+        "hit_tokens": 121392,
+        "reusable_tokens": 617728,
+        "token_reuse_ratio": 0.19651367592208868,
+        "hit_shape": {
+         "zero": 135,
+         "partial": 20,
+         "full": 30
+        },
+        "prefill_tokens_computed_later": 592587,
+        "prompt_tokens_later": 713979,
+        "requests_in_window": 212,
+        "price_s": 92.91739216501446,
+        "price_per_turn_s": 0.4382895856840305,
+        "simwall_per_turn_s": 0.5667723996022893,
+        "queue_wait_mean_s": 5.416980858979436,
+        "max_running": 8,
+        "warmup_end_s": 79.6847048879735
+       },
+       {
+        "rep": 7,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         68,
+         191
+        ],
+        "reuse_rate": 0.35602094240837695,
+        "hit_tokens": 205440,
+        "reusable_tokens": 637072,
+        "token_reuse_ratio": 0.32247532461009115,
+        "hit_shape": {
+         "zero": 123,
+         "partial": 11,
+         "full": 57
+        },
+        "prefill_tokens_computed_later": 531106,
+        "prompt_tokens_later": 736546,
+        "requests_in_window": 219,
+        "price_s": 91.96852640000981,
+        "price_per_turn_s": 0.41994760913246487,
+        "simwall_per_turn_s": 0.5479598043068811,
+        "queue_wait_mean_s": 4.604882285082823,
+        "max_running": 8,
+        "warmup_end_s": 78.2016166326149
+       },
+       {
+        "rep": 8,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         83,
+         199
+        ],
+        "reuse_rate": 0.41708542713567837,
+        "hit_tokens": 232400,
+        "reusable_tokens": 641120,
+        "token_reuse_ratio": 0.36249064137758924,
+        "hit_shape": {
+         "zero": 116,
+         "partial": 15,
+         "full": 68
+        },
+        "prefill_tokens_computed_later": 512300,
+        "prompt_tokens_later": 744700,
+        "requests_in_window": 231,
+        "price_s": 92.72897551789352,
+        "price_per_turn_s": 0.4014241364410975,
+        "simwall_per_turn_s": 0.519532723404877,
+        "queue_wait_mean_s": 4.861683433015833,
+        "max_running": 8,
+        "warmup_end_s": 65.46784096902338
+       },
+       {
+        "rep": 9,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         28,
+         191
+        ],
+        "reuse_rate": 0.14659685863874344,
+        "hit_tokens": 75440,
+        "reusable_tokens": 624960,
+        "token_reuse_ratio": 0.12071172555043523,
+        "hit_shape": {
+         "zero": 163,
+         "partial": 8,
+         "full": 20
+        },
+        "prefill_tokens_computed_later": 648993,
+        "prompt_tokens_later": 724433,
+        "requests_in_window": 214,
+        "price_s": 94.06129403921338,
+        "price_per_turn_s": 0.4395387571925859,
+        "simwall_per_turn_s": 0.5612124255781505,
+        "queue_wait_mean_s": 6.476285119706712,
+        "max_running": 8,
+        "warmup_end_s": 61.849124993249895
+       }
+      ]
+     },
+     "GPU_LONG_KV": {
+      "reuse": [
+       1874,
+       2351
+      ],
+      "reuse_rate": 0.7971076137813696,
+      "hit_tokens": 5994160,
+      "reusable_tokens": 7730512,
+      "token_reuse_ratio": 0.7753897801335797,
+      "hit_shape": {
+       "zero": 477,
+       "partial": 130,
+       "full": 1744
+      },
+      "partial_fraction": 0.05529561888558061,
+      "prefill_tokens_computed_later": 2959817,
+      "price_per_turn_s_pooled": 0.3284564391067408,
+      "queue_wait_mean_s": 3.392226477450863,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         205,
+         246
+        ],
+        "reuse_rate": 0.8333333333333334,
+        "hit_tokens": 674544,
+        "reusable_tokens": 822320,
+        "token_reuse_ratio": 0.8202938028991147,
+        "hit_shape": {
+         "zero": 41,
+         "partial": 6,
+         "full": 199
+        },
+        "prefill_tokens_computed_later": 275723,
+        "prompt_tokens_later": 950267,
+        "requests_in_window": 282,
+        "price_s": 88.30389927282529,
+        "price_per_turn_s": 0.31313439458448683,
+        "simwall_per_turn_s": 0.4257213546493896,
+        "queue_wait_mean_s": 2.5365628052531557,
+        "max_running": 8,
+        "warmup_end_s": 72.7352079530996
+       },
+       {
+        "rep": 1,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         163,
+         227
+        ],
+        "reuse_rate": 0.7180616740088106,
+        "hit_tokens": 506656,
+        "reusable_tokens": 741008,
+        "token_reuse_ratio": 0.6837389070023535,
+        "hit_shape": {
+         "zero": 64,
+         "partial": 29,
+         "full": 134
+        },
+        "prefill_tokens_computed_later": 352328,
+        "prompt_tokens_later": 858984,
+        "requests_in_window": 261,
+        "price_s": 89.85121287267965,
+        "price_per_turn_s": 0.3442575205849795,
+        "simwall_per_turn_s": 0.45983666739657264,
+        "queue_wait_mean_s": 4.460682981756307,
+        "max_running": 8,
+        "warmup_end_s": 82.72884307945186
+       },
+       {
+        "rep": 2,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         214,
+         244
+        ],
+        "reuse_rate": 0.8770491803278688,
+        "hit_tokens": 694304,
+        "reusable_tokens": 795104,
+        "token_reuse_ratio": 0.8732241316859178,
+        "hit_shape": {
+         "zero": 30,
+         "partial": 2,
+         "full": 212
+        },
+        "prefill_tokens_computed_later": 227665,
+        "prompt_tokens_later": 921969,
+        "requests_in_window": 279,
+        "price_s": 88.28202485256556,
+        "price_per_turn_s": 0.31642302814539625,
+        "simwall_per_turn_s": 0.430154674286172,
+        "queue_wait_mean_s": 2.717969706103678,
+        "max_running": 8,
+        "warmup_end_s": 81.3272908450307
+       },
+       {
+        "rep": 3,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         211,
+         255
+        ],
+        "reuse_rate": 0.8274509803921568,
+        "hit_tokens": 693328,
+        "reusable_tokens": 838352,
+        "token_reuse_ratio": 0.827012996927305,
+        "hit_shape": {
+         "zero": 44,
+         "partial": 10,
+         "full": 201
+        },
+        "prefill_tokens_computed_later": 277814,
+        "prompt_tokens_later": 971142,
+        "requests_in_window": 289,
+        "price_s": 87.46990932109658,
+        "price_per_turn_s": 0.3026640460937598,
+        "simwall_per_turn_s": 0.4152842522729708,
+        "queue_wait_mean_s": 2.989640670010545,
+        "max_running": 8,
+        "warmup_end_s": 74.51483046645
+       },
+       {
+        "rep": 4,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         205,
+         240
+        ],
+        "reuse_rate": 0.8541666666666666,
+        "hit_tokens": 656560,
+        "reusable_tokens": 791072,
+        "token_reuse_ratio": 0.8299623801626148,
+        "hit_shape": {
+         "zero": 35,
+         "partial": 12,
+         "full": 193
+        },
+        "prefill_tokens_computed_later": 259454,
+        "prompt_tokens_later": 916014,
+        "requests_in_window": 276,
+        "price_s": 87.80084672779917,
+        "price_per_turn_s": 0.3181190098833303,
+        "simwall_per_turn_s": 0.4348346428097007,
+        "queue_wait_mean_s": 2.5166072856676767,
+        "max_running": 8,
+        "warmup_end_s": 39.909139472002416
+       },
+       {
+        "rep": 5,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         172,
+         227
+        ],
+        "reuse_rate": 0.7577092511013216,
+        "hit_tokens": 535424,
+        "reusable_tokens": 745280,
+        "token_reuse_ratio": 0.718419922713611,
+        "hit_shape": {
+         "zero": 55,
+         "partial": 16,
+         "full": 156
+        },
+        "prefill_tokens_computed_later": 328023,
+        "prompt_tokens_later": 863447,
+        "requests_in_window": 260,
+        "price_s": 89.18704294046147,
+        "price_per_turn_s": 0.34302708823254413,
+        "simwall_per_turn_s": 0.46160420175616107,
+        "queue_wait_mean_s": 4.0638618012759995,
+        "max_running": 8,
+        "warmup_end_s": 34.97073551866612
+       },
+       {
+        "rep": 6,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         185,
+         227
+        ],
+        "reuse_rate": 0.8149779735682819,
+        "hit_tokens": 594208,
+        "reusable_tokens": 752848,
+        "token_reuse_ratio": 0.789280173421461,
+        "hit_shape": {
+         "zero": 42,
+         "partial": 14,
+         "full": 171
+        },
+        "prefill_tokens_computed_later": 276750,
+        "prompt_tokens_later": 870958,
+        "requests_in_window": 262,
+        "price_s": 88.14389894871883,
+        "price_per_turn_s": 0.3364270952241177,
+        "simwall_per_turn_s": 0.4580656830804291,
+        "queue_wait_mean_s": 3.496929381184056,
+        "max_running": 8,
+        "warmup_end_s": 77.61406737999867
+       },
+       {
+        "rep": 7,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         183,
+         228
+        ],
+        "reuse_rate": 0.8026315789473685,
+        "hit_tokens": 588592,
+        "reusable_tokens": 751200,
+        "token_reuse_ratio": 0.7835356762513312,
+        "hit_shape": {
+         "zero": 45,
+         "partial": 7,
+         "full": 176
+        },
+        "prefill_tokens_computed_later": 281343,
+        "prompt_tokens_later": 869935,
+        "requests_in_window": 265,
+        "price_s": 88.30337357719779,
+        "price_per_turn_s": 0.333220277649803,
+        "simwall_per_turn_s": 0.4528742022487139,
+        "queue_wait_mean_s": 2.986880927180817,
+        "max_running": 8,
+        "warmup_end_s": 75.52259042580218
+       },
+       {
+        "rep": 8,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         189,
+         239
+        ],
+        "reuse_rate": 0.7907949790794979,
+        "hit_tokens": 592608,
+        "reusable_tokens": 766592,
+        "token_reuse_ratio": 0.7730422441142094,
+        "hit_shape": {
+         "zero": 50,
+         "partial": 14,
+         "full": 175
+        },
+        "prefill_tokens_computed_later": 298376,
+        "prompt_tokens_later": 890984,
+        "requests_in_window": 276,
+        "price_s": 89.10281990394917,
+        "price_per_turn_s": 0.32283630399981583,
+        "simwall_per_turn_s": 0.4349207636629554,
+        "queue_wait_mean_s": 3.4425849780730626,
+        "max_running": 8,
+        "warmup_end_s": 64.9380483732155
+       },
+       {
+        "rep": 9,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "lo",
+        "predictor": "qL",
+        "reuse": [
+         147,
+         218
+        ],
+        "reuse_rate": 0.6743119266055045,
+        "hit_tokens": 457936,
+        "reusable_tokens": 726736,
+        "token_reuse_ratio": 0.6301270337509082,
+        "hit_shape": {
+         "zero": 71,
+         "partial": 20,
+         "full": 127
+        },
+        "prefill_tokens_computed_later": 382341,
+        "prompt_tokens_later": 840277,
+        "requests_in_window": 248,
+        "price_s": 89.73044429269333,
+        "price_per_turn_s": 0.361816307631828,
+        "simwall_per_turn_s": 0.48390823932903176,
+        "queue_wait_mean_s": 4.710544238003332,
+        "max_running": 8,
+        "warmup_end_s": 59.01436763621541
+       }
+      ]
+     },
+     "R_PRED": {
+      "per_rep": [
+       0.9001928107234978,
+       0.707939824868197,
+       0.8625695092005536,
+       0.722599206185065,
+       0.8519518575328907,
+       0.7894668272397659,
+       0.7675908947256005,
+       0.7934805923485915,
+       0.8042274360031832,
+       0.8231727048208778
+      ],
+      "median": 0.7988540141758873
+     }
+    },
+    "hi": {
+     "GPU_LONG_BASE": {
+      "reuse": [
+       715,
+       1910
+      ],
+      "reuse_rate": 0.3743455497382199,
+      "hit_tokens": 1994256,
+      "reusable_tokens": 6273184,
+      "token_reuse_ratio": 0.3179017226339926,
+      "hit_shape": {
+       "zero": 1195,
+       "partial": 167,
+       "full": 548
+      },
+      "partial_fraction": 0.08743455497382199,
+      "prefill_tokens_computed_later": 5273015,
+      "price_per_turn_s_pooled": 0.4250713126086447,
+      "queue_wait_mean_s": 5.151770113408807,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         150,
+         219
+        ],
+        "reuse_rate": 0.684931506849315,
+        "hit_tokens": 457456,
+        "reusable_tokens": 720432,
+        "token_reuse_ratio": 0.6349745708130677,
+        "hit_shape": {
+         "zero": 69,
+         "partial": 22,
+         "full": 128
+        },
+        "prefill_tokens_computed_later": 376938,
+        "prompt_tokens_later": 834394,
+        "requests_in_window": 253,
+        "price_s": 90.8770483260214,
+        "price_per_turn_s": 0.35919781947044027,
+        "simwall_per_turn_s": 0.47436596914836376,
+        "queue_wait_mean_s": 3.2100618636407097,
+        "max_running": 8,
+        "warmup_end_s": 76.94739091903396
+       },
+       {
+        "rep": 1,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         5,
+         166
+        ],
+        "reuse_rate": 0.030120481927710843,
+        "hit_tokens": 9296,
+        "reusable_tokens": 530944,
+        "token_reuse_ratio": 0.017508437801350047,
+        "hit_shape": {
+         "zero": 161,
+         "partial": 5,
+         "full": 0
+        },
+        "prefill_tokens_computed_later": 607960,
+        "prompt_tokens_later": 617256,
+        "requests_in_window": 189,
+        "price_s": 95.26112569216329,
+        "price_per_turn_s": 0.504027120064356,
+        "simwall_per_turn_s": 0.6349982479025935,
+        "queue_wait_mean_s": 7.355990777696918,
+        "max_running": 8,
+        "warmup_end_s": 85.4389929559292
+       },
+       {
+        "rep": 2,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         117,
+         196
+        ],
+        "reuse_rate": 0.5969387755102041,
+        "hit_tokens": 329360,
+        "reusable_tokens": 629200,
+        "token_reuse_ratio": 0.5234583598219962,
+        "hit_shape": {
+         "zero": 79,
+         "partial": 30,
+         "full": 87
+        },
+        "prefill_tokens_computed_later": 401758,
+        "prompt_tokens_later": 731118,
+        "requests_in_window": 228,
+        "price_s": 92.08338157715866,
+        "price_per_turn_s": 0.40387448060157305,
+        "simwall_per_turn_s": 0.5264289298212858,
+        "queue_wait_mean_s": 4.209917851734134,
+        "max_running": 8,
+        "warmup_end_s": 83.74225964228768
+       },
+       {
+        "rep": 3,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         55,
+         186
+        ],
+        "reuse_rate": 0.2956989247311828,
+        "hit_tokens": 147536,
+        "reusable_tokens": 622544,
+        "token_reuse_ratio": 0.23698887146932587,
+        "hit_shape": {
+         "zero": 131,
+         "partial": 24,
+         "full": 31
+        },
+        "prefill_tokens_computed_later": 571874,
+        "prompt_tokens_later": 719410,
+        "requests_in_window": 213,
+        "price_s": 93.35728212932214,
+        "price_per_turn_s": 0.43829709919869553,
+        "simwall_per_turn_s": 0.5634150714005978,
+        "queue_wait_mean_s": 5.26906773404414,
+        "max_running": 8,
+        "warmup_end_s": 76.60389172819853
+       },
+       {
+        "rep": 4,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         106,
+         203
+        ],
+        "reuse_rate": 0.5221674876847291,
+        "hit_tokens": 314464,
+        "reusable_tokens": 681936,
+        "token_reuse_ratio": 0.4611341826798996,
+        "hit_shape": {
+         "zero": 97,
+         "partial": 11,
+         "full": 95
+        },
+        "prefill_tokens_computed_later": 473162,
+        "prompt_tokens_later": 787626,
+        "requests_in_window": 235,
+        "price_s": 91.31999012606342,
+        "price_per_turn_s": 0.38859570266409965,
+        "simwall_per_turn_s": 0.5106535180506934,
+        "queue_wait_mean_s": 3.820531604142955,
+        "max_running": 8,
+        "warmup_end_s": 40.875697542007316
+       },
+       {
+        "rep": 5,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         45,
+         178
+        ],
+        "reuse_rate": 0.25280898876404495,
+        "hit_tokens": 121184,
+        "reusable_tokens": 587760,
+        "token_reuse_ratio": 0.2061793929495032,
+        "hit_shape": {
+         "zero": 133,
+         "partial": 12,
+         "full": 33
+        },
+        "prefill_tokens_computed_later": 559245,
+        "prompt_tokens_later": 680429,
+        "requests_in_window": 203,
+        "price_s": 93.53358741094046,
+        "price_per_turn_s": 0.4607565882312338,
+        "simwall_per_turn_s": 0.5912310122313847,
+        "queue_wait_mean_s": 5.863559525184109,
+        "max_running": 8,
+        "warmup_end_s": 34.63569576185911
+       },
+       {
+        "rep": 6,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         49,
+         184
+        ],
+        "reuse_rate": 0.266304347826087,
+        "hit_tokens": 118400,
+        "reusable_tokens": 608944,
+        "token_reuse_ratio": 0.19443495625213483,
+        "hit_shape": {
+         "zero": 135,
+         "partial": 12,
+         "full": 37
+        },
+        "prefill_tokens_computed_later": 586263,
+        "prompt_tokens_later": 704663,
+        "requests_in_window": 210,
+        "price_s": 93.28146565640144,
+        "price_per_turn_s": 0.4441974555066735,
+        "simwall_per_turn_s": 0.571441918110641,
+        "queue_wait_mean_s": 5.51471555575452,
+        "max_running": 8,
+        "warmup_end_s": 79.60833620462184
+       },
+       {
+        "rep": 7,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         79,
+         192
+        ],
+        "reuse_rate": 0.4114583333333333,
+        "hit_tokens": 207328,
+        "reusable_tokens": 641776,
+        "token_reuse_ratio": 0.3230535264640622,
+        "hit_shape": {
+         "zero": 113,
+         "partial": 24,
+         "full": 55
+        },
+        "prefill_tokens_computed_later": 534425,
+        "prompt_tokens_later": 741753,
+        "requests_in_window": 218,
+        "price_s": 92.23404285161685,
+        "price_per_turn_s": 0.4230919396863158,
+        "simwall_per_turn_s": 0.5504858581274344,
+        "queue_wait_mean_s": 4.714611160535213,
+        "max_running": 8,
+        "warmup_end_s": 76.26529641957977
+       },
+       {
+        "rep": 8,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         79,
+         200
+        ],
+        "reuse_rate": 0.395,
+        "hit_tokens": 223552,
+        "reusable_tokens": 648352,
+        "token_reuse_ratio": 0.34480035536251913,
+        "hit_shape": {
+         "zero": 121,
+         "partial": 16,
+         "full": 63
+        },
+        "prefill_tokens_computed_later": 528910,
+        "prompt_tokens_later": 752462,
+        "requests_in_window": 230,
+        "price_s": 93.26979887923216,
+        "price_per_turn_s": 0.40552086469231374,
+        "simwall_per_turn_s": 0.5218572299580179,
+        "queue_wait_mean_s": 4.989953837034401,
+        "max_running": 8,
+        "warmup_end_s": 65.22408807870859
+       },
+       {
+        "rep": 9,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_BASE",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         30,
+         186
+        ],
+        "reuse_rate": 0.16129032258064516,
+        "hit_tokens": 65680,
+        "reusable_tokens": 601296,
+        "token_reuse_ratio": 0.1092307282935526,
+        "hit_shape": {
+         "zero": 156,
+         "partial": 11,
+         "full": 19
+        },
+        "prefill_tokens_computed_later": 632480,
+        "prompt_tokens_later": 698160,
+        "requests_in_window": 209,
+        "price_s": 94.83830933879477,
+        "price_per_turn_s": 0.45377181501815683,
+        "simwall_per_turn_s": 0.5742075425110248,
+        "queue_wait_mean_s": 6.569291224320973,
+        "max_running": 8,
+        "warmup_end_s": 61.96746414674474
+       }
+      ]
+     },
+     "GPU_LONG_KV": {
+      "reuse": [
+       1836,
+       2318
+      ],
+      "reuse_rate": 0.7920621225194133,
+      "hit_tokens": 5878496,
+      "reusable_tokens": 7629760,
+      "token_reuse_ratio": 0.770469320135889,
+      "hit_shape": {
+       "zero": 482,
+       "partial": 111,
+       "full": 1725
+      },
+      "partial_fraction": 0.04788610871440897,
+      "prefill_tokens_computed_later": 2957590,
+      "price_per_turn_s_pooled": 0.3356297331951219,
+      "queue_wait_mean_s": 3.5003743439631867,
+      "per_rep": [
+       {
+        "rep": 0,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         202,
+         244
+        ],
+        "reuse_rate": 0.8278688524590164,
+        "hit_tokens": 664736,
+        "reusable_tokens": 803952,
+        "token_reuse_ratio": 0.8268354329611718,
+        "hit_shape": {
+         "zero": 42,
+         "partial": 0,
+         "full": 202
+        },
+        "prefill_tokens_computed_later": 266129,
+        "prompt_tokens_later": 930865,
+        "requests_in_window": 279,
+        "price_s": 88.85595278510637,
+        "price_per_turn_s": 0.3184801175093418,
+        "simwall_per_turn_s": 0.4301786908860096,
+        "queue_wait_mean_s": 2.5769305101464415,
+        "max_running": 8,
+        "warmup_end_s": 73.21544789497412
+       },
+       {
+        "rep": 1,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         148,
+         220
+        ],
+        "reuse_rate": 0.6727272727272727,
+        "hit_tokens": 455216,
+        "reusable_tokens": 723648,
+        "token_reuse_ratio": 0.6290572211904131,
+        "hit_shape": {
+         "zero": 72,
+         "partial": 18,
+         "full": 130
+        },
+        "prefill_tokens_computed_later": 382770,
+        "prompt_tokens_later": 837986,
+        "requests_in_window": 250,
+        "price_s": 90.73782165764815,
+        "price_per_turn_s": 0.3629512866305926,
+        "simwall_per_turn_s": 0.48005623377349166,
+        "queue_wait_mean_s": 4.7671889220993755,
+        "max_running": 8,
+        "warmup_end_s": 82.52707246698557
+       },
+       {
+        "rep": 2,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         208,
+         240
+        ],
+        "reuse_rate": 0.8666666666666667,
+        "hit_tokens": 677152,
+        "reusable_tokens": 781376,
+        "token_reuse_ratio": 0.8666147923662871,
+        "hit_shape": {
+         "zero": 32,
+         "partial": 1,
+         "full": 207
+        },
+        "prefill_tokens_computed_later": 229020,
+        "prompt_tokens_later": 906172,
+        "requests_in_window": 276,
+        "price_s": 88.86569228892002,
+        "price_per_turn_s": 0.3219771459743479,
+        "simwall_per_turn_s": 0.4348782472424702,
+        "queue_wait_mean_s": 2.857633947075413,
+        "max_running": 8,
+        "warmup_end_s": 82.2450877070735
+       },
+       {
+        "rep": 3,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         207,
+         251
+        ],
+        "reuse_rate": 0.8247011952191236,
+        "hit_tokens": 687408,
+        "reusable_tokens": 831616,
+        "token_reuse_ratio": 0.8265930429428967,
+        "hit_shape": {
+         "zero": 44,
+         "partial": 8,
+         "full": 199
+        },
+        "prefill_tokens_computed_later": 274914,
+        "prompt_tokens_later": 962322,
+        "requests_in_window": 284,
+        "price_s": 88.01762456652162,
+        "price_per_turn_s": 0.3099212132624001,
+        "simwall_per_turn_s": 0.42254812632273187,
+        "queue_wait_mean_s": 3.026095011348851,
+        "max_running": 8,
+        "warmup_end_s": 75.95144309022827
+       },
+       {
+        "rep": 4,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         207,
+         240
+        ],
+        "reuse_rate": 0.8625,
+        "hit_tokens": 676848,
+        "reusable_tokens": 788656,
+        "token_reuse_ratio": 0.8582296971049481,
+        "hit_shape": {
+         "zero": 33,
+         "partial": 5,
+         "full": 202
+        },
+        "prefill_tokens_computed_later": 236755,
+        "prompt_tokens_later": 913603,
+        "requests_in_window": 276,
+        "price_s": 87.92329583595105,
+        "price_per_turn_s": 0.3185626660722864,
+        "simwall_per_turn_s": 0.43484709655150944,
+        "queue_wait_mean_s": 2.500981060323423,
+        "max_running": 8,
+        "warmup_end_s": 39.677903281431504
+       },
+       {
+        "rep": 5,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         164,
+         220
+        ],
+        "reuse_rate": 0.7454545454545455,
+        "hit_tokens": 507136,
+        "reusable_tokens": 723808,
+        "token_reuse_ratio": 0.7006498961050445,
+        "hit_shape": {
+         "zero": 56,
+         "partial": 20,
+         "full": 144
+        },
+        "prefill_tokens_computed_later": 331198,
+        "prompt_tokens_later": 838334,
+        "requests_in_window": 252,
+        "price_s": 89.71075624142601,
+        "price_per_turn_s": 0.3559950644501032,
+        "simwall_per_turn_s": 0.47621397210073413,
+        "queue_wait_mean_s": 4.158279245571347,
+        "max_running": 8,
+        "warmup_end_s": 34.71056193890638
+       },
+       {
+        "rep": 6,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         184,
+         224
+        ],
+        "reuse_rate": 0.8214285714285714,
+        "hit_tokens": 580384,
+        "reusable_tokens": 743104,
+        "token_reuse_ratio": 0.7810266126948583,
+        "hit_shape": {
+         "zero": 40,
+         "partial": 17,
+         "full": 167
+        },
+        "prefill_tokens_computed_later": 279265,
+        "prompt_tokens_later": 859649,
+        "requests_in_window": 259,
+        "price_s": 88.44348282886149,
+        "price_per_turn_s": 0.3414806286828629,
+        "simwall_per_turn_s": 0.46338920158060315,
+        "queue_wait_mean_s": 3.618487642068693,
+        "max_running": 8,
+        "warmup_end_s": 78.61636617107177
+       },
+       {
+        "rep": 7,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         183,
+         226
+        ],
+        "reuse_rate": 0.8097345132743363,
+        "hit_tokens": 583856,
+        "reusable_tokens": 750880,
+        "token_reuse_ratio": 0.7775623268698061,
+        "hit_shape": {
+         "zero": 43,
+         "partial": 11,
+         "full": 172
+        },
+        "prefill_tokens_computed_later": 284718,
+        "prompt_tokens_later": 868574,
+        "requests_in_window": 262,
+        "price_s": 88.48966665357601,
+        "price_per_turn_s": 0.33774681928845807,
+        "simwall_per_turn_s": 0.45809400647754966,
+        "queue_wait_mean_s": 3.2048728599716534,
+        "max_running": 8,
+        "warmup_end_s": 76.0215720052016
+       },
+       {
+        "rep": 8,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         186,
+         235
+        ],
+        "reuse_rate": 0.7914893617021277,
+        "hit_tokens": 587296,
+        "reusable_tokens": 753680,
+        "token_reuse_ratio": 0.7792378728372784,
+        "hit_shape": {
+         "zero": 49,
+         "partial": 14,
+         "full": 172
+        },
+        "prefill_tokens_computed_later": 288689,
+        "prompt_tokens_later": 875985,
+        "requests_in_window": 270,
+        "price_s": 89.42343667382411,
+        "price_per_turn_s": 0.331197913606756,
+        "simwall_per_turn_s": 0.4444929707134505,
+        "queue_wait_mean_s": 3.5228472592174835,
+        "max_running": 8,
+        "warmup_end_s": 65.11498997153929
+       },
+       {
+        "rep": 9,
+        "tool": "LONG_TOOL",
+        "config": "GPU_LONG_KV",
+        "bound": "hi",
+        "predictor": "qL",
+        "reuse": [
+         147,
+         218
+        ],
+        "reuse_rate": 0.6743119266055045,
+        "hit_tokens": 458464,
+        "reusable_tokens": 729040,
+        "token_reuse_ratio": 0.6288598705146494,
+        "hit_shape": {
+         "zero": 71,
+         "partial": 17,
+         "full": 130
+        },
+        "prefill_tokens_computed_later": 384132,
+        "prompt_tokens_later": 842596,
+        "requests_in_window": 246,
+        "price_s": 90.2935823680187,
+        "price_per_turn_s": 0.367047082796824,
+        "simwall_per_turn_s": 0.48785291037733197,
+        "queue_wait_mean_s": 4.770426981809186,
+        "max_running": 8,
+        "warmup_end_s": 59.72388069621382
+       }
+      ]
+     },
+     "R_PRED": {
+      "per_rep": [
+       0.886642680567694,
+       0.7201026932523982,
+       0.7972208233973123,
+       0.70710304455358,
+       0.819779178946944,
+       0.7726315228973887,
+       0.7687586330123239,
+       0.7982823296961569,
+       0.8167222514137471,
+       0.8088803020569652
+      ],
+      "median": 0.7977515765467346
+     }
+    }
+   }
+  }
+ }
+}
