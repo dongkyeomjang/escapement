@@ -29,7 +29,8 @@ as data and never executed.
     python3 -I experiments/workload/tracelab_context_growth.py \
         --trace tracelab/syfi_coding_trace.jsonl.gz \
         --json docs/research/tracelab/context_growth.json \
-        --md docs/research/tracelab/CONTEXT_GROWTH.md
+        --md docs/research/tracelab/CONTEXT_GROWTH.md \
+        --segment-table docs/research/tracelab/segment_by_wait_band.json
 """
 
 from __future__ import annotations
@@ -228,6 +229,27 @@ def analyse(pairs, counts, cap_s: float) -> dict:
     return res
 
 
+def segment_table(pairs, meta: dict) -> dict:
+    """Empirical inverse CDF of ``S`` within each tool-wait band, on a 1 % grid.
+
+    This is what a workload generator needs to draw a per-turn segment given
+    the tool wait it has already drawn, without access to the trace itself.
+    Values are raw (not clamped); the generator states its own floor and cap.
+    """
+    grid = [i / 100 for i in range(101)]
+    bands = []
+    for lo, hi in WAIT_BANDS:
+        s = sorted(p["S"] for p in pairs if lo <= p["W"] < hi)
+        bands.append({"wait_lo_s": lo, "wait_hi_s": None if math.isinf(hi) else hi, "n": len(s),
+                      "segment_tokens_at_percentile": [round(quantile(s, q), 1) for q in grid]})
+    s = sorted(p["S"] for p in pairs)
+    return {"source": meta, "unit": "token", "percentile_grid": "0..100 step 1",
+            "definition": "S = input_tokens_total(k+1) - input_tokens_total(k) - output_tokens(k); "
+                          "W = max(result_at) - min(emitted_at) over the tools of round k",
+            "bands": bands,
+            "all": {"n": len(s), "segment_tokens_at_percentile": [round(quantile(s, q), 1) for q in grid]}}
+
+
 def fmt(x: float, nd: int = 0) -> str:
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return "—"
@@ -311,6 +333,8 @@ def main() -> None:
     ap.add_argument("--trace", type=Path, required=True)
     ap.add_argument("--json", type=Path, required=True)
     ap.add_argument("--md", type=Path, required=True)
+    ap.add_argument("--segment-table", type=Path,
+                    help="write the per-wait-band inverse CDF of S here")
     ap.add_argument("--wait-cap-s", type=float, default=60.0,
                     help="cap used by the steady-state workload, reported as a share only")
     args = ap.parse_args()
@@ -327,6 +351,8 @@ def main() -> None:
     args.json.parent.mkdir(parents=True, exist_ok=True)
     args.json.write_text(json.dumps(res, indent=1, sort_keys=True) + "\n")
     args.md.write_text(to_markdown(res, meta))
+    if args.segment_table:
+        args.segment_table.write_text(json.dumps(segment_table(pairs, meta), indent=1) + "\n")
     print(json.dumps({"tool_rearrivals": counts["tool_rearrivals"],
                       "S_p50": res["marginal"]["S"]["p50"],
                       "rho_W_S": res["spearman"]["all"]["W_S"]}))

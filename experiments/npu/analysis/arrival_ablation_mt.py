@@ -345,7 +345,7 @@ def main() -> int:
     (args.out_dir / "ARRIVAL_ABLATION.md").write_text(to_markdown(res))
     with open(args.out_dir / "arrival_ablation_cells.csv", "w", newline="") as fh:
         keys = sorted({k for r in res["cells"] for k in r}, key=lambda k: (k not in ("n", "config"), k))
-        w = csv.DictWriter(fh, fieldnames=keys)
+        w = csv.DictWriter(fh, fieldnames=keys, lineterminator="\n")
         w.writeheader()
         w.writerows(res["cells"])
     print(f"wrote {args.out_dir}")
