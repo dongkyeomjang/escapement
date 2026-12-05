@@ -1,4 +1,4 @@
-# TASK118 — 학위논문 심사 의견 대응: 재도착 고정 모형 비교(정상 상태), TraceLab 문맥 증가 분석, GPU 지시문 G-10
+# TASK118 — 학위논문 심사 의견 대응: 재도착 고정 모형 비교(정상 상태), TraceLab 문맥 증가 분석, GPU 지시문 G-11
 
 ## 상태
 
@@ -41,8 +41,9 @@ PARTIAL
 3. `src/continuum/sim/engine.py`: `fixed_arrivals`가 세션 교체(successor)의 첫 호출 `(j, 0)`을 덮게 하고, `fixed_arrivals_causal`(기본 `False`)을 추가했다 — 켜면 도착 = `max(고정 시각, 직전 완료 + client_overhead_s)`. 두 스위치가 꺼진 경로는 바뀌지 않는다.
 4. `experiments/npu/analysis/arrival_ablation_mt.py`: `full`/`fix_ref`/`fix_iso` 세 모형을 33개 조건에 계산. 회귀 점검 후 정의 문서 [ARRIVAL_ABLATION_PLAN.md](ARRIVAL_ABLATION_PLAN.md)를 **본 계산 전에 commit**(`cd674de`, 13:25:52)하고 13:25:56에 본 계산을 실행했다.
 5. 도구 대기 구간별 `S`의 역 CDF를 `docs/research/tracelab/segment_by_wait_band.json`으로 냈다.
-6. GPU 세션용 지시문 [THESIS_REVISION_GPU_DIRECTIVE.md](THESIS_REVISION_GPU_DIRECTIVE.md)(G-10).
-8. (2026-12-06 추가) 사용자 지적 — 항목 2의 사후 비교만으로는 약하다. 비용 비 쪽 결과는 구조적으로 정해지는 면이 있다(핵심 발견 2). `src/continuum/sim/paged.py`가 같은 두 스위치를 읽게 하고(스위치 꺼짐 경로: `tests/gpu_sim_parity.py` 수정 전후 44 cell 차이 0·출력 JSON byte 동일, NPU 회귀 99/99 유지), 지시문 G-10의 작업 C를 "새 GPU 측정에 두 모형의 예측을 측정 전에 함께 기록하는 사전 비교"로 바꿨다. 주 지표는 비용 모형과 무관한 평가 구간 호출 수의 비다.
+6. GPU 세션용 지시문 [THESIS_REVISION_GPU_DIRECTIVE.md](THESIS_REVISION_GPU_DIRECTIVE.md)(G-11).
+8. (2026-12-06 추가) 사용자 지적 — 항목 2의 사후 비교만으로는 약하다. 비용 비 쪽 결과는 구조적으로 정해지는 면이 있다(핵심 발견 2). `src/continuum/sim/paged.py`가 같은 두 스위치를 읽게 하고(스위치 꺼짐 경로: `tests/gpu_sim_parity.py` 수정 전후 44 cell 차이 0·출력 JSON byte 동일, NPU 회귀 99/99 유지), 지시문 G-11의 작업 C를 "새 GPU 측정에 두 모형의 예측을 측정 전에 함께 기록하는 사전 비교"로 바꿨다. 주 지표는 비용 모형과 무관한 평가 구간 호출 수의 비다.
+9. (2026-12-06 추가) push 뒤 `origin/gpu-a6000`을 fetch해 main에 없는 11 commit(GPU 지시문 G-10, GTASK23–25, 2026-10-08)을 확인했다 — 직접 실행 시간 계측(GTASK23), 포화 구간 10쌍 비용 비(GTASK24, 선등록 `NA`·사후 통과), **이후 segment 8 대 512 token의 재사용·비용 측정(GTASK25)**. main의 INDEX에는 이 묶음이 없어 이 TASK의 초안 단계에서 놓쳤다. 이 세션의 지시문 번호를 G-11로 바꾸고 G-10 산출물 위에 올리도록 고쳤다(§1.5, §3.2).
 7. 원고 수정안을 `docs/장동겸_학위논문_수정안.md`에 썼다(원고와 같이 저장소 밖 관리, commit하지 않음).
 
 ## 변경된 파일
@@ -121,7 +122,9 @@ env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py --out-
 
 ## 확인되지 않은 사항
 
-- GPU 조건의 같은 비교(`sim/paged.py`는 고정 스위치 미지원) — 지시문 G-10 작업 C(선택).
+- `gpu-a6000`의 GTASK23–25는 main에 merge되지 않았고 INDEX·결과 색인·원고에 반영되지 않았다. merge 시점은 사용자 결정이다.
+
+- GPU 조건의 같은 비교(`sim/paged.py`는 고정 스위치 미지원) — 지시문 G-11 작업 C(선택).
 - 관측 run에서 평가 구간 호출 수가 구성별로 예측만큼 다른지(원시 로그 필요, NPU 서버 사용 불가).
 - 고정 모형의 다른 정의(예: 각 구성 자신의 평균 서비스 시간으로 만든 일정)는 계산하지 않았다.
 - TraceLab의 codex 행에서 도구 결과가 다음 호출 입력으로 집계되는 방식의 차이(README 주의 사항)가 `S`에 주는 영향.
@@ -141,7 +144,7 @@ env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py --out-
 
 사용자 지시가 있을 때만 착수한다.
 
-1. GPU 세션: 지시문 G-10 작업 A(선등록 측정)·B(재집계)·C(선택). 12/06 24:00까지 선등록 commit이 없으면 A를 접는다.
+1. GPU 세션: 지시문 G-11 작업 A(선등록 측정)·B(재집계)·C(선택). 12/06 24:00까지 선등록 commit이 없으면 A를 접는다.
 2. GPU 결과를 받아 원고 수정안의 `[GPU]` 자리를 채운다.
 3. 원고 반영(사용자 소관).
 
