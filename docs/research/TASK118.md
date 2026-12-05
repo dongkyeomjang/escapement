@@ -42,12 +42,14 @@ PARTIAL
 4. `experiments/npu/analysis/arrival_ablation_mt.py`: `full`/`fix_ref`/`fix_iso` 세 모형을 33개 조건에 계산. 회귀 점검 후 정의 문서 [ARRIVAL_ABLATION_PLAN.md](ARRIVAL_ABLATION_PLAN.md)를 **본 계산 전에 commit**(`cd674de`, 13:25:52)하고 13:25:56에 본 계산을 실행했다.
 5. 도구 대기 구간별 `S`의 역 CDF를 `docs/research/tracelab/segment_by_wait_band.json`으로 냈다.
 6. GPU 세션용 지시문 [THESIS_REVISION_GPU_DIRECTIVE.md](THESIS_REVISION_GPU_DIRECTIVE.md)(G-10).
+8. (2026-12-06 추가) 사용자 지적 — 항목 2의 사후 비교만으로는 약하다. 비용 비 쪽 결과는 구조적으로 정해지는 면이 있다(핵심 발견 2). `src/continuum/sim/paged.py`가 같은 두 스위치를 읽게 하고(스위치 꺼짐 경로: `tests/gpu_sim_parity.py` 수정 전후 44 cell 차이 0·출력 JSON byte 동일, NPU 회귀 99/99 유지), 지시문 G-10의 작업 C를 "새 GPU 측정에 두 모형의 예측을 측정 전에 함께 기록하는 사전 비교"로 바꿨다. 주 지표는 비용 모형과 무관한 평가 구간 호출 수의 비다.
 7. 원고 수정안을 `docs/장동겸_학위논문_수정안.md`에 썼다(원고와 같이 저장소 밖 관리, commit하지 않음).
 
 ## 변경된 파일
 
 - `.gitignore`
 - `src/continuum/sim/engine.py`
+- `src/continuum/sim/paged.py` (2026-12-06)
 - `experiments/workload/tracelab_context_growth.py` (신규)
 - `experiments/npu/analysis/arrival_ablation_mt.py` (신규)
 - `docs/research/ARRIVAL_ABLATION_PLAN.md`, `docs/research/arrival_ablation/{ARRIVAL_ABLATION.md, arrival_ablation.json, arrival_ablation_cells.csv}` (신규)

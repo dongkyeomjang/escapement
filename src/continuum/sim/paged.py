@@ -298,6 +298,17 @@ def simulate_paged(d: SubstrateDescriptorV2, sessions, config) -> PagedResult:
     def fed(r: PagedRequest) -> int:
         return r.prompt + r.gen - 1
 
+    def pinned(key: tuple[int, int]) -> float:
+        """``SimConfig.fixed_arrivals`` as in ``engine.simulate``: the arrival
+        of ``(session, turn)`` is the pinned time instead of completion + gap,
+        floored at the completion (``now``) when ``fixed_arrivals_causal``."""
+        if key not in config.fixed_arrivals:
+            raise RuntimeError(
+                f"fixed_arrivals has no entry for session {key[0]} turn {key[1]}"
+            )
+        at = config.fixed_arrivals[key]
+        return max(at, now) if config.fixed_arrivals_causal else at
+
     def make(i: int, k: int, at: float) -> PagedRequest:
         nonlocal nreq
         t = sessions[i].turns[k]
@@ -392,9 +403,15 @@ def simulate_paged(d: SubstrateDescriptorV2, sessions, config) -> PagedResult:
                 comp.append((r.slot, now))
                 turns = sessions[i].turns
                 if k + 1 < len(turns):
-                    heapq.heappush(pending, (now + turns[k].gap_after_s, i, k + 1))
+                    at = now + turns[k].gap_after_s
+                    if config.fixed_arrivals is not None:
+                        at = pinned((i, k + 1))
+                    heapq.heappush(pending, (at, i, k + 1))
                 elif succ[i] is not None:
-                    heapq.heappush(pending, (now, succ[i], 0))
+                    at = now
+                    if config.fixed_arrivals is not None:
+                        at = pinned((succ[i], 0))
+                    heapq.heappush(pending, (at, succ[i], 0))
                 if rule is not None and stop_issue is None:
                     w0 = rule.warmup_end(comp, config.n_slots)
                     if w0 is not None:

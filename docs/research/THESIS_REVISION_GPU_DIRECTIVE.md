@@ -24,7 +24,7 @@ Mac 세션이 이미 한 것([TASK118](TASK118.md)):
 - 항목 3의 실제 세션 분석: [tracelab/CONTEXT_GROWTH.md](tracelab/CONTEXT_GROWTH.md) — TraceLab v0.0.2 공개본의 도구 재도착 555,136쌍에서 턴당 문맥 증가 `G` 중앙 727 token(직전 출력 `O` 246, 덧붙인 양 `S` 207), ρ(W, S) = −0.027. 현재 워크로드의 `S = 8`은 실제 분포의 p10(39)보다 작다.
 - 워크로드 입력표: [tracelab/segment_by_wait_band.json](tracelab/segment_by_wait_band.json) — 도구 대기 구간 5개별 `S`의 경험적 역 CDF(1 % 격자).
 
-GPU 세션이 맡는 것은 항목 3·4의 **새 측정**(작업 A)과 항목 3의 **기존 GPU 로그 재집계**(작업 B)다. 문맥이 커질 때 생존이 달라지는 쪽은 token 총량으로 용량을 쓰는 block 단위 기판이고, 부분 재사용이 있어 token 단위 지표가 요청 단위와 갈라지는 것도 이 기판이다.
+GPU 세션이 맡는 것은 항목 3·4의 **새 측정**(작업 A), 그 측정에 붙이는 항목 2의 **사전 비교**(작업 C, 측정 전에 예측만 추가), 항목 3의 **기존 GPU 로그 재집계**(작업 B)다. 문맥이 커질 때 생존이 달라지는 쪽은 token 총량으로 용량을 쓰는 block 단위 기판이고, 부분 재사용이 있어 token 단위 지표가 요청 단위와 갈라지는 것도 이 기판이다.
 
 ## 2. 일정과 중단 기준
 
@@ -130,9 +130,15 @@ GTASK11(N = 20·22·24·26)과 GTASK20(N = 25·28)의 lifecycle 로그와 커밋
 
 상태 표지는 `post_hoc`. 산출물은 `docs/research/gpu/` 아래 md + csv.
 
-## 5. 작업 C — 선택 (A·B가 12/07 정오 전에 끝났을 때만)
+## 5. 작업 C — 재도착 고정 모형의 **사전** 비교 (작업 A의 일부, 측정 전 필수)
 
-항목 2의 GPU판: block 단위 엔진(`src/continuum/sim/paged.py`)은 재도착 고정 스위치를 지원하지 않는다. `SimConfig.fixed_arrivals`(세션 교체 첫 호출 포함)와 `fixed_arrivals_causal`을 outer 엔진(`engine.py`, commit `cd674de`)과 같은 의미로 읽게 하고(기본값에서 기존 parity `tests/gpu_sim_parity.py`·`tests/gpu_ctx_parity.py` 통과 확인), [ARRIVAL_ABLATION_PLAN.md](ARRIVAL_ABLATION_PLAN.md)의 `full`/`fix_ref`/`fix_iso` 세 모형을 GPU 17 cell에 계산한다. 정의·지표를 바꾸지 않는다. 일정이 안 되면 하지 않고 그렇게 적는다.
+항목 2의 NPU 계산([arrival_ablation/ARRIVAL_ABLATION.md](arrival_ablation/ARRIVAL_ABLATION.md))은 이미 본 관측값에 대한 사후 비교이고, 비용 비 쪽 결과는 구조적으로 정해지는 면이 있다(장치가 평가 구간 내내 실행 중이면 호출당 장치 시간 ≈ 구간 길이 / 호출 수이고, 도착 열을 고정하면 호출 수가 고정된다). 그래서 이번 새 측정에서 **두 모형의 예측을 측정 전에 함께 기록해** 사전 비교로 만든다. 추가 측정은 없다.
+
+1. block 단위 엔진은 이제 `SimConfig.fixed_arrivals`(세션 교체 첫 호출 `(j, 0)` 포함)와 `fixed_arrivals_causal`을 읽는다(`src/continuum/sim/paged.py`, 스위치가 꺼진 경로는 `tests/gpu_sim_parity.py` 44 cell 차이 0으로 확인). 통합 엔진 경로(`tests/gpu_ctx_parity.py`와 같은 descriptor 구성)에서 `full`이 작업 A의 주 예측기 값을 재현하는지 먼저 확인한다.
+2. `CTXGROW`의 모든 cell에 두 모형의 예측을 선등록에 넣는다: `full`(주 예측기 그대로)과 `fix_ref`(같은 plan을 `BASE`로 `full` 시뮬레이션한 도착 열을 모든 후보에 고정, `fixed_arrivals_causal = True`; 정의는 [ARRIVAL_ABLATION_PLAN.md](ARRIVAL_ABLATION_PLAN.md) §2). `fix_iso`는 넣지 않아도 된다.
+3. 두 모형 각각에 대해 예측할 양: 요청 단위 재사용률, token 단위 재사용 비율, `BASE` 대비 비용 비, **`BASE` 대비 평가 구간 호출 수의 비**(처리량 비), 추천 구성.
+4. 측정 뒤 보고: cell별 두 모형의 오차를 나란히. **평가 구간 호출 수의 비는 로그에서 직접 세는 값이라 비용 모형과 무관하다** — 이것을 이 비교의 주 지표로 둔다(`fix_ref`는 구성상 ≈ 1을 예측한다). 판정 문구는 선등록에 미리 적는다: "주 지표와 요청 단위 재사용률에서 `full`의 절대 오차 합이 `fix_ref`의 절반 이하이면 `완료 기반 계산 필요`, 두 합의 차가 반복 간 변동(관측값의 replicate별 범위) 안이면 `구별되지 않음`".
+5. 시간이 남으면(선택) 같은 세 모형을 기존 GPU 17 cell에 사후 계산한다. 일정이 안 되면 하지 않고 그렇게 적는다.
 
 ## 6. 기록
 
