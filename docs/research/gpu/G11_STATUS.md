@@ -25,3 +25,6 @@ STATE: PREP 작업 B 완료, 작업 A 예측 재실행 중
   - 예측 요약: 요청 재사용 N24 0.835–0.921, N30 0.504–0.879; R_PRED N24 0.95–0.98, N30 0.80–0.88; 호출 수 비 `full` 1.02–1.17 대 `fix_ref` ≈ 1
   - lifecycle: 필수 40 + 추가 30(POOL2·POOL·BASE r5–r9, 두 N) = 70, 예상 약 4.5–5 h
 STATE: PREREG_DONE 선등록 commit 완료, 측정 시작 전(GPU 확인 필요)
+- 2026-12-06 15:20 UTC (12/07 00:20 KST) | 호출 1 | GPU 재확인: 다른 작업(`train_lora_b1.py`) 종료, GPU 0·1 비어 있음 → **측정 시작** 2026-12-06T15:15:52Z(선등록 commit `a541581` 15:15:37Z 이후, push 확인). driver `experiments/gpu/g11r/run_cg.sh`(ALLOW_PUSH=1, setsid nohup), run dir `/home/csdc/kyeom/Project/escapement/results/gpu/g11r/ctxgrow_20261206T1515Z`(비추적), GPU 점유 기록 `/home/csdc/kyeom/Project/escapement/results/gpu/g11r/ctxgrow_20261206T1515Z.gpumon.log`(30 s마다 nvidia-smi, 기록만). 첫 lifecycle `n30.CG_POOL2.r0` 서버 기동·[GSTEP]/[GEXEC] 확인 | 예상: 필수 40 끝 약 18:00 UTC(03:00 KST) → `result/verdict_required.json` 자동 commit·push, 추가 30 끝 약 20:15 UTC(05:15 KST) → `result/verdict_extra.json` | 다음 호출: driver 종료 확인 → 두 판정 commit 확인(STATE: JUDGED) → 보고 표(지시문 §3.8: cell별·N별 선택표·turn별·판정 요약, 작업 C 표), GTASK30 기록, `GPU_INDEX.md` 갱신(STATE: REPORTING → DONE). INVALID·재실행은 driver가 처리, 판정 기준·예측·driver는 고치지 않는다
+STATE: MEASURING driver 실행 중 (필수 40 + 추가 30 lifecycle)
+DRIVER_PID: 679099
