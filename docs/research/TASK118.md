@@ -44,6 +44,7 @@ PARTIAL
 6. GPU 세션용 지시문 [THESIS_REVISION_GPU_DIRECTIVE.md](THESIS_REVISION_GPU_DIRECTIVE.md)(G-11).
 8. (2026-12-06 추가) 사용자 지적 — 항목 2의 사후 비교만으로는 약하다. 비용 비 쪽 결과는 구조적으로 정해지는 면이 있다(핵심 발견 2). `src/continuum/sim/paged.py`가 같은 두 스위치를 읽게 하고(스위치 꺼짐 경로: `tests/gpu_sim_parity.py` 수정 전후 44 cell 차이 0·출력 JSON byte 동일, NPU 회귀 99/99 유지), 지시문 G-11의 작업 C를 "새 GPU 측정에 두 모형의 예측을 측정 전에 함께 기록하는 사전 비교"로 바꿨다. 주 지표는 비용 모형과 무관한 평가 구간 호출 수의 비다.
 9. (2026-12-06 추가) push 뒤 `origin/gpu-a6000`을 fetch해 main에 없는 11 commit(GPU 지시문 G-10, GTASK23–25, 2026-10-08)을 확인했다 — 직접 실행 시간 계측(GTASK23), 포화 구간 10쌍 비용 비(GTASK24, 선등록 `NA`·사후 통과), **이후 segment 8 대 512 token의 재사용·비용 측정(GTASK25)**. main의 INDEX에는 이 묶음이 없어 이 TASK의 초안 단계에서 놓쳤다. 이 세션의 지시문 번호를 G-11로 바꾸고 G-10 산출물 위에 올리도록 고쳤다(§1.5, §3.2).
+10. (2026-12-06–07 추가) 항목 2 보강 계산. 정의를 [ARRIVAL_ABLATION_PLAN.md](ARRIVAL_ABLATION_PLAN.md) §7로 계산 전에 commit(`b1ac758`, 2026-12-06 23:46:03 KST 직전)한 뒤 실행했다. (가) NPU를 조건별 주 예측기 설정으로 다시 계산(`--predictor main`, 회귀 99/99) — 원고 표의 시뮬레이터 값과 같은 출발점. (나) GPU 17개 조건(`arrival_ablation_gpu.py`, 회귀 80/80, 통합 엔진이 이 Mac에서 커밋된 GPU 예측을 그대로 재현). GPU는 `GPU_REUSE_SUPPLEMENT.md` §1.3의 turn ≥ 1 요청 수로 **관측 호출 수의 비**를 만들어 비용 모형과 무관한 지표로 대조했다.
 7. 원고 수정안을 `docs/장동겸_학위논문_수정안.md`에 썼다(원고와 같이 저장소 밖 관리, commit하지 않음).
 
 ## 변경된 파일
@@ -53,6 +54,8 @@ PARTIAL
 - `src/continuum/sim/paged.py` (2026-12-06)
 - `experiments/workload/tracelab_context_growth.py` (신규)
 - `experiments/npu/analysis/arrival_ablation_mt.py` (신규)
+- `experiments/npu/analysis/arrival_ablation_gpu.py` (신규, 2026-12-07), `docs/research/arrival_ablation/{main,gpu}/` (신규)
+- `tools/unattended_agent.sh`, `docs/research/G11_UNATTENDED_PROMPT.md` (신규, 무인 실행)
 - `docs/research/ARRIVAL_ABLATION_PLAN.md`, `docs/research/arrival_ablation/{ARRIVAL_ABLATION.md, arrival_ablation.json, arrival_ablation_cells.csv}` (신규)
 - `docs/research/tracelab/{CONTEXT_GROWTH.md, context_growth.json, segment_by_wait_band.json}` (신규)
 - `docs/research/THESIS_REVISION_GPU_DIRECTIVE.md`, `docs/research/TASK118.md` (신규), `docs/research/INDEX.md`
@@ -92,6 +95,27 @@ env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py --out-
 - 구성 선택(예측 비용 비 최저, 후보 3개): 관측 최저와 일치한 N 수 `full` 10/11, `fix_ref` 5/11, `fix_iso` 6/11. 최대 격차 0.008 / 0.205(N12, BASE 선택) / 0.032.
 - 점검(N18 r0, 평가 구간 120 s): 호출 수 BASE `full` 216, TUNED `full` 292, TUNED `fix_ref` 215. 세 경우 모두 step 시간 합 / 120 s ≈ 1.00. TUNED 평균 running 7.28(`full`) 대 4.82(`fix_ref`).
 
+### 재도착 고정 대 완료 기반 — 보강 (2026-12-07)
+
+NPU 주 예측기 설정([arrival_ablation/main/ARRIVAL_ABLATION.md](arrival_ablation/main/ARRIVAL_ABLATION.md)), BASE 제외 22개 조건, `full` / `fix_ref` / `fix_iso`:
+
+| 부하 영역 | 조건 | 재사용률 MAE | 비용 비 MAE |
+|---|---|---|---|
+| N ≤ 10 | 6 | 0.004 / 0.003 / 0.008 | 0.005 / 0.024 / 0.019 |
+| N ≥ 12 | 16 | 0.009 / 0.065 / 0.158 | 0.026 / 0.236 / 0.119 |
+
+- 예측 호출 수 비(구성/BASE, N ≥ 12): `full` 1.11–1.50, `fix_ref` 0.995–1.003. 선택 일치 `full` 10/11, `fix_ref` 2/11, `fix_iso` 6/11.
+
+GPU 17개 조건([arrival_ablation/gpu/ARRIVAL_ABLATION_GPU.md](arrival_ablation/gpu/ARRIVAL_ABLATION_GPU.md)), BASE 제외 11개 조건, `full` / `fix_ref`:
+
+| 부하 영역 | 조건 | 요청 단위 재사용률 | token 단위 비율 | 비용 비 | turn ≥ 1 요청 수 비 (관측은 로그 계수) |
+|---|---|---|---|---|---|
+| N = 20·22·24 | 6 | 0.006 / 0.003 | 0.005 / 0.005 | 0.011 / 0.036 | 0.020 / 0.046 |
+| N = 25·26·28 | 5 | 0.017 / 0.024 | 0.022 / 0.026 | 0.014 / 0.099 | 0.021 / 0.111 |
+
+- 포화 조건의 관측 요청 수 비 1.10–1.13, `full` 1.07–1.10, `fix_ref` 0.99–1.00. 선택 일치 `full` 4/6(최대 격차 0.008), `fix_ref` 1/6(0.112).
+- GPU에서는 `fix_ref`의 재사용률 오차가 `full`과 거의 같다. 차이는 요청 수 비와 비용 비에서 난다.
+
 ### TraceLab 문맥 증가 ([tracelab/CONTEXT_GROWTH.md](tracelab/CONTEXT_GROWTH.md))
 
 | 양 | p10 | p50 | p90 | 평균 |
@@ -109,6 +133,7 @@ env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py --out-
 
 ## 핵심 발견
 
+0. **`class`(형태) / `stack`(값)** — (보강) 구성 변경의 절감이 평가 구간 호출 수의 증가로 나타난다는 것이 GPU 관측에서 확인된다: 포화 조건에서 로그로 센 turn ≥ 1 요청 수가 용량 확장 구성에서 BASE의 1.10–1.13배이고, 완료 기반 모형은 이를 0.021 오차로, 도착 고정 모형은 0.111 오차로 예측한다. 재사용률 쪽 차이는 기판에 따라 다르다 — slot·FIFO 기판(NPU)에서는 크고(0.065 대 0.009), block·LRU 기판(GPU)에서는 작다(0.024 대 0.017). 근거: 두 기판의 같은 정의 계산. 값은 각 stack·워크로드의 것.
 1. **`class`** — 재도착 시각을 고정하면 저부하의 재사용률 예측은 완료 기반 모형과 같은 수준이지만(MAE 0.003 대 0.004), 대기열 영역에서는 재사용률·비용 비 오차가 커진다(0.047·0.236 대 0.011·0.026). `class`인 근거: 닫힌 세션 모집단에서 완료가 다음 도착을 정한다는 구조에서 나오며 특정 회수 규칙에 의존하지 않는다. 값은 이 stack·워크로드의 것(`stack`).
 2. **`class`(형태) / `stack`(값)** — 한 구성의 도착 열을 다른 구성에 그대로 쓰면 호출당 비용 비가 1 근처로 예측된다. 정상 상태에서 장치가 평가 구간 내내 실행 중이라 절감이 유휴가 아니라 처리 호출 수 증가로 나타나는데, 도착 열을 고정하면 호출 수가 고정되기 때문이다(N18 한 plan: 216 → 292 대 215). 근거: 시뮬레이터 내부 집계 한 건의 점검이며 관측 로그로 확인한 것은 아니다.
 3. **`universal`** — 공개 coding-agent trace에서 턴당 문맥 증가는 중앙 727 token이고 현재 워크로드의 segment 8 token은 실제 덧붙인 양의 p10(39)보다 작다. 도구 대기와 덧붙인 양의 순위 상관은 0에 가깝지만(−0.027) 구간별 중앙값은 단조가 아니다(0.1–1 s 구간이 최대). 자료 하나의 값이다.
@@ -124,7 +149,7 @@ env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py --out-
 
 - `gpu-a6000`의 GTASK23–25는 main에 merge되지 않았고 INDEX·결과 색인·원고에 반영되지 않았다. merge 시점은 사용자 결정이다.
 
-- GPU 조건의 같은 비교(`sim/paged.py`는 고정 스위치 미지원) — 지시문 G-11 작업 C(선택).
+- GPU 조건의 같은 비교는 2026-12-07에 계산했다(위 보강). NPU의 관측 호출 수는 집계 표에 없어 대조하지 못했다.
 - 관측 run에서 평가 구간 호출 수가 구성별로 예측만큼 다른지(원시 로그 필요, NPU 서버 사용 불가).
 - 고정 모형의 다른 정의(예: 각 구성 자신의 평균 서비스 시간으로 만든 일정)는 계산하지 않았다.
 - TraceLab의 codex 행에서 도구 결과가 다음 호출 입력으로 집계되는 방식의 차이(README 주의 사항)가 `S`에 주는 영향.
