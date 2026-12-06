@@ -12,3 +12,5 @@
 
 - 2026-12-06 14:38 UTC (23:38 KST) | 호출 1 | merge 확인: `c39fa26`(origin/main → gpu-a6000) 이미 존재, 충돌 없음 | parity: `tests/gpu_sim_parity.py` 44 cell 차이 0 PASS, `tests/gpu_ctx_parity.py` PASS 0 (Python 3.12.13, `git archive HEAD` 사본) | GPU 0·1 유휴 확인 | 다음: 작업 B(기존 로그 재집계) 시작, 병행해 CTXGROW plan 생성
 STATE: PREP merge·parity 완료, 다음 작업 B + CTXGROW plan
+- 2026-12-06 15:05 UTC (12/07 00:05 KST) | 호출 1 | 작업 B는 호출 1 안의 하위 agent가 진행 중(산출 예정 `docs/research/gpu/G11R_B_REAGG.md`·`G11R_B_*.csv`, `experiments/gpu/g11r/b/`; 호출이 죽으면 미완으로 보고 다시 시작) | CTXGROW plan 생성기 `experiments/gpu/g11r/cg_plan.py`, 예측 script `experiments/gpu/g11r/predict_cg.py` 작성(규칙은 docstring), 실행 중(N scan 10–26, Δ = 762 → 실패 시 대체 Δ 순서, 산출 `experiments/gpu/g11r/plans/`, `pred_log/`) | 다음: 예측 결과 확인 → judge·driver·순서표 → 선등록 문서 → 선등록 commit
+STATE: PREP plan·예측 script 실행 중, 다음 judge·driver·선등록
