@@ -1,0 +1,14 @@
+# G-11 (2026-12-05 지시문, 학위논문 심사 의견 대응) 무인 실행 상태
+
+지시문: [THESIS_REVISION_GPU_DIRECTIVE.md](../THESIS_REVISION_GPU_DIRECTIVE.md). 형식: 단계마다 사람이 읽는 한 줄 + 기계가 읽는 `STATE:` 줄. 마지막 `STATE:`/`DRIVER_PID:` 줄이 현재 값이다.
+
+## 이름 충돌 주의 (호출 1에서 발견)
+
+- 이 branch에는 이미 **2026-10-09의 GPU 지시문 "G-11"** 묶음이 있다: [GTASK26](GTASK26.md)(장시간 CUDA event 검사 교정), [GTASK27](GTASK27.md)(B 새 seed), [GTASK28](GTASK28.md)(D 긴 prefix prefill), GTASK29(C 새 확증, 측정·판정 자동 commit `3cbec2f`까지, 기록 미작성). 파일 `G11_B/C/D_PREREG.md`, `experiments/gpu/g11/`가 그것이다. 이 33개 local commit은 호출 1 시작 시 `origin/gpu-a6000`에 없었다(Mac 세션이 못 본 이유).
+- 12/05 지시문은 "GTASK26부터"라고 했지만 GTASK26–28은 이미 있고 GTASK29는 10/09 C 기록용으로 예약돼 있다. **규칙: 다음 빈 번호를 쓴다 → 이번 작업은 GTASK30부터.** 파일·디렉터리는 10/09 것과 섞이지 않게 `CTXGROW`/`g11r` 접두어를 쓴다(`experiments/gpu/g11r/`, `docs/research/gpu/G11R_*`).
+- 10/09 G-11이 만든 수정 시간 모형(γ·Σq·L, GTASK28·29)은 12/05 지시문 §1.5("새 함수 형태를 넣지 않는다")에 따라 **주 예측기에 넣지 않는다.** 주 예측기는 지시문대로 GTASK25와 같은 `c_long`이다.
+
+## 진행 기록
+
+- 2026-12-06 14:38 UTC (23:38 KST) | 호출 1 | merge 확인: `c39fa26`(origin/main → gpu-a6000) 이미 존재, 충돌 없음 | parity: `tests/gpu_sim_parity.py` 44 cell 차이 0 PASS, `tests/gpu_ctx_parity.py` PASS 0 (Python 3.12.13, `git archive HEAD` 사본) | GPU 0·1 유휴 확인 | 다음: 작업 B(기존 로그 재집계) 시작, 병행해 CTXGROW plan 생성
+STATE: PREP merge·parity 완료, 다음 작업 B + CTXGROW plan
