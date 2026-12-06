@@ -75,3 +75,11 @@ env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py --out-
 - 부하 영역: 원고의 구분대로 동시 실행 상한 부근(N = 20·22·24)과 포화(N = 25·26·28).
 - 구성 선택: §3과 같다(N = 26은 후보 2개).
 - 판정 없음. 예상(가설): 상한 부근에서는 세 모형의 차이가 작고, 포화에서 `fix_ref`가 요청 수 비를 1 근처로 예측해 관측(1.08–1.13)에서 벗어난다.
+
+## 8. CTXGROW에 대한 `fix_iso` 예측 (2026-12-07, 측정 시작 뒤·결과 확인 전)
+
+- 배경: GPU 세션은 CTXGROW(문맥 증가 워크로드, N = 24·30, 후보 4개)에 `full`과 `fix_ref`를 선등록했다(`gpu-a6000` `a541581`, 2026-12-06T15:15:37Z). 사용자가 심사 의견의 "재도착 시각을 고정한 단순 모형"은 **워크로드로 고정한 시각표(`fix_iso`)** 로 읽는 것이 맞다고 판단했고(2026-12-07), 논문의 주 비교를 `fix_iso`로 한다. `fix_ref`는 기록으로 남기되 논문 본문에서는 쓰지 않는다.
+- 이 절의 예측은 **선등록이 아니다.** CTXGROW 측정은 2026-12-06T15:15:52Z에 이미 시작됐다. 다만 계산 시점(`origin/gpu-a6000` = `0ace598`, 측정 시작 기록 commit)에 원격에는 어떤 판정·관측 파일도 없었고, 이 계산은 plan·구성·`c_long`만 읽었다. 첫 판정 자동 commit은 약 2026-12-06T18:00Z로 예상돼 있다. 따라서 지위는 "측정 시작 뒤, 관측값을 보기 전에 기록한 예측"이다. 논문에는 그렇게 적는다.
+- 정의: §2의 `fix_iso` 그대로. plan의 각 slot을 BASE 구성으로 혼자 시뮬레이션한 도착 시각으로 모든 도착을 고정, `fixed_arrivals_causal = True`. 시간 입력·가격·평가 구간·집계·추천 규칙(1 % 허용 폭)은 `experiments/gpu/g11r/predict_cg.py`의 통합 엔진 경로와 같다. `full`을 다시 계산해 커밋된 `unified_full`과 일치함을 확인했다(불일치 0).
+- 산출: [arrival_ablation/ctxgrow/CTXGROW_FIX_ISO.md](arrival_ablation/ctxgrow/CTXGROW_FIX_ISO.md), `PREDICTIONS_CTXGROW_FIX_ISO.json`.
+- 측정 뒤 비교(이 commit에서 고정): 대상은 8개 cell 전부(BASE 포함 — `fix_iso`는 BASE도 `full`과 다르다). 지표는 요청 단위 재사용률, token 단위 재사용 비율, BASE 대비 비용 비, BASE 대비 평가 구간 호출 수의 비. 각 지표에서 두 모형의 `|lo·hi 평균 예측 − 관측|` 합을 나란히 보고한다. 판정 문구는 GPU 선등록의 것과 같은 형태로 — 요청 단위 재사용률과 호출 수 비 두 지표 모두에서 `full`의 합 ≤ 0.5 × `fix_iso`의 합이면 `완료 기반 계산 필요`, 하나만이면 `부분`, 아니면 `구별되지 않음`.

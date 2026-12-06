@@ -1,0 +1,1199 @@
+{
+ "ref": "origin/gpu-a6000",
+ "ref_commit": "0ace59896a26bbed70b62592f39b58fdded1c615",
+ "c_long_ms_per_token": 0.00021077919439089056,
+ "cells": {
+  "24": {
+   "r0-4": {
+    "lo": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.8346289752650177,
+       "token_reuse_ratio": 0.8268477478837836,
+       "price_per_turn_s": 0.29335538845050996,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1622,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1415,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.4043807919123842,
+       "token_reuse_ratio": 0.32619549127489006,
+       "price_per_turn_s": 0.3642098975598597,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1363,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1187,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.8876560332871013,
+       "token_reuse_ratio": 0.8829258121826309,
+       "price_per_turn_s": 0.28624174418981974,
+       "R_PRED_pooled": 0.9757507632695477,
+       "requests_in_window": 1653,
+       "calls_ratio": 1.0191122071516645,
+       "turn_ge1": 1442,
+       "turn_ge1_ratio": 1.0190812720848057
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8402282453637661,
+       "token_reuse_ratio": 0.7792251619870411,
+       "price_per_turn_s": 0.29751783565628453,
+       "R_PRED_pooled": 0.816885641081146,
+       "requests_in_window": 1608,
+       "calls_ratio": 1.1797505502567864,
+       "turn_ge1": 1402,
+       "turn_ge1_ratio": 1.181128896377422
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.8885813148788927,
+       "token_reuse_ratio": 0.883726682201018,
+       "price_per_turn_s": 0.2857889465939261,
+       "R_PRED_pooled": 0.9742072511551622,
+       "requests_in_window": 1655,
+       "calls_ratio": 1.0203452527743526,
+       "turn_ge1": 1445,
+       "turn_ge1_ratio": 1.0212014134275618
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8444602272727273,
+       "token_reuse_ratio": 0.7908407749424525,
+       "price_per_turn_s": 0.2959981939226532,
+       "R_PRED_pooled": 0.812713207152764,
+       "requests_in_window": 1615,
+       "calls_ratio": 1.1848862802641233,
+       "turn_ge1": 1408,
+       "turn_ge1_ratio": 1.1861836562763268
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.9214624238320921,
+       "token_reuse_ratio": 0.9141578795442582,
+       "price_per_turn_s": 0.2789121446974441,
+       "R_PRED_pooled": 0.9507653708719842,
+       "requests_in_window": 1689,
+       "calls_ratio": 1.0413070283600494,
+       "turn_ge1": 1477,
+       "turn_ge1_ratio": 1.0438162544169611
+      },
+      "fix_iso": {
+       "reuse_rate": 0.9656311962987442,
+       "token_reuse_ratio": 0.9655244271436788,
+       "price_per_turn_s": 0.27000183910776004,
+       "R_PRED_pooled": 0.7413358091494037,
+       "requests_in_window": 1734,
+       "calls_ratio": 1.2721936903888482,
+       "turn_ge1": 1513,
+       "turn_ge1_ratio": 1.274641954507161
+      }
+     }
+    },
+    "hi": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.8363116511794139,
+       "token_reuse_ratio": 0.8242145992404916,
+       "price_per_turn_s": 0.2972775689408373,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1606,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1399,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.37337942955920483,
+       "token_reuse_ratio": 0.3030022944010091,
+       "price_per_turn_s": 0.37564909876063696,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1328,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1157,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.8905160390516039,
+       "token_reuse_ratio": 0.882688016800105,
+       "price_per_turn_s": 0.28803568348132624,
+       "R_PRED_pooled": 0.9689115950038252,
+       "requests_in_window": 1647,
+       "calls_ratio": 1.0255292652552928,
+       "turn_ge1": 1434,
+       "turn_ge1_ratio": 1.0250178699070764
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8334534967555876,
+       "token_reuse_ratio": 0.7804865850387149,
+       "price_per_turn_s": 0.30172061078761014,
+       "R_PRED_pooled": 0.8031980158692357,
+       "requests_in_window": 1589,
+       "calls_ratio": 1.1965361445783131,
+       "turn_ge1": 1387,
+       "turn_ge1_ratio": 1.198789974070873
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.8936022253129347,
+       "token_reuse_ratio": 0.8867107243342276,
+       "price_per_turn_s": 0.288260850788717,
+       "R_PRED_pooled": 0.9696690262092571,
+       "requests_in_window": 1645,
+       "calls_ratio": 1.0242839352428394,
+       "turn_ge1": 1438,
+       "turn_ge1_ratio": 1.0278770550393137
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8289855072463768,
+       "token_reuse_ratio": 0.7720700325881569,
+       "price_per_turn_s": 0.303207724940505,
+       "R_PRED_pooled": 0.8071568012298321,
+       "requests_in_window": 1582,
+       "calls_ratio": 1.1912650602409638,
+       "turn_ge1": 1380,
+       "turn_ge1_ratio": 1.1927398444252377
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.9210706932052162,
+       "token_reuse_ratio": 0.9150789752604503,
+       "price_per_turn_s": 0.28241750249949676,
+       "R_PRED_pooled": 0.9500128230519206,
+       "requests_in_window": 1673,
+       "calls_ratio": 1.0417185554171855,
+       "turn_ge1": 1457,
+       "turn_ge1_ratio": 1.041458184417441
+      },
+      "fix_iso": {
+       "reuse_rate": 0.9665551839464883,
+       "token_reuse_ratio": 0.963675294892749,
+       "price_per_turn_s": 0.2740235872078865,
+       "R_PRED_pooled": 0.7294669097089833,
+       "requests_in_window": 1713,
+       "calls_ratio": 1.2899096385542168,
+       "turn_ge1": 1495,
+       "turn_ge1_ratio": 1.2921348314606742
+      }
+     }
+    }
+   },
+   "r0-9": {
+    "lo": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.8242271746944644,
+       "token_reuse_ratio": 0.8101728611002793,
+       "price_per_turn_s": 0.29877887934385783,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 3188,
+       "calls_ratio": 1.0,
+       "turn_ge1": 2782,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.38874788494077833,
+       "token_reuse_ratio": 0.3211230387230898,
+       "price_per_turn_s": 0.3665218551813484,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 2706,
+       "calls_ratio": 1.0,
+       "turn_ge1": 2364,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.8918445922296114,
+       "token_reuse_ratio": 0.8826140670018147,
+       "price_per_turn_s": 0.2885224262748598,
+       "R_PRED_pooled": 0.965672094722619,
+       "requests_in_window": 3276,
+       "calls_ratio": 1.027603513174404,
+       "turn_ge1": 2857,
+       "turn_ge1_ratio": 1.0269590222861251
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8285094066570188,
+       "token_reuse_ratio": 0.7567874433433551,
+       "price_per_turn_s": 0.3028435883325394,
+       "R_PRED_pooled": 0.8262633838920679,
+       "requests_in_window": 3159,
+       "calls_ratio": 1.1674057649667406,
+       "turn_ge1": 2764,
+       "turn_ge1_ratio": 1.1692047377326564
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.8945530726256983,
+       "token_reuse_ratio": 0.8855169270148495,
+       "price_per_turn_s": 0.2878924655251603,
+       "R_PRED_pooled": 0.9635636433117195,
+       "requests_in_window": 3282,
+       "calls_ratio": 1.0294855708908406,
+       "turn_ge1": 2864,
+       "turn_ge1_ratio": 1.0294751976994967
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8388948690348045,
+       "token_reuse_ratio": 0.7711742737560487,
+       "price_per_turn_s": 0.30027475781549107,
+       "R_PRED_pooled": 0.8192547144751315,
+       "requests_in_window": 3183,
+       "calls_ratio": 1.1762749445676275,
+       "turn_ge1": 2787,
+       "turn_ge1_ratio": 1.1789340101522843
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.9244245963586396,
+       "token_reuse_ratio": 0.9173315416701661,
+       "price_per_turn_s": 0.2822058643636737,
+       "R_PRED_pooled": 0.9445308349218666,
+       "requests_in_window": 3335,
+       "calls_ratio": 1.0461104140526976,
+       "turn_ge1": 2911,
+       "turn_ge1_ratio": 1.046369518332135
+      },
+      "fix_iso": {
+       "reuse_rate": 0.9681169046828296,
+       "token_reuse_ratio": 0.9650089472269846,
+       "price_per_turn_s": 0.2714616242830907,
+       "R_PRED_pooled": 0.7406423940225239,
+       "requests_in_window": 3444,
+       "calls_ratio": 1.2727272727272727,
+       "turn_ge1": 3011,
+       "turn_ge1_ratio": 1.273688663282572
+      }
+     }
+    },
+    "hi": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.8291530352599055,
+       "token_reuse_ratio": 0.8136672548238374,
+       "price_per_turn_s": 0.30273442033219744,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 3154,
+       "calls_ratio": 1.0,
+       "turn_ge1": 2751,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.3707232568211347,
+       "token_reuse_ratio": 0.30867709815078237,
+       "price_per_turn_s": 0.3768185223626901,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 2643,
+       "calls_ratio": 1.0,
+       "turn_ge1": 2309,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.8937146892655368,
+       "token_reuse_ratio": 0.8830003101324708,
+       "price_per_turn_s": 0.2918420595486378,
+       "R_PRED_pooled": 0.9640200781542871,
+       "requests_in_window": 3249,
+       "calls_ratio": 1.0301204819277108,
+       "turn_ge1": 2832,
+       "turn_ge1_ratio": 1.029443838604144
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8259597806215722,
+       "token_reuse_ratio": 0.7634981320164126,
+       "price_per_turn_s": 0.30688711748000136,
+       "R_PRED_pooled": 0.8144162223125027,
+       "requests_in_window": 3124,
+       "calls_ratio": 1.1819901626939084,
+       "turn_ge1": 2735,
+       "turn_ge1_ratio": 1.1844954525768732
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.8952380952380953,
+       "token_reuse_ratio": 0.8841445333073679,
+       "price_per_turn_s": 0.2920208336387393,
+       "R_PRED_pooled": 0.9646106092538078,
+       "requests_in_window": 3247,
+       "calls_ratio": 1.0294863665187064,
+       "turn_ge1": 2835,
+       "turn_ge1_ratio": 1.0305343511450382
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8215463539758153,
+       "token_reuse_ratio": 0.7596665623043206,
+       "price_per_turn_s": 0.3075845821655725,
+       "R_PRED_pooled": 0.8162671522540511,
+       "requests_in_window": 3118,
+       "calls_ratio": 1.179720015134317,
+       "turn_ge1": 2729,
+       "turn_ge1_ratio": 1.1818969250757905
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.9236111111111112,
+       "token_reuse_ratio": 0.9171482825150582,
+       "price_per_turn_s": 0.28571707313856015,
+       "R_PRED_pooled": 0.9437878680099747,
+       "requests_in_window": 3305,
+       "calls_ratio": 1.047875713379835,
+       "turn_ge1": 2880,
+       "turn_ge1_ratio": 1.0468920392584515
+      },
+      "fix_iso": {
+       "reuse_rate": 0.9645987862440998,
+       "token_reuse_ratio": 0.9571612930523822,
+       "price_per_turn_s": 0.27706811599029924,
+       "R_PRED_pooled": 0.7352826348690458,
+       "requests_in_window": 3387,
+       "calls_ratio": 1.2814982973893303,
+       "turn_ge1": 2966,
+       "turn_ge1_ratio": 1.2845387613685577
+      }
+     }
+    }
+   },
+   "r5-9": {
+    "lo": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.8134601316752011,
+       "token_reuse_ratio": 0.79298807698469,
+       "price_per_turn_s": 0.3043963137174276,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1566,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1367,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.372982158028887,
+       "token_reuse_ratio": 0.31602896434870176,
+       "price_per_turn_s": 0.36886824255148176,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1343,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1177,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.896113074204947,
+       "token_reuse_ratio": 0.8822958147455057,
+       "price_per_turn_s": 0.2908452651452056,
+       "R_PRED_pooled": 0.9554822185369778,
+       "requests_in_window": 1623,
+       "calls_ratio": 1.0363984674329503,
+       "turn_ge1": 1415,
+       "turn_ge1_ratio": 1.0351133869787856
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8164464023494861,
+       "token_reuse_ratio": 0.7339271633689692,
+       "price_per_turn_s": 0.30836506499496225,
+       "R_PRED_pooled": 0.8359761817986398,
+       "requests_in_window": 1551,
+       "calls_ratio": 1.1548771407297096,
+       "turn_ge1": 1362,
+       "turn_ge1_ratio": 1.157179269328802
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.9006342494714588,
+       "token_reuse_ratio": 0.887343649686746,
+       "price_per_turn_s": 0.2900321851509701,
+       "R_PRED_pooled": 0.9528110955384573,
+       "requests_in_window": 1627,
+       "calls_ratio": 1.0389527458492975,
+       "turn_ge1": 1419,
+       "turn_ge1_ratio": 1.038039502560351
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8332124728063814,
+       "token_reuse_ratio": 0.751248905364508,
+       "price_per_turn_s": 0.30467950952909634,
+       "R_PRED_pooled": 0.8259846589709419,
+       "requests_in_window": 1568,
+       "calls_ratio": 1.167535368577811,
+       "turn_ge1": 1379,
+       "turn_ge1_ratio": 1.1716227697536108
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.9274755927475593,
+       "token_reuse_ratio": 0.9205991232555801,
+       "price_per_turn_s": 0.2855856289543552,
+       "R_PRED_pooled": 0.9382033095823412,
+       "requests_in_window": 1646,
+       "calls_ratio": 1.0510855683269476,
+       "turn_ge1": 1434,
+       "turn_ge1_ratio": 1.0490124359912216
+      },
+      "fix_iso": {
+       "reuse_rate": 0.9706275033377837,
+       "token_reuse_ratio": 0.964493812968817,
+       "price_per_turn_s": 0.2729418976714084,
+       "R_PRED_pooled": 0.7399441485758015,
+       "requests_in_window": 1710,
+       "calls_ratio": 1.2732688011913627,
+       "turn_ge1": 1498,
+       "turn_ge1_ratio": 1.2727272727272727
+      }
+     }
+    },
+    "hi": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.8217455621301775,
+       "token_reuse_ratio": 0.8027855642826085,
+       "price_per_turn_s": 0.30839572739584364,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1548,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1352,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.3680555555555556,
+       "token_reuse_ratio": 0.3143575537571499,
+       "price_per_turn_s": 0.37799950680643646,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1315,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1152,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.8969957081545065,
+       "token_reuse_ratio": 0.883320619250617,
+       "price_per_turn_s": 0.2957553562919974,
+       "R_PRED_pooled": 0.9590124960206676,
+       "requests_in_window": 1602,
+       "calls_ratio": 1.0348837209302326,
+       "turn_ge1": 1398,
+       "turn_ge1_ratio": 1.0340236686390532
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8182492581602374,
+       "token_reuse_ratio": 0.7461855316625198,
+       "price_per_turn_s": 0.3122353775022877,
+       "R_PRED_pooled": 0.8260205949479589,
+       "requests_in_window": 1535,
+       "calls_ratio": 1.167300380228137,
+       "turn_ge1": 1348,
+       "turn_ge1_ratio": 1.1701388888888888
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.8969219756621332,
+       "token_reuse_ratio": 0.8815021761881449,
+       "price_per_turn_s": 0.29588173987362487,
+       "R_PRED_pooled": 0.959422305789093,
+       "requests_in_window": 1602,
+       "calls_ratio": 1.0348837209302326,
+       "turn_ge1": 1397,
+       "turn_ge1_ratio": 1.0332840236686391
+      },
+      "fix_iso": {
+       "reuse_rate": 0.8139362490733877,
+       "token_reuse_ratio": 0.7470434677591669,
+       "price_per_turn_s": 0.3120925171460783,
+       "R_PRED_pooled": 0.8256426570045569,
+       "requests_in_window": 1536,
+       "calls_ratio": 1.1680608365019012,
+       "turn_ge1": 1349,
+       "turn_ge1_ratio": 1.1710069444444444
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.9262122276879832,
+       "token_reuse_ratio": 0.9192629446988376,
+       "price_per_turn_s": 0.289099537402747,
+       "R_PRED_pooled": 0.937430423709052,
+       "requests_in_window": 1632,
+       "calls_ratio": 1.054263565891473,
+       "turn_ge1": 1423,
+       "turn_ge1_ratio": 1.0525147928994083
+      },
+      "fix_iso": {
+       "reuse_rate": 0.9626104690686608,
+       "token_reuse_ratio": 0.9506229360870542,
+       "price_per_turn_s": 0.2801835746547395,
+       "R_PRED_pooled": 0.7412273550880956,
+       "requests_in_window": 1674,
+       "calls_ratio": 1.2730038022813688,
+       "turn_ge1": 1471,
+       "turn_ge1_ratio": 1.2769097222222223
+      }
+     }
+    }
+   }
+  },
+  "30": {
+   "r0-4": {
+    "lo": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.5109311740890689,
+       "token_reuse_ratio": 0.46961435822301295,
+       "price_per_turn_s": 0.34909620852074963,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1416,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1235,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.04604051565377532,
+       "token_reuse_ratio": 0.022097586345476466,
+       "price_per_turn_s": 0.40784771318722635,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1244,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1086,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.7727272727272727,
+       "token_reuse_ratio": 0.7535254967906966,
+       "price_per_turn_s": 0.30791101143386235,
+       "R_PRED_pooled": 0.8820233618078974,
+       "requests_in_window": 1565,
+       "calls_ratio": 1.1052259887005649,
+       "turn_ge1": 1364,
+       "turn_ge1_ratio": 1.1044534412955465
+      },
+      "fix_iso": {
+       "reuse_rate": 0.20611353711790392,
+       "token_reuse_ratio": 0.16373654622064757,
+       "price_per_turn_s": 0.38513216682985846,
+       "R_PRED_pooled": 0.9443038525829858,
+       "requests_in_window": 1307,
+       "calls_ratio": 1.0506430868167203,
+       "turn_ge1": 1145,
+       "turn_ge1_ratio": 1.054327808471455
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.7718268525311812,
+       "token_reuse_ratio": 0.7526075031555771,
+       "price_per_turn_s": 0.3077297311636983,
+       "R_PRED_pooled": 0.8815040772504047,
+       "requests_in_window": 1566,
+       "calls_ratio": 1.1059322033898304,
+       "turn_ge1": 1363,
+       "turn_ge1_ratio": 1.1036437246963562
+      },
+      "fix_iso": {
+       "reuse_rate": 0.20786026200873362,
+       "token_reuse_ratio": 0.16301809445405824,
+       "price_per_turn_s": 0.385012131397462,
+       "R_PRED_pooled": 0.9440095382384025,
+       "requests_in_window": 1308,
+       "calls_ratio": 1.0514469453376205,
+       "turn_ge1": 1145,
+       "turn_ge1_ratio": 1.054327808471455
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.8738738738738738,
+       "token_reuse_ratio": 0.8712260665099093,
+       "price_per_turn_s": 0.28811570719607515,
+       "R_PRED_pooled": 0.8253189240207691,
+       "requests_in_window": 1652,
+       "calls_ratio": 1.1666666666666667,
+       "turn_ge1": 1443,
+       "turn_ge1_ratio": 1.168421052631579
+      },
+      "fix_iso": {
+       "reuse_rate": 0.46837469975980783,
+       "token_reuse_ratio": 0.4114734540688059,
+       "price_per_turn_s": 0.3459719617917006,
+       "R_PRED_pooled": 0.8482871194447004,
+       "requests_in_window": 1428,
+       "calls_ratio": 1.1479099678456592,
+       "turn_ge1": 1249,
+       "turn_ge1_ratio": 1.1500920810313076
+      }
+     }
+    },
+    "hi": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.5037220843672456,
+       "token_reuse_ratio": 0.45829320492241843,
+       "price_per_turn_s": 0.35721903134597993,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1389,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1209,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.045283018867924525,
+       "token_reuse_ratio": 0.016051150150441618,
+       "price_per_turn_s": 0.4202107500378381,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1212,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1060,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.7761413843888071,
+       "token_reuse_ratio": 0.7560586978093276,
+       "price_per_turn_s": 0.3105834135435991,
+       "R_PRED_pooled": 0.8694481152735323,
+       "requests_in_window": 1557,
+       "calls_ratio": 1.1209503239740821,
+       "turn_ge1": 1358,
+       "turn_ge1_ratio": 1.1232423490488006
+      },
+      "fix_iso": {
+       "reuse_rate": 0.1926851025869759,
+       "token_reuse_ratio": 0.1550618807638246,
+       "price_per_turn_s": 0.3943259535810454,
+       "R_PRED_pooled": 0.9384004420294771,
+       "requests_in_window": 1281,
+       "calls_ratio": 1.056930693069307,
+       "turn_ge1": 1121,
+       "turn_ge1_ratio": 1.0575471698113208
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.7672349888806523,
+       "token_reuse_ratio": 0.7516551525618883,
+       "price_per_turn_s": 0.3120152639378097,
+       "R_PRED_pooled": 0.8734564414503753,
+       "requests_in_window": 1550,
+       "calls_ratio": 1.1159107271418287,
+       "turn_ge1": 1349,
+       "turn_ge1_ratio": 1.1157981803143093
+      },
+      "fix_iso": {
+       "reuse_rate": 0.19892952720785012,
+       "token_reuse_ratio": 0.1622875955212876,
+       "price_per_turn_s": 0.3935079271084283,
+       "R_PRED_pooled": 0.9364537367808765,
+       "requests_in_window": 1283,
+       "calls_ratio": 1.0585808580858085,
+       "turn_ge1": 1121,
+       "turn_ge1_ratio": 1.0575471698113208
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.8791286015460296,
+       "token_reuse_ratio": 0.8703766804326987,
+       "price_per_turn_s": 0.29244939071316317,
+       "R_PRED_pooled": 0.8186836787817026,
+       "requests_in_window": 1632,
+       "calls_ratio": 1.1749460043196545,
+       "turn_ge1": 1423,
+       "turn_ge1_ratio": 1.1770057899090156
+      },
+      "fix_iso": {
+       "reuse_rate": 0.47278635255889523,
+       "token_reuse_ratio": 0.4171273160305979,
+       "price_per_turn_s": 0.3523895479959548,
+       "R_PRED_pooled": 0.838601934777308,
+       "requests_in_window": 1406,
+       "calls_ratio": 1.16006600660066,
+       "turn_ge1": 1231,
+       "turn_ge1_ratio": 1.161320754716981
+      }
+     }
+    }
+   },
+   "r0-9": {
+    "lo": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.49817444219066936,
+       "token_reuse_ratio": 0.45574814402278135,
+       "price_per_turn_s": 0.35002658156289274,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 2823,
+       "calls_ratio": 1.0,
+       "turn_ge1": 2465,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.0517162471395881,
+       "token_reuse_ratio": 0.03384366967248636,
+       "price_per_turn_s": 0.406471648987259,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 2496,
+       "calls_ratio": 1.0,
+       "turn_ge1": 2185,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.7691181851445298,
+       "token_reuse_ratio": 0.7444398740461263,
+       "price_per_turn_s": 0.3079458004923321,
+       "R_PRED_pooled": 0.8797783274553976,
+       "requests_in_window": 3129,
+       "calls_ratio": 1.1083953241232731,
+       "turn_ge1": 2733,
+       "turn_ge1_ratio": 1.1087221095334685
+      },
+      "fix_iso": {
+       "reuse_rate": 0.17071018967798854,
+       "token_reuse_ratio": 0.1344008246812049,
+       "price_per_turn_s": 0.3898350181856018,
+       "R_PRED_pooled": 0.9590706243766125,
+       "requests_in_window": 2586,
+       "calls_ratio": 1.0360576923076923,
+       "turn_ge1": 2267,
+       "turn_ge1_ratio": 1.037528604118993
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.7595588235294117,
+       "token_reuse_ratio": 0.7382933404333212,
+       "price_per_turn_s": 0.3092149443796076,
+       "R_PRED_pooled": 0.8834041774740126,
+       "requests_in_window": 3118,
+       "calls_ratio": 1.1044987601842011,
+       "turn_ge1": 2720,
+       "turn_ge1_ratio": 1.103448275862069
+      },
+      "fix_iso": {
+       "reuse_rate": 0.172779496243924,
+       "token_reuse_ratio": 0.1329234543950244,
+       "price_per_turn_s": 0.3902434591056012,
+       "R_PRED_pooled": 0.9600754691696431,
+       "requests_in_window": 2583,
+       "calls_ratio": 1.0348557692307692,
+       "turn_ge1": 2263,
+       "turn_ge1_ratio": 1.0356979405034326
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.8668989547038327,
+       "token_reuse_ratio": 0.8606780416331877,
+       "price_per_turn_s": 0.29047352559883904,
+       "R_PRED_pooled": 0.829861333107488,
+       "requests_in_window": 3279,
+       "calls_ratio": 1.1615302869287991,
+       "turn_ge1": 2870,
+       "turn_ge1_ratio": 1.1643002028397567
+      },
+      "fix_iso": {
+       "reuse_rate": 0.45949214026602175,
+       "token_reuse_ratio": 0.3937966590622483,
+       "price_per_turn_s": 0.3488228739071961,
+       "R_PRED_pooled": 0.8581727034992545,
+       "requests_in_window": 2835,
+       "calls_ratio": 1.1358173076923077,
+       "turn_ge1": 2481,
+       "turn_ge1_ratio": 1.1354691075514873
+      }
+     }
+    },
+    "hi": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.4909240924092409,
+       "token_reuse_ratio": 0.450370628060692,
+       "price_per_turn_s": 0.35751200254647214,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 2775,
+       "calls_ratio": 1.0,
+       "turn_ge1": 2424,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.052336448598130844,
+       "token_reuse_ratio": 0.03222727561956301,
+       "price_per_turn_s": 0.4166053350181764,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 2443,
+       "calls_ratio": 1.0,
+       "turn_ge1": 2140,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.764792899408284,
+       "token_reuse_ratio": 0.7456603791659882,
+       "price_per_turn_s": 0.31234556098915844,
+       "R_PRED_pooled": 0.8736645448667346,
+       "requests_in_window": 3095,
+       "calls_ratio": 1.1153153153153152,
+       "turn_ge1": 2704,
+       "turn_ge1_ratio": 1.1155115511551155
+      },
+      "fix_iso": {
+       "reuse_rate": 0.1659919028340081,
+       "token_reuse_ratio": 0.12968724081031607,
+       "price_per_turn_s": 0.39836890059657293,
+       "R_PRED_pooled": 0.9562261140491447,
+       "requests_in_window": 2539,
+       "calls_ratio": 1.0392959476054031,
+       "turn_ge1": 2223,
+       "turn_ge1_ratio": 1.0387850467289719
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.7587360594795539,
+       "token_reuse_ratio": 0.7386310298928153,
+       "price_per_turn_s": 0.3140427590774661,
+       "R_PRED_pooled": 0.8784117927247616,
+       "requests_in_window": 3080,
+       "calls_ratio": 1.10990990990991,
+       "turn_ge1": 2690,
+       "turn_ge1_ratio": 1.1097359735973598
+      },
+      "fix_iso": {
+       "reuse_rate": 0.16659162539396669,
+       "token_reuse_ratio": 0.13114028832468397,
+       "price_per_turn_s": 0.398132394260958,
+       "R_PRED_pooled": 0.9556584152807057,
+       "requests_in_window": 2540,
+       "calls_ratio": 1.0397052803929594,
+       "turn_ge1": 2221,
+       "turn_ge1_ratio": 1.0378504672897195
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.8692579505300353,
+       "token_reuse_ratio": 0.8603201463526183,
+       "price_per_turn_s": 0.2948675394990082,
+       "R_PRED_pooled": 0.8247766156065741,
+       "requests_in_window": 3240,
+       "calls_ratio": 1.1675675675675676,
+       "turn_ge1": 2830,
+       "turn_ge1_ratio": 1.1674917491749175
+      },
+      "fix_iso": {
+       "reuse_rate": 0.45951500205507606,
+       "token_reuse_ratio": 0.39444014750952294,
+       "price_per_turn_s": 0.3571209060942056,
+       "R_PRED_pooled": 0.8572163534070548,
+       "requests_in_window": 2778,
+       "calls_ratio": 1.1371264838313548,
+       "turn_ge1": 2433,
+       "turn_ge1_ratio": 1.1369158878504673
+      }
+     }
+    }
+   },
+   "r5-9": {
+    "lo": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.4853658536585366,
+       "token_reuse_ratio": 0.4417679581328606,
+       "price_per_turn_s": 0.35096290581852496,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1407,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1230,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.05732484076433121,
+       "token_reuse_ratio": 0.04569523786807237,
+       "price_per_turn_s": 0.40510437752978345,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1252,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1099,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.7655222790357925,
+       "token_reuse_ratio": 0.7353886374683234,
+       "price_per_turn_s": 0.30798061179444536,
+       "R_PRED_pooled": 0.87753037910421,
+       "requests_in_window": 1564,
+       "calls_ratio": 1.111584932480455,
+       "turn_ge1": 1369,
+       "turn_ge1_ratio": 1.1130081300813008
+      },
+      "fix_iso": {
+       "reuse_rate": 0.13458110516934046,
+       "token_reuse_ratio": 0.10391940541168274,
+       "price_per_turn_s": 0.39464082484858576,
+       "R_PRED_pooled": 0.9741707242340811,
+       "requests_in_window": 1279,
+       "calls_ratio": 1.0215654952076678,
+       "turn_ge1": 1122,
+       "turn_ge1_ratio": 1.0209281164695176
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.7472365512159175,
+       "token_reuse_ratio": 0.7239233993902439,
+       "price_per_turn_s": 0.310713555137413,
+       "R_PRED_pooled": 0.8853173654143267,
+       "requests_in_window": 1552,
+       "calls_ratio": 1.1030561478322671,
+       "turn_ge1": 1357,
+       "turn_ge1_ratio": 1.1032520325203252
+      },
+      "fix_iso": {
+       "reuse_rate": 0.1368515205724508,
+       "token_reuse_ratio": 0.10167086369637156,
+       "price_per_turn_s": 0.3956101858838334,
+       "R_PRED_pooled": 0.9765635915764647,
+       "requests_in_window": 1275,
+       "calls_ratio": 1.018370607028754,
+       "turn_ge1": 1118,
+       "turn_ge1_ratio": 1.0172884440400365
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.8598458304134547,
+       "token_reuse_ratio": 0.8500230733733272,
+       "price_per_turn_s": 0.29286757354067433,
+       "R_PRED_pooled": 0.8344687392465048,
+       "requests_in_window": 1627,
+       "calls_ratio": 1.15636105188344,
+       "turn_ge1": 1427,
+       "turn_ge1_ratio": 1.1601626016260163
+      },
+      "fix_iso": {
+       "reuse_rate": 0.450487012987013,
+       "token_reuse_ratio": 0.3757098849514868,
+       "price_per_turn_s": 0.3517163369497886,
+       "R_PRED_pooled": 0.8682116423783405,
+       "requests_in_window": 1407,
+       "calls_ratio": 1.1238019169329074,
+       "turn_ge1": 1232,
+       "turn_ge1_ratio": 1.1210191082802548
+      }
+     }
+    },
+    "hi": {
+     "BASE": {
+      "full": {
+       "reuse_rate": 0.47818930041152263,
+       "token_reuse_ratio": 0.44244338562021523,
+       "price_per_turn_s": 0.357805607883762,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1386,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1215,
+       "turn_ge1_ratio": 1.0
+      },
+      "fix_iso": {
+       "reuse_rate": 0.05925925925925926,
+       "token_reuse_ratio": 0.04837059503701955,
+       "price_per_turn_s": 0.41305556815885075,
+       "R_PRED_pooled": 1.0,
+       "requests_in_window": 1231,
+       "calls_ratio": 1.0,
+       "turn_ge1": 1080,
+       "turn_ge1_ratio": 1.0
+      }
+     },
+     "POOL": {
+      "full": {
+       "reuse_rate": 0.7533432392273403,
+       "token_reuse_ratio": 0.7351778466036973,
+       "price_per_turn_s": 0.31412947748638587,
+       "R_PRED_pooled": 0.8779333542151612,
+       "requests_in_window": 1538,
+       "calls_ratio": 1.1096681096681096,
+       "turn_ge1": 1346,
+       "turn_ge1_ratio": 1.1078189300411523
+      },
+      "fix_iso": {
+       "reuse_rate": 0.13883847549909256,
+       "token_reuse_ratio": 0.10334806203849234,
+       "price_per_turn_s": 0.40248576476739234,
+       "R_PRED_pooled": 0.9744106986898345,
+       "requests_in_window": 1258,
+       "calls_ratio": 1.0219333874898457,
+       "turn_ge1": 1102,
+       "turn_ge1_ratio": 1.0203703703703704
+      }
+     },
+     "POOL+GRID": {
+      "full": {
+       "reuse_rate": 0.750186428038777,
+       "token_reuse_ratio": 0.7255170015119969,
+       "price_per_turn_s": 0.31609675742156235,
+       "R_PRED_pooled": 0.8834315350480775,
+       "requests_in_window": 1530,
+       "calls_ratio": 1.103896103896104,
+       "turn_ge1": 1341,
+       "turn_ge1_ratio": 1.1037037037037036
+      },
+      "fix_iso": {
+       "reuse_rate": 0.13363636363636364,
+       "token_reuse_ratio": 0.09881976157997746,
+       "price_per_turn_s": 0.4028525146720125,
+       "R_PRED_pooled": 0.9752985935226167,
+       "requests_in_window": 1257,
+       "calls_ratio": 1.0211210398050365,
+       "turn_ge1": 1100,
+       "turn_ge1_ratio": 1.0185185185185186
+      }
+     },
+     "POOL2": {
+      "full": {
+       "reuse_rate": 0.8592750533049041,
+       "token_reuse_ratio": 0.8501286873886359,
+       "price_per_turn_s": 0.2973217800577764,
+       "R_PRED_pooled": 0.8309589718738154,
+       "requests_in_window": 1608,
+       "calls_ratio": 1.1601731601731602,
+       "turn_ge1": 1407,
+       "turn_ge1_ratio": 1.1580246913580248
+      },
+      "fix_iso": {
+       "reuse_rate": 0.4459234608985025,
+       "token_reuse_ratio": 0.37105006379944455,
+       "price_per_turn_s": 0.3619695135913926,
+       "R_PRED_pooled": 0.8763215932539815,
+       "requests_in_window": 1372,
+       "calls_ratio": 1.1145410235580828,
+       "turn_ge1": 1202,
+       "turn_ge1_ratio": 1.112962962962963
+      }
+     }
+    }
+   }
+  }
+ },
+ "selection": {
+  "24": {
+   "r0-4": {
+    "fix_iso": {
+     "recommended": "POOL2",
+     "within_1pct": [
+      "POOL2"
+     ],
+     "argmin": "POOL2",
+     "ratio_mean_lohi": {
+      "BASE": 1.0,
+      "POOL": 0.8100418284751909,
+      "POOL+GRID": 0.809935004191298,
+      "POOL2": 0.7354013594291935
+     }
+    }
+   },
+   "r0-9": {
+    "fix_iso": {
+     "recommended": "POOL2",
+     "within_1pct": [
+      "POOL2"
+     ],
+     "argmin": "POOL2",
+     "ratio_mean_lohi": {
+      "BASE": 1.0,
+      "POOL": 0.8203398031022853,
+      "POOL+GRID": 0.8177609333645913,
+      "POOL2": 0.7379625144457849
+     }
+    }
+   },
+   "r5-9": {
+    "fix_iso": {
+     "recommended": "POOL2",
+     "within_1pct": [
+      "POOL2"
+     ],
+     "argmin": "POOL2",
+     "ratio_mean_lohi": {
+      "BASE": 1.0,
+      "POOL": 0.8309983883732993,
+      "POOL+GRID": 0.8258136579877493,
+      "POOL2": 0.7405857518319485
+     }
+    }
+   }
+  },
+  "30": {
+   "r0-4": {
+    "fix_iso": {
+     "recommended": "POOL2",
+     "within_1pct": [
+      "POOL2"
+     ],
+     "argmin": "POOL2",
+     "ratio_mean_lohi": {
+      "BASE": 1.0,
+      "POOL": 0.9413521473062314,
+      "POOL+GRID": 0.9402316375096396,
+      "POOL2": 0.8434445271110043
+     }
+    }
+   },
+   "r0-9": {
+    "fix_iso": {
+     "recommended": "POOL2",
+     "within_1pct": [
+      "POOL2"
+     ],
+     "argmin": "POOL2",
+     "ratio_mean_lohi": {
+      "BASE": 1.0,
+      "POOL": 0.9576483692128785,
+      "POOL+GRID": 0.9578669422251744,
+      "POOL2": 0.8576945284531546
+     }
+    }
+   },
+   "r5-9": {
+    "fix_iso": {
+     "recommended": "POOL2",
+     "within_1pct": [
+      "POOL2"
+     ],
+     "argmin": "POOL2",
+     "ratio_mean_lohi": {
+      "BASE": 1.0,
+      "POOL": 0.9742907114619579,
+      "POOL+GRID": 0.9759310925495407,
+      "POOL2": 0.872266617816161
+     }
+    }
+   }
+  }
+ }
+}
