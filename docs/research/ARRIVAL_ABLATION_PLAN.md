@@ -50,3 +50,28 @@
 env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py --check-only
 env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py --out-dir docs/research/arrival_ablation
 ```
+
+## 7. 추가 계산 (2026-12-07 고정, 계산 전)
+
+§1–§6의 정의는 바꾸지 않는다. 같은 세 모형을 두 가지로 더 계산한다. 이 절을 commit한 뒤에 실행한다.
+
+### 7.1 NPU — 조건별 주 예측기 설정 (`--predictor main`)
+
+- 이유: §2의 `sim` 설정은 33개 조건 전부에 값이 있지만 원고 표가 싣는 시뮬레이터 값과 일부 조건에서 다르다(N = 13·17·20은 운영 비용 `sim_op`, N = 15·18은 `sim_ctx_op`). 원고의 표와 같은 값에서 출발하는 비교를 하나 더 둔다.
+- 설정: N = 6–12·14·16 `sim`, N = 13·17·20 `sim_op`, N = 15·18 `sim_ctx_op` — 각 선등록이 주 예측기로 지정한 것. 장치 시간 가격은 각 선등록과 같다(뒤의 둘은 원래 비용 모형으로 가격).
+- `fix_iso`의 단독 실행도 같은 시간 입력(BASE artifact)을 쓴다.
+- 회귀 조건(계산 전 확인 완료): `full`이 커밋된 주 예측기 재사용률과 표 P02·P03·P11·P13의 값을 재현, 99/99.
+- 지표·영역·선택 집계는 §3과 같다. 추가로 조건별 **예측 호출 수 비**(평가 구간 발행 호출 수의 구성/BASE)를 두 모형에 대해 낸다. NPU는 관측 호출 수가 집계 표에 없어 예측끼리만 나란히 둔다.
+- 영역별 오차는 `모든 구성`과 `BASE 제외` 두 범위로 낸다(BASE에서는 `fix_ref` = `full`).
+
+### 7.2 GPU — 17개 조건 (`arrival_ablation_gpu.py`)
+
+- 조건: GTASK11 N = 20·22·24 × BASE·POOL·POOL+GRID와 N = 26 × BASE·POOL(탐색), GTASK20 N = 25·28 × BASE·POOL·POOL+GRID.
+- 시뮬레이터: 통합 엔진의 block 단위 경로(`sim/paged.py`), 각 묶음의 선등록 주 예측기 — GTASK11은 sim LRU, GTASK20은 문맥 반영 sim(`ctx`). prefill 비용 하한·상한(lo/hi) 각각 계산하고, 오차에는 두 설정 예측의 평균을 쓴다(GPU 선등록의 규칙 판별과 같은 방식).
+- `fix_ref`의 기준 도착 열: 같은 plan을 BASE 구성으로, 평가 구간 뒤 발행 중단 규칙 없이 끝까지 시뮬레이션한 도착 시각. 후보 구성의 평가 구간이 BASE의 것보다 늦게 끝나도 고정할 값이 있어야 하기 때문이다. `fix_iso`는 slot별 단독 실행(BASE 구성). 두 고정 모형 모두 `fixed_arrivals_causal = True`.
+- 회귀 조건: `full`이 `plans/PREDICTIONS.json`(sim_lru/lo·hi)과 `plans/blind/PREDICTIONS_BLIND.json`(ctx/lo·hi)의 재사용률·비용 비를 그대로 재현하고, BASE에서 `fix_ref` = `full`.
+- 관측값: 재사용률·비용 비는 `results/tables/P04·P14`, token 단위 재사용 비율(cap 정의)과 평가 구간 turn ≥ 1 요청 수는 `docs/research/gpu/GPU_REUSE_SUPPLEMENT.md` §1.1·§1.3.
+- 지표: 요청 단위 재사용률, token 단위 재사용 비율, 비용 비, **turn ≥ 1 요청 수의 구성/BASE 비**(관측은 로그에서 센 값이라 비용 모형과 무관). 각각 `예측 − 관측`의 평균·최대 절대 오차.
+- 부하 영역: 원고의 구분대로 동시 실행 상한 부근(N = 20·22·24)과 포화(N = 25·26·28).
+- 구성 선택: §3과 같다(N = 26은 후보 2개).
+- 판정 없음. 예상(가설): 상한 부근에서는 세 모형의 차이가 작고, 포화에서 `fix_ref`가 요청 수 비를 1 근처로 예측해 관측(1.08–1.13)에서 벗어난다.

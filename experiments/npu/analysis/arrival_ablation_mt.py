@@ -7,8 +7,7 @@ multi-turn cells (N = 6..20, three compile configurations, five plans each):
 what does the simulator predict when a session's next request is *not* placed
 at ``finish + tool gap`` but at a time fixed beforehand?
 
-Three models, one simulator, one cost setting (the ``sim`` predictor of every
-preregistration: descriptor semantics, original step and prefill costs):
+Three models, one simulator:
 
 * ``full``     re-arrival = completion + tool gap (the registered predictor).
 * ``fix_ref``  every arrival pinned to the time it has when the *baseline*
@@ -24,19 +23,32 @@ In both pinned models an arrival is floored at the completion that releases it
 (``fixed_arrivals_causal``): a session cannot send a turn before the previous
 one returned.
 
+Two cost settings (``--predictor``):
+
+* ``sim``   the ``sim`` predictor present in every preregistration (descriptor
+            semantics, original step and prefill costs) on all 33 cells.
+* ``main``  the predictor each cell's preregistration named as its main one,
+            i.e. the values the manuscript tables report: ``sim`` at
+            N = 6..12 and 14, 16; ``sim_op`` (operational step costs, TASK92)
+            at N = 13, 17, 20; ``sim_ctx_op`` (context cost + operational
+            prefill, TASK97/100) at N = 15, 18. Device time is priced with the
+            original cost model in the last two, as their preregistrations did.
+
 Observed values are read from the committed tables (``results/tables``
 P02, P03, P11, P13); nothing is measured here and no raw run is read.
 
     env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py --check-only
     env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py \
         --out-dir docs/research/arrival_ablation
+    env -u PYTHONPATH python3 experiments/npu/analysis/arrival_ablation_mt.py \
+        --predictor main --out-dir docs/research/arrival_ablation/main
 """
 
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
 import csv
+from dataclasses import replace
 import json
 from pathlib import Path
 import statistics
@@ -48,6 +60,7 @@ sys.path.insert(0, str(REPO / "experiments/npu/stage3"))
 import mt_predict as P  # noqa: E402  (puts src/ and the substrate instance on the path)
 from rbln_ca25_vllm_rbln_0111 import RBLN_CA25_V2  # noqa: E402
 from continuum.sim import SimConfig, simulate  # noqa: E402
+from continuum.substrate.descriptor import PrefillCostModel, Provenance, StepCostModel  # noqa: E402
 from continuum.workload.multiturn import MultiTurnPlan, WindowRule, to_sim_inputs  # noqa: E402
 
 PLAN_DIR = REPO / "experiments/npu/stage3/plans/main"
@@ -71,14 +84,53 @@ SOURCES = {
     18: ("INDEX_CTX.json", "PREDICTIONS_CTX.json", "sim", "P13", "sim", "비 sim"),
     20: ("INDEX_SIM.json", "PREDICTIONS_SIM.json", "sim", "P11", "sim", "비 sim"),
 }
+# The main predictor of each cell's preregistration: (variant, key in the committed
+# predictions, table column of its reuse, table column of its cost ratio).
+MAIN = {n: ("sim", SOURCES[n][2], SOURCES[n][4], SOURCES[n][5]) for n in (6, 8, 10, 12, 14, 16)}
+MAIN.update({n: ("sim_op", "sim_op", "sim_op", "비 sim_op") for n in (13, 17, 20)})
+MAIN.update({n: ("sim_ctx_op", "sim_ctx_op", "sim_ctx_op", "비 sim_ctx_op") for n in (15, 18)})
 # The manuscript's two load regimes (chapter 6, sections 1 and 2).
 REGIMES = (("대기열 거의 없음 (N ≤ 10)", (6, 8, 10)),
            ("대기열 형성 (N ≥ 12)", (12, 13, 14, 15, 16, 17, 18, 20)))
+
+OPCOST = json.loads((PLAN_DIR / "OPCOST_SIM.json").read_text())["artifacts"]
+CTXCOST = json.loads((PLAN_DIR / "CTXCOST_BLIND.json").read_text())["artifacts"]
 
 
 def descriptor(cfg: str):
     grid, batch = P.CONFIGS[cfg]
     return RBLN_CA25_V2.with_config(grid=tuple(grid), max_running=batch, reuse_capacity=batch)
+
+
+def op_descriptor(cfg: str):
+    """``predict_simblind.op_descriptor``: the v2 instance with TASK92's operational
+    costs (restated here because that module imports numpy-only model code)."""
+    d = descriptor(cfg)
+    op = OPCOST[cfg]
+    grid = P.CONFIGS[cfg][0]
+    fixed = {int(b): v for b, v in op["decode"]["fixed_s_by_bucket"].items()}
+    dec = StepCostModel(fixed_s_by_bucket={b: fixed[b] for b in grid},
+                        marginal_s_per_request=op["decode"]["marginal_s_per_request"], intercept_s=0.0)
+    pre = PrefillCostModel(chunk_tokens=128, per_chunk_s=op["prefill"]["per_chunk_s"],
+                           drift_s_per_token=op["prefill"]["drift_s_per_token"])
+    prov = dict(d.provenance)
+    note = "operational controlled-load fit (TASK92, OPCOST_SIM.json); time progression only"
+    prov["step_cost.decode"] = Provenance(layer="stack", origin="TASK92", kind="measured", note=note)
+    prov["prefill.cost"] = Provenance(layer="stack", origin="TASK92", kind="measured", note=note)
+    return replace(d, step_cost={**d.step_cost, "decode": dec}, prefill=replace(d.prefill, cost=pre),
+                   provenance=prov)
+
+
+class CtxCost:
+    """``predict_ctxblind.CtxCost``: ``(bucket, running, sum_ctx) -> s``."""
+
+    def __init__(self, p: dict):
+        self.f = {int(b): v for b, v in p["f_s_by_bucket"].items()}
+        self.beta = p["beta_s"]
+        self.c = p["c_s_per_token"]
+
+    def __call__(self, b: int, n: int, ctx: int) -> float:
+        return self.f[b] + self.beta * n + self.c * ctx
 
 
 def load_plans(n: int) -> list[MultiTurnPlan]:
@@ -88,18 +140,22 @@ def load_plans(n: int) -> list[MultiTurnPlan]:
                             key=lambda e: e["rep"])]
 
 
-def run(plan: MultiTurnPlan, cfg: str, pinned: dict | None):
+def run(plan: MultiTurnPlan, cfg: str, pinned: dict | None, variant: str = "sim"):
     sessions, start, succ, slot_of = to_sim_inputs(plan)
     batch = P.CONFIGS[cfg][1]
     kw = {} if pinned is None else {"fixed_arrivals": pinned, "fixed_arrivals_causal": True}
-    res = simulate(descriptor(cfg), sessions,
+    if variant == "sim_ctx_op":
+        kw["decode_cost_fn"] = CtxCost(CTXCOST[cfg])
+    d_time = descriptor(cfg) if variant == "sim" else op_descriptor(cfg)
+    res = simulate(d_time, sessions,
                    SimConfig(max_running_requests=batch, session_start_s=start, successor=succ,
                              semantics="descriptor", **kw))
     return res, slot_of
 
 
-def summarise(plan: MultiTurnPlan, res, slot_of) -> dict:
-    """Same window and the same sums as ``predict_v11.sim_plan``."""
+def summarise(plan: MultiTurnPlan, res, slot_of, cfg: str = "BASE", variant: str = "sim") -> dict:
+    """Same window and the same sums as the registered predictor of ``variant``
+    (``predict_v11.sim_plan``, ``predict_simblind.sim_plan``, ``predict_ctxblind.run_one``)."""
     rule = WindowRule(cycle_s=float(plan.spec["cycle_s"]), eval_s=EVAL_S)
     w0 = rule.warmup_end([(slot_of[r.session_index], r.finish_s) for r in res.requests],
                          plan.n_slots)
@@ -111,9 +167,19 @@ def summarise(plan: MultiTurnPlan, res, slot_of) -> dict:
     dec = [s for s in res.decode_steps if w0 <= s.start_s < w1]
     pre = [s for s in res.prefill_steps if w0 <= s.start_s < w1]
     n_req = len(reqs)
+    if variant == "sim":
+        device = sum(s.duration_s for s in dec) + sum(s.duration_s for s in pre)
+    else:  # time advanced with the operational costs, device time priced with the original ones
+        d_price = descriptor(cfg)
+        pm = d_price.prefill.cost
+        if variant == "sim_op":
+            device = (sum([d_price.step_time_s(s.running) for s in dec])
+                      + sum([pm.prefill_s(s.computed_tokens) for s in pre]))
+        else:
+            device = (sum(d_price.step_time_s(s.running) for s in dec)
+                      + sum([pm.prefill_s(s.computed_tokens) for s in pre]))
     return {"hits": sum(1 for r in later if r.cached_tokens > 0), "later": len(later),
-            "device_per_turn_s": (sum(s.duration_s for s in dec)
-                                  + sum(s.duration_s for s in pre)) / n_req,
+            "device_per_turn_s": device / n_req,
             "requests_in_window": n_req,
             "mean_wait_s": statistics.fmean(r.admit_s - r.arrival_s for r in reqs)}
 
@@ -123,19 +189,21 @@ def arrivals_of(res, followers: set[int]) -> dict:
             if r.turn >= 1 or r.session_index in followers}
 
 
-def isolated_arrivals(plan: MultiTurnPlan) -> dict:
+def isolated_arrivals(plan: MultiTurnPlan, variant: str = "sim") -> dict:
     """Arrival of every request when each slot is simulated on its own."""
     sessions, start, succ, slot_of = to_sim_inputs(plan)
     followers = {j for j in succ if j is not None}
+    kw = {"decode_cost_fn": CtxCost(CTXCOST["BASE"])} if variant == "sim_ctx_op" else {}
+    d_time = descriptor("BASE") if variant == "sim" else op_descriptor("BASE")
     out = {}
     for slot in sorted(set(slot_of)):
         members = [i for i in range(len(sessions)) if slot_of[i] == slot]
         local = {g: k for k, g in enumerate(members)}
         sub_succ = tuple(local[succ[g]] if succ[g] is not None else None for g in members)
-        res = simulate(descriptor("BASE"), [sessions[g] for g in members],
+        res = simulate(d_time, [sessions[g] for g in members],
                        SimConfig(max_running_requests=P.CONFIGS["BASE"][1],
                                  session_start_s=tuple(start[g] for g in members),
-                                 successor=sub_succ, semantics="descriptor"))
+                                 successor=sub_succ, semantics="descriptor", **kw))
         for r in res.requests:
             g = members[r.session_index]
             if r.turn >= 1 or g in followers:
@@ -143,26 +211,31 @@ def isolated_arrivals(plan: MultiTurnPlan) -> dict:
     return out
 
 
-def cell_models(n: int) -> dict:
+def cell_models(n: int, variant: str, models=MODELS) -> dict:
     """{model: {cfg: [per-plan summary]}} for one N."""
-    out = {m: {c: [] for c in CFGS} for m in MODELS}
+    out = {m: {c: [] for c in CFGS} for m in models}
     for plan in load_plans(n):
         _, _, succ, _ = to_sim_inputs(plan)
         followers = {j for j in succ if j is not None}
-        base_res, slot_of = run(plan, "BASE", None)
+        base_res, slot_of = run(plan, "BASE", None, variant)
         ref = arrivals_of(base_res, followers)
-        iso = isolated_arrivals(plan)
+        iso = isolated_arrivals(plan, variant) if "fix_iso" in models else None
         for cfg in CFGS:
-            full_res = base_res if cfg == "BASE" else run(plan, cfg, None)[0]
-            out["full"][cfg].append(summarise(plan, full_res, slot_of))
-            out["fix_ref"][cfg].append(summarise(plan, run(plan, cfg, ref)[0], slot_of))
-            out["fix_iso"][cfg].append(summarise(plan, run(plan, cfg, iso)[0], slot_of))
+            full_res = base_res if cfg == "BASE" else run(plan, cfg, None, variant)[0]
+            out["full"][cfg].append(summarise(plan, full_res, slot_of, cfg, variant))
+            if "fix_ref" in models and (cfg == "BASE" or len(models) > 2):
+                out["fix_ref"][cfg].append(
+                    summarise(plan, run(plan, cfg, ref, variant)[0], slot_of, cfg, variant))
+            if "fix_iso" in models:
+                out["fix_iso"][cfg].append(
+                    summarise(plan, run(plan, cfg, iso, variant)[0], slot_of, cfg, variant))
     return out
 
 
 def pooled(per: list[dict]) -> dict:
     return {"reuse_rate": sum(p["hits"] for p in per) / sum(p["later"] for p in per),
             "per_rep_device_per_turn_s": [p["device_per_turn_s"] for p in per],
+            "requests_in_window": sum(p["requests_in_window"] for p in per),
             "mean_wait_s": statistics.fmean(p["mean_wait_s"] for p in per)}
 
 
@@ -176,10 +249,12 @@ def ratio(cfg_per: list[dict], base_per: list[dict]) -> float:
     return wmean(cfg_per) / wmean(base_per)
 
 
-def observed() -> dict:
-    """{(n, cfg): {reuse, ratio, sim_reuse, sim_ratio}} from the committed tables."""
+def observed(predictor: str) -> dict:
+    """{(n, cfg): {reuse, ratio, reg_reuse, reg_ratio}} from the committed tables;
+    ``reg_*`` is the registered predictor being reproduced."""
     out = {}
-    for n, (_, _, _, table, reuse_col, ratio_col) in SOURCES.items():
+    for n, (_, _, _, table, sim_reuse_col, sim_ratio_col) in SOURCES.items():
+        reuse_col, ratio_col = (sim_reuse_col, sim_ratio_col) if predictor == "sim" else MAIN[n][2:]
         with open(TABLES / f"{table}.csv", newline="") as f:
             for row in csv.DictReader(f):
                 cfg, _, nn = row["cell"].partition(".n")
@@ -187,29 +262,30 @@ def observed() -> dict:
                     out[(n, cfg)] = {
                         "reuse": float(row["재사용 관측"]),
                         "ratio": float(row["비 m"]) if row["비 m"] else None,
-                        "sim_reuse": float(row[reuse_col]),
-                        "sim_ratio": float(row[ratio_col]) if row[ratio_col] else None}
+                        "reg_reuse": float(row[reuse_col]),
+                        "reg_ratio": float(row[ratio_col]) if row[ratio_col] else None}
     return out
 
 
-def check(models: dict, obs: dict) -> list[str]:
-    """``full`` must reproduce the registered ``sim`` predictor."""
+def check(models: dict, obs: dict, predictor: str) -> list[str]:
+    """``full`` must reproduce the registered predictor."""
     bad = []
     for n, per_model in models.items():
+        key = SOURCES[n][2] if predictor == "sim" else MAIN[n][1]
         pred = json.loads((PLAN_DIR / SOURCES[n][1]).read_text())["cells"][str(n)]
         for cfg in CFGS:
             got = pooled(per_model["full"][cfg])
-            want = pred[cfg][SOURCES[n][2]]
+            want = pred[cfg][key]
             if abs(got["reuse_rate"] - want["reuse_rate"]) > 1e-9:
                 bad.append(f"N{n} {cfg} reuse {got['reuse_rate']:.6f} != registered {want['reuse_rate']:.6f}")
             o = obs[(n, cfg)]
-            if abs(got["reuse_rate"] - o["sim_reuse"]) > 5.1e-4:
-                bad.append(f"N{n} {cfg} reuse {got['reuse_rate']:.4f} != table {o['sim_reuse']}")
+            if abs(got["reuse_rate"] - o["reg_reuse"]) > 5.1e-4:
+                bad.append(f"N{n} {cfg} reuse {got['reuse_rate']:.4f} != table {o['reg_reuse']}")
             if cfg != "BASE":
                 r = ratio(per_model["full"][cfg], per_model["full"]["BASE"])
-                tol = 5.1e-4 if len(f"{o['sim_ratio']}".split(".")[1]) <= 3 else 5.1e-5
-                if abs(r - o["sim_ratio"]) > tol:
-                    bad.append(f"N{n} {cfg} ratio {r:.5f} != table {o['sim_ratio']}")
+                tol = 5.1e-4 if len(f"{o['reg_ratio']}".split(".")[1]) <= 3 else 5.1e-5
+                if abs(r - o["reg_ratio"]) > tol:
+                    bad.append(f"N{n} {cfg} ratio {r:.5f} != table {o['reg_ratio']}")
             if cfg == "BASE":
                 a, b = per_model["full"][cfg], per_model["fix_ref"][cfg]
                 if any(x != y for x, y in zip(a, b)):
@@ -228,6 +304,8 @@ def build(models: dict, obs: dict) -> dict:
                 row[f"{m}_reuse"] = p["reuse_rate"]
                 row[f"{m}_reuse_err"] = p["reuse_rate"] - o["reuse"]
                 row[f"{m}_wait_s"] = p["mean_wait_s"]
+                row[f"{m}_calls_ratio"] = (p["requests_in_window"]
+                                           / pooled(models[n][m]["BASE"])["requests_in_window"])
                 if cfg != "BASE":
                     r = ratio(models[n][m][cfg], models[n][m]["BASE"])
                     row[f"{m}_ratio"] = r
@@ -240,15 +318,16 @@ def build(models: dict, obs: dict) -> dict:
 
     regimes = []
     for name, ns in REGIMES + (("전체", tuple(sorted(models))),):
-        rows = [r for r in cells if r["n"] in ns]
-        reg = {"regime": name, "n_values": list(ns), "cells": len(rows)}
-        for m in MODELS:
-            reg[f"{m}_reuse_mae"] = mae(rows, f"{m}_reuse_err")
-            reg[f"{m}_reuse_max"] = max(abs(r[f"{m}_reuse_err"]) for r in rows)
-            reg[f"{m}_ratio_mae"] = mae(rows, f"{m}_ratio_err")
-            reg[f"{m}_ratio_max"] = max(abs(r[f"{m}_ratio_err"]) for r in rows
-                                        if f"{m}_ratio_err" in r)
-        regimes.append(reg)
+        for scope, rows in (("모든 구성", [r for r in cells if r["n"] in ns]),
+                            ("BASE 제외", [r for r in cells if r["n"] in ns and r["config"] != "BASE"])):
+            reg = {"regime": name, "scope": scope, "n_values": list(ns), "cells": len(rows)}
+            for m in MODELS:
+                reg[f"{m}_reuse_mae"] = mae(rows, f"{m}_reuse_err")
+                reg[f"{m}_reuse_max"] = max(abs(r[f"{m}_reuse_err"]) for r in rows)
+                reg[f"{m}_ratio_mae"] = mae(rows, f"{m}_ratio_err")
+                reg[f"{m}_ratio_max"] = max(abs(r[f"{m}_ratio_err"]) for r in rows
+                                            if f"{m}_ratio_err" in r)
+            regimes.append(reg)
 
     selection = []
     for n in sorted(models):
@@ -271,32 +350,39 @@ def f(x, nd=3):
     return "—" if x is None else f"{x:.{nd}f}"
 
 
-def to_markdown(res: dict) -> str:
+def to_markdown(res: dict, predictor: str) -> str:
+    what = ("모든 조건에 선등록 `sim` 예측기(원래 비용)" if predictor == "sim" else
+            "조건마다 그 선등록의 주 예측기(N = 6–12·14·16 `sim`, N = 13·17·20 `sim_op`, "
+            "N = 15·18 `sim_ctx_op`) — 원고 표의 시뮬레이터 값과 같은 설정")
     L = ["# 재도착 시각 고정 모형 대 완료 시각 기반 모형 — 정상 상태 NPU 33개 조건\n",
          "`experiments/npu/analysis/arrival_ablation_mt.py`의 출력이다. 손으로 고치지 않는다. "
-         "사후 절제이며 판정은 없다. 정의는 [ARRIVAL_ABLATION_PLAN.md](../ARRIVAL_ABLATION_PLAN.md).\n",
-         "## 1. 부하 영역별 예측 오차\n",
-         "| 부하 영역 | 조건 수 | 재사용률 MAE: 전체 | 기준 일정 고정 | 단독 일정 고정 | 비용 비 MAE: 전체 | 기준 일정 고정 | 단독 일정 고정 |",
-         "|---|---|---|---|---|---|---|---|"]
+         f"비용 설정: {what}. 이미 측정된 조건에 대한 계산이며 판정은 없다. "
+         "정의는 `docs/research/ARRIVAL_ABLATION_PLAN.md`.\n",
+         "## 1. 부하 영역별 예측 오차 (평균 절대 오차)\n",
+         "| 부하 영역 | 범위 | 조건 수 | 재사용률: 전체 | 기준 일정 고정 | 단독 일정 고정 | 비용 비: 전체 | 기준 일정 고정 | 단독 일정 고정 |",
+         "|---|---|---|---|---|---|---|---|---|"]
     for r in res["regimes"]:
-        L.append(f"| {r['regime']} | {r['cells']} | {f(r['full_reuse_mae'])} | {f(r['fix_ref_reuse_mae'])} | "
-                 f"{f(r['fix_iso_reuse_mae'])} | {f(r['full_ratio_mae'])} | {f(r['fix_ref_ratio_mae'])} | "
-                 f"{f(r['fix_iso_ratio_mae'])} |")
+        L.append(f"| {r['regime']} | {r['scope']} | {r['cells']} | {f(r['full_reuse_mae'])} | "
+                 f"{f(r['fix_ref_reuse_mae'])} | {f(r['fix_iso_reuse_mae'])} | {f(r['full_ratio_mae'])} | "
+                 f"{f(r['fix_ref_ratio_mae'])} | {f(r['fix_iso_ratio_mae'])} |")
     L += ["", "최대 절대 오차:\n",
-          "| 부하 영역 | 재사용률: 전체 | 기준 일정 고정 | 단독 일정 고정 | 비용 비: 전체 | 기준 일정 고정 | 단독 일정 고정 |",
-          "|---|---|---|---|---|---|---|"]
+          "| 부하 영역 | 범위 | 재사용률: 전체 | 기준 일정 고정 | 단독 일정 고정 | 비용 비: 전체 | 기준 일정 고정 | 단독 일정 고정 |",
+          "|---|---|---|---|---|---|---|---|"]
     for r in res["regimes"]:
-        L.append(f"| {r['regime']} | {f(r['full_reuse_max'])} | {f(r['fix_ref_reuse_max'])} | "
+        L.append(f"| {r['regime']} | {r['scope']} | {f(r['full_reuse_max'])} | {f(r['fix_ref_reuse_max'])} | "
                  f"{f(r['fix_iso_reuse_max'])} | {f(r['full_ratio_max'])} | {f(r['fix_ref_ratio_max'])} | "
                  f"{f(r['fix_iso_ratio_max'])} |")
-    L += ["", "## 2. 조건별\n",
-          "| N | 구성 | 재사용 관측 | 전체 | 기준 고정 | 단독 고정 | 비용 비 관측 | 전체 | 기준 고정 | 단독 고정 |",
-          "|---|---|---|---|---|---|---|---|---|---|"]
+    L += ["", "BASE에서는 기준 일정 고정 모형이 전체 모형과 같으므로, 두 모형의 차이는 `BASE 제외` 행에서 본다.\n",
+          "## 2. 조건별\n",
+          "| N | 구성 | 재사용 관측 | 전체 | 기준 고정 | 단독 고정 | 비용 비 관측 | 전체 | 기준 고정 | 단독 고정 | 예측 호출 수 비: 전체 | 기준 고정 |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in res["cells"]:
         L.append(f"| {r['n']} | {r['config']} | {f(r['obs_reuse'])} | {f(r['full_reuse'])} | "
                  f"{f(r['fix_ref_reuse'])} | {f(r['fix_iso_reuse'])} | {f(r['obs_ratio'])} | "
-                 f"{f(r.get('full_ratio'))} | {f(r.get('fix_ref_ratio'))} | {f(r.get('fix_iso_ratio'))} |")
-    L += ["", "## 3. 구성 선택\n",
+                 f"{f(r.get('full_ratio'))} | {f(r.get('fix_ref_ratio'))} | {f(r.get('fix_iso_ratio'))} | "
+                 f"{f(r['full_calls_ratio'])} | {f(r['fix_ref_calls_ratio'])} |")
+    L += ["", "예측 호출 수 비 = 평가 구간에 발행된 호출 수의 구성/BASE(5 plan 합).\n",
+          "## 3. 구성 선택\n",
           "각 모형이 예측 비용 비가 가장 낮다고 본 구성, 그 구성의 관측 비용 비가 관측 최저보다 "
           "얼마나 높은지(격차), 예측 절감률 − 그 구성의 관측 절감률(절감 오차).\n",
           "| N | 관측 최저 (비) | 전체: 선택 | 격차 | 절감 오차 | 기준 고정: 선택 | 격차 | 절감 오차 | 단독 고정: 선택 | 격차 | 절감 오차 |",
@@ -311,28 +397,20 @@ def to_markdown(res: dict) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--predictor", choices=("sim", "main"), default="sim")
     ap.add_argument("--check-only", action="store_true",
-                    help="only verify that `full` reproduces the registered `sim` predictor")
+                    help="only verify that `full` reproduces the registered predictor")
     ap.add_argument("--out-dir", type=Path)
     args = ap.parse_args()
-    obs = observed()
-    if args.check_only:
-        models = {}
-        for n in SOURCES:
-            per = {"full": {c: [] for c in CFGS}, "fix_ref": {"BASE": []}}
-            for plan in load_plans(n):
-                _, _, succ, _ = to_sim_inputs(plan)
-                base_res, slot_of = run(plan, "BASE", None)
-                pin = arrivals_of(base_res, {j for j in succ if j is not None})
-                per["fix_ref"]["BASE"].append(summarise(plan, run(plan, "BASE", pin)[0], slot_of))
-                for cfg in CFGS:
-                    res = base_res if cfg == "BASE" else run(plan, cfg, None)[0]
-                    per["full"][cfg].append(summarise(plan, res, slot_of))
-            models[n] = per
-    else:
-        models = {n: cell_models(n) for n in SOURCES}
-    bad = check(models, obs)
-    print(f"regression: {33 * 2 + 22 + 11 - len(bad)} checks passed, {len(bad)} failed")
+    obs = observed(args.predictor)
+
+    def variant(n):
+        return "sim" if args.predictor == "sim" else MAIN[n][0]
+
+    models = {n: cell_models(n, variant(n), ("full", "fix_ref") if args.check_only else MODELS)
+              for n in SOURCES}
+    bad = check(models, obs, args.predictor)
+    print(f"regression ({args.predictor}): {33 * 2 + 22 + 11 - len(bad)} checks passed, {len(bad)} failed")
     for b in bad:
         print("  " + b)
     if bad:
@@ -340,9 +418,10 @@ def main() -> int:
     if args.check_only:
         return 0
     res = build(models, obs)
+    res["predictor"] = args.predictor
     args.out_dir.mkdir(parents=True, exist_ok=True)
     (args.out_dir / "arrival_ablation.json").write_text(json.dumps(res, indent=1) + "\n")
-    (args.out_dir / "ARRIVAL_ABLATION.md").write_text(to_markdown(res))
+    (args.out_dir / "ARRIVAL_ABLATION.md").write_text(to_markdown(res, args.predictor))
     with open(args.out_dir / "arrival_ablation_cells.csv", "w", newline="") as fh:
         keys = sorted({k for r in res["cells"] for k in r}, key=lambda k: (k not in ("n", "config"), k))
         w = csv.DictWriter(fh, fieldnames=keys, lineterminator="\n")
