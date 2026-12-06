@@ -14,3 +14,5 @@
 STATE: PREP merge·parity 완료, 다음 작업 B + CTXGROW plan
 - 2026-12-06 15:05 UTC (12/07 00:05 KST) | 호출 1 | 작업 B는 호출 1 안의 하위 agent가 진행 중(산출 예정 `docs/research/gpu/G11R_B_REAGG.md`·`G11R_B_*.csv`, `experiments/gpu/g11r/b/`; 호출이 죽으면 미완으로 보고 다시 시작) | CTXGROW plan 생성기 `experiments/gpu/g11r/cg_plan.py`, 예측 script `experiments/gpu/g11r/predict_cg.py` 작성(규칙은 docstring), 실행 중(N scan 10–26, Δ = 762 → 실패 시 대체 Δ 순서, 산출 `experiments/gpu/g11r/plans/`, `pred_log/`) | 다음: 예측 결과 확인 → judge·driver·순서표 → 선등록 문서 → 선등록 commit
 STATE: PREP plan·예측 script 실행 중, 다음 judge·driver·선등록
+- 2026-12-06 14:50 UTC (23:50 KST) | 호출 1 | **GPU 점유 발견**: 이 저장소와 무관한 `train_lora_b1.py`(pid 667499 → GPU 0 `4485e769…` 22.9 GiB, pid 667500 → GPU 1, 둘 다 util 100 %, 14:38:16 UTC 시작)가 돌고 있다. 건드리지 않는다. 선등록 준비(CPU 전용)는 계속하고, 측정 시작 직전에 다시 확인해 여전히 쓰고 있으면 지시문 §2.2에 따라 `STOPPED`로 끝낸다 | 판정 `judge_cg.py`, driver `run_cg.sh`, 순서 `make_order_cg.py` 작성, `configs.py`에 `CG_*` 구성 추가 | 다음: 예측 결과 → 순서표 → 선등록 문서·commit
+STATE: PREP 예측 계산 중, GPU는 다른 작업이 점유 중(측정 전 재확인)
