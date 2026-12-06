@@ -1,0 +1,439 @@
+{
+ "seed": 20271260,
+ "required": [
+  {
+   "tag": "n30.CG_POOL2.r0",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r0.json",
+   "config": "CG_POOL2",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL+GRID.r0",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r0.json",
+   "config": "CG_POOL+GRID",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL.r0",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r0.json",
+   "config": "CG_POOL",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_BASE.r0",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r0.json",
+   "config": "CG_BASE",
+   "n": 30
+  },
+  {
+   "tag": "n24.CG_POOL2.r0",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r0.json",
+   "config": "CG_POOL2",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL.r0",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r0.json",
+   "config": "CG_POOL",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_BASE.r0",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r0.json",
+   "config": "CG_BASE",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL+GRID.r0",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r0.json",
+   "config": "CG_POOL+GRID",
+   "n": 24
+  },
+  {
+   "tag": "n30.CG_POOL2.r1",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r1.json",
+   "config": "CG_POOL2",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL+GRID.r1",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r1.json",
+   "config": "CG_POOL+GRID",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_BASE.r1",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r1.json",
+   "config": "CG_BASE",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL.r1",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r1.json",
+   "config": "CG_POOL",
+   "n": 30
+  },
+  {
+   "tag": "n24.CG_POOL+GRID.r1",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r1.json",
+   "config": "CG_POOL+GRID",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_BASE.r1",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r1.json",
+   "config": "CG_BASE",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL2.r1",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r1.json",
+   "config": "CG_POOL2",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL.r1",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r1.json",
+   "config": "CG_POOL",
+   "n": 24
+  },
+  {
+   "tag": "n30.CG_POOL2.r2",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r2.json",
+   "config": "CG_POOL2",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL.r2",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r2.json",
+   "config": "CG_POOL",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_BASE.r2",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r2.json",
+   "config": "CG_BASE",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL+GRID.r2",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r2.json",
+   "config": "CG_POOL+GRID",
+   "n": 30
+  },
+  {
+   "tag": "n24.CG_POOL2.r2",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r2.json",
+   "config": "CG_POOL2",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL+GRID.r2",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r2.json",
+   "config": "CG_POOL+GRID",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_BASE.r2",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r2.json",
+   "config": "CG_BASE",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL.r2",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r2.json",
+   "config": "CG_POOL",
+   "n": 24
+  },
+  {
+   "tag": "n30.CG_BASE.r3",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r3.json",
+   "config": "CG_BASE",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL+GRID.r3",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r3.json",
+   "config": "CG_POOL+GRID",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL.r3",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r3.json",
+   "config": "CG_POOL",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL2.r3",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r3.json",
+   "config": "CG_POOL2",
+   "n": 30
+  },
+  {
+   "tag": "n24.CG_POOL+GRID.r3",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r3.json",
+   "config": "CG_POOL+GRID",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL.r3",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r3.json",
+   "config": "CG_POOL",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_BASE.r3",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r3.json",
+   "config": "CG_BASE",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL2.r3",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r3.json",
+   "config": "CG_POOL2",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL.r4",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r4.json",
+   "config": "CG_POOL",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL+GRID.r4",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r4.json",
+   "config": "CG_POOL+GRID",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL2.r4",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r4.json",
+   "config": "CG_POOL2",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_BASE.r4",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r4.json",
+   "config": "CG_BASE",
+   "n": 24
+  },
+  {
+   "tag": "n30.CG_BASE.r4",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r4.json",
+   "config": "CG_BASE",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL.r4",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r4.json",
+   "config": "CG_POOL",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL+GRID.r4",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r4.json",
+   "config": "CG_POOL+GRID",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL2.r4",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r4.json",
+   "config": "CG_POOL2",
+   "n": 30
+  }
+ ],
+ "extra": [
+  {
+   "tag": "n30.CG_POOL2.r5",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r5.json",
+   "config": "CG_POOL2",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL.r5",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r5.json",
+   "config": "CG_POOL",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_BASE.r5",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r5.json",
+   "config": "CG_BASE",
+   "n": 30
+  },
+  {
+   "tag": "n24.CG_POOL2.r5",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r5.json",
+   "config": "CG_POOL2",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_BASE.r5",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r5.json",
+   "config": "CG_BASE",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL.r5",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r5.json",
+   "config": "CG_POOL",
+   "n": 24
+  },
+  {
+   "tag": "n30.CG_POOL2.r6",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r6.json",
+   "config": "CG_POOL2",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL.r6",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r6.json",
+   "config": "CG_POOL",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_BASE.r6",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r6.json",
+   "config": "CG_BASE",
+   "n": 30
+  },
+  {
+   "tag": "n24.CG_POOL2.r6",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r6.json",
+   "config": "CG_POOL2",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL.r6",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r6.json",
+   "config": "CG_POOL",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_BASE.r6",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r6.json",
+   "config": "CG_BASE",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_BASE.r7",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r7.json",
+   "config": "CG_BASE",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL.r7",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r7.json",
+   "config": "CG_POOL",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL2.r7",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r7.json",
+   "config": "CG_POOL2",
+   "n": 24
+  },
+  {
+   "tag": "n30.CG_POOL2.r7",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r7.json",
+   "config": "CG_POOL2",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_BASE.r7",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r7.json",
+   "config": "CG_BASE",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL.r7",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r7.json",
+   "config": "CG_POOL",
+   "n": 30
+  },
+  {
+   "tag": "n24.CG_BASE.r8",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r8.json",
+   "config": "CG_BASE",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL2.r8",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r8.json",
+   "config": "CG_POOL2",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL.r8",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r8.json",
+   "config": "CG_POOL",
+   "n": 24
+  },
+  {
+   "tag": "n30.CG_POOL2.r8",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r8.json",
+   "config": "CG_POOL2",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL.r8",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r8.json",
+   "config": "CG_POOL",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_BASE.r8",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r8.json",
+   "config": "CG_BASE",
+   "n": 30
+  },
+  {
+   "tag": "n24.CG_POOL2.r9",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r9.json",
+   "config": "CG_POOL2",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_BASE.r9",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r9.json",
+   "config": "CG_BASE",
+   "n": 24
+  },
+  {
+   "tag": "n24.CG_POOL.r9",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n24-r9.json",
+   "config": "CG_POOL",
+   "n": 24
+  },
+  {
+   "tag": "n30.CG_POOL2.r9",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r9.json",
+   "config": "CG_POOL2",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_POOL.r9",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r9.json",
+   "config": "CG_POOL",
+   "n": 30
+  },
+  {
+   "tag": "n30.CG_BASE.r9",
+   "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11r/plans/g11r-cg-n30-r9.json",
+   "config": "CG_BASE",
+   "n": 30
+  }
+ ],
+ "extra_configs": {
+  "24": [
+   "BASE",
+   "POOL",
+   "POOL2"
+  ],
+  "30": [
+   "BASE",
+   "POOL",
+   "POOL2"
+  ]
+ }
+}

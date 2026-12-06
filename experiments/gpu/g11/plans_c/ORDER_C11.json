@@ -1,0 +1,322 @@
+[
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_KV.r9",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r9-short.json",
+  "config": "GPU_LONG_KV",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 9
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_BASE.r9",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r9-short.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 9
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_BASE.r9",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r9-long.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 9
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_KV.r9",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r9-long.json",
+  "config": "GPU_LONG_KV",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 9
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_KV.r1",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r1-long.json",
+  "config": "GPU_LONG_KV",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 1
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_KV.r1",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r1-short.json",
+  "config": "GPU_LONG_KV",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 1
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_BASE.r1",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r1-long.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 1
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_BASE.r1",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r1-short.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 1
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_KV.r4",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r4-long.json",
+  "config": "GPU_LONG_KV",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 4
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_BASE.r4",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r4-short.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 4
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_BASE.r4",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r4-long.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 4
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_KV.r4",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r4-short.json",
+  "config": "GPU_LONG_KV",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 4
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_BASE.r8",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r8-long.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 8
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_BASE.r8",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r8-short.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 8
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_KV.r8",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r8-short.json",
+  "config": "GPU_LONG_KV",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 8
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_KV.r8",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r8-long.json",
+  "config": "GPU_LONG_KV",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 8
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_KV.r3",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r3-long.json",
+  "config": "GPU_LONG_KV",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 3
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_KV.r3",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r3-short.json",
+  "config": "GPU_LONG_KV",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 3
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_BASE.r3",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r3-short.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 3
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_BASE.r3",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r3-long.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 3
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_BASE.r5",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r5-long.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 5
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_KV.r5",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r5-short.json",
+  "config": "GPU_LONG_KV",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 5
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_KV.r5",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r5-long.json",
+  "config": "GPU_LONG_KV",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 5
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_BASE.r5",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r5-short.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 5
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_KV.r0",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r0-long.json",
+  "config": "GPU_LONG_KV",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 0
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_BASE.r0",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r0-long.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 0
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_BASE.r0",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r0-short.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 0
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_KV.r0",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r0-short.json",
+  "config": "GPU_LONG_KV",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 0
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_BASE.r7",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r7-long.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 7
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_BASE.r7",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r7-short.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 7
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_KV.r7",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r7-long.json",
+  "config": "GPU_LONG_KV",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 7
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_KV.r7",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r7-short.json",
+  "config": "GPU_LONG_KV",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 7
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_KV.r6",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r6-short.json",
+  "config": "GPU_LONG_KV",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 6
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_BASE.r6",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r6-long.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 6
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_KV.r6",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r6-long.json",
+  "config": "GPU_LONG_KV",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 6
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_BASE.r6",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r6-short.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 6
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_BASE.r2",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r2-short.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 2
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_BASE.r2",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r2-long.json",
+  "config": "GPU_LONG_BASE",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 2
+ },
+ {
+  "tag": "n24.SHORT_TOOL.GPU_LONG_KV.r2",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r2-short.json",
+  "config": "GPU_LONG_KV",
+  "tool": "SHORT_TOOL",
+  "n": 24,
+  "rep": 2
+ },
+ {
+  "tag": "n24.LONG_TOOL.GPU_LONG_KV.r2",
+  "plan": "/home/csdc/kyeom/Project/escapement/experiments/gpu/g11/plans_c/g11c-n24-r2-long.json",
+  "config": "GPU_LONG_KV",
+  "tool": "LONG_TOOL",
+  "n": 24,
+  "rep": 2
+ }
+]

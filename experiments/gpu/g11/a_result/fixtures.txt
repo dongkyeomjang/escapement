@@ -1,0 +1,15 @@
+PASS pre_2^17
+PASS cross_2^17_tau_ok
+PASS cross_2^17_strict_flags
+PASS 2^18_tau_ok
+PASS tiny_durations_ok
+PASS boundary_131072_ok
+PASS true_overlap_detected
+PASS true_overlap_low_s
+PASS dup_t_flagged
+PASS dup_seq_flagged
+PASS missing_flagged
+PASS reversed_flagged
+PASS nonpositive_nan_flagged
+PASS range_inflation_detected
+ALL PASS

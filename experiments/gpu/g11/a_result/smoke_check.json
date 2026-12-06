@@ -1,0 +1,89 @@
+{
+ "status": "DEVELOPMENT SMOKE (validity checks only; no cost ratio)",
+ "pass": true,
+ "conditions": {
+  "lifecycle_valid": true,
+  "preemption_0": true,
+  "crosses_2^17": true,
+  "last_window_s_ge_200000": true,
+  "mixed_steps_present": true,
+  "full_width_decode_present": true,
+  "window_direct_valid": true,
+  "whole_process_interior_missing_0": true,
+  "whole_process_overlap_tau_0": true
+ },
+ "window": {
+  "steps": 8819,
+  "joined": 8819,
+  "errors": {
+   "nonfinite": 0,
+   "dup_t": 0,
+   "dup_seq": 0,
+   "seq_reversed": 0,
+   "unparsed": 0,
+   "gstep_dup_t": 0,
+   "missing": 0,
+   "ambiguous": 0,
+   "nonpositive": 0,
+   "window_seq_reversed": 0
+  },
+  "overlaps": {
+   "strict_0p01": 312,
+   "posthoc_f32": 0,
+   "tau": 0
+  },
+  "max_gap_ms": 0.027999999932944775,
+  "max_gap_over_tau": 0.6787721690473847,
+  "direct_sum_ms": 197338.66749999998,
+  "prep_sum_ms": 189.56029999999404,
+  "run_sum_ms": 197149.1071999999,
+  "device_range_ms": 197441.10679999995,
+  "range_slack_ms": 9.74095186188907,
+  "range_ok": true,
+  "join_ok": true,
+  "direct_valid": true,
+  "max_s_ms": 286929.875,
+  "eval_requests": 481
+ },
+ "window_step_types": {
+  "mixed": 556,
+  "decode": 8263
+ },
+ "window_full8_decode_steps": 7816,
+ "window_s_range_ms": [
+  89504.7969,
+  286929.875
+ ],
+ "whole_process": {
+  "gstep": 13214,
+  "gexec": 13212,
+  "trailing_undrained": 2,
+  "interior_missing": 0,
+  "overlaps": {
+   "strict_0p01": 344,
+   "posthoc_f32": 0,
+   "tau": 0
+  },
+  "errors": {
+   "nonfinite": 0,
+   "dup_t": 0,
+   "dup_seq": 0,
+   "seq_reversed": 0,
+   "unparsed": 0,
+   "gstep_dup_t": 0,
+   "missing": 0,
+   "ambiguous": 0,
+   "nonpositive": 0,
+   "window_seq_reversed": 0
+  },
+  "range_ok": true,
+  "max_gap_over_tau": 0.6787721690473847,
+  "max_s_ms": 289685.0
+ },
+ "lifecycle": {
+  "valid": true,
+  "invalid_reasons": [],
+  "preemptions": 0.0,
+  "eval_requests": 481
+ }
+}
