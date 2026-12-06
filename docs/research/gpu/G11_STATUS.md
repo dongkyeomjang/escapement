@@ -18,3 +18,10 @@ STATE: PREP plan·예측 script 실행 중, 다음 judge·driver·선등록
 STATE: PREP 예측 계산 중, GPU는 다른 작업이 점유 중(측정 전 재확인)
 - 2026-12-06 15:05 UTC (12/07 00:05 KST) | 호출 1 | **작업 B 완료**(post_hoc): [G11R_B_REAGG.md](G11R_B_REAGG.md) + `G11R_B_*.csv` 5개, script `experiments/gpu/g11r/b/`. 145 lifecycle, 예측 재계산 314/314 정확 일치 | 작업 A: 첫 N scan(10–26)에서 BASE 재사용 ≥ 0.83이라 포화 쪽 N 없음 → 측정 전 scan 범위를 10–40으로 넓히고 cycle_s 규칙을 Δ와 무관하게(4,379 block, G10 C와 같음) 고정해 재실행 중 | 다음: 예측 결과 → 순서표 → 선등록
 STATE: PREP 작업 B 완료, 작업 A 예측 재실행 중
+- 2026-12-06 15:30 UTC (12/07 00:30 KST) | 호출 1 | **선등록** [G11R_CTXGROW_PREREG.md](G11R_CTXGROW_PREREG.md) + plan 20·예측·추천·순서·judge·driver를 한 commit으로(이 줄이 든 commit). 한 화면 요약:
+  - 후보: BASE 3,617 / POOL 4,117 (Δ = 500; 762는 N24 POOL 0.908 > 0.9로 규칙상 탈락) / POOL+GRID 4,117 + 격자 (1,5,7,8,16) / POOL2 4,617. max_num_seqs 8
+  - N: N_A = 24(BASE 예측 0.835/0.836), N_S = 30(0.511/0.504). scan 범위를 측정 전 10–26 → 10–40으로 넓힘(10–26에 포화 N 없음). 모든 cell 사전 분류 `queue`(대기열 7–13)
+  - 추천: `full` → 두 N 모두 **POOL2**(예측 비 N24 0.950, N30 0.822; 1 % 이내 다른 후보 없음). `fix_ref` → 두 N 모두 **BASE**(모든 후보 1 % 이내)
+  - 예측 요약: 요청 재사용 N24 0.835–0.921, N30 0.504–0.879; R_PRED N24 0.95–0.98, N30 0.80–0.88; 호출 수 비 `full` 1.02–1.17 대 `fix_ref` ≈ 1
+  - lifecycle: 필수 40 + 추가 30(POOL2·POOL·BASE r5–r9, 두 N) = 70, 예상 약 4.5–5 h
+STATE: PREREG_DONE 선등록 commit 완료, 측정 시작 전(GPU 확인 필요)

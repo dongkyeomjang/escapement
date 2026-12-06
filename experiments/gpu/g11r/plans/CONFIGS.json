@@ -1,0 +1,110 @@
+{
+ "24": {
+  "BASE": {
+   "name": "CG_BASE",
+   "num_gpu_blocks": 3617,
+   "max_num_seqs": 8,
+   "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "budget": 2048
+  },
+  "POOL": {
+   "name": "CG_POOL",
+   "num_gpu_blocks": 4117,
+   "max_num_seqs": 8,
+   "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "budget": 2048
+  },
+  "POOL2": {
+   "name": "CG_POOL2",
+   "num_gpu_blocks": 4617,
+   "max_num_seqs": 8,
+   "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "budget": 2048
+  },
+  "POOL+GRID": {
+   "name": "CG_POOL+GRID",
+   "num_gpu_blocks": 4117,
+   "max_num_seqs": 8,
+   "capture_sizes": [
+    1,
+    5,
+    7,
+    8,
+    16
+   ],
+   "budget": 2048
+  }
+ },
+ "30": {
+  "BASE": {
+   "name": "CG_BASE",
+   "num_gpu_blocks": 3617,
+   "max_num_seqs": 8,
+   "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "budget": 2048
+  },
+  "POOL": {
+   "name": "CG_POOL",
+   "num_gpu_blocks": 4117,
+   "max_num_seqs": 8,
+   "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "budget": 2048
+  },
+  "POOL2": {
+   "name": "CG_POOL2",
+   "num_gpu_blocks": 4617,
+   "max_num_seqs": 8,
+   "capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "budget": 2048
+  },
+  "POOL+GRID": {
+   "name": "CG_POOL+GRID",
+   "num_gpu_blocks": 4117,
+   "max_num_seqs": 8,
+   "capture_sizes": [
+    1,
+    5,
+    7,
+    8,
+    16
+   ],
+   "budget": 2048
+  }
+ }
+}

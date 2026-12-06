@@ -145,6 +145,8 @@ def boot_joint(rows: list[dict], fn, seed: int):
 
 
 def tvd(p: dict, q: dict) -> float:
+    p = {int(k): v for k, v in p.items()}
+    q = {int(k): v for k, v in q.items()}
     ks = set(p) | set(q)
     return 0.5 * sum(abs(p.get(k, 0.0) - q.get(k, 0.0)) for k in ks)
 
@@ -171,6 +173,12 @@ def main() -> int:
     SJ = json.loads(SEL.read_text())
     NS = (PJ["N_A"], PJ["N_S"])
     reps = range(5) if a.bundle == "required" else range(10)
+    OJ = json.loads((HERE / "plans" / "ORDER_CG.json").read_text())
+    # configurations judged on all replicates of this bundle (extra: the extra-bundle set)
+    CS = {n: tuple(CFGS) if a.bundle == "required" else tuple(OJ["extra_configs"][str(n)]) for n in NS}
+
+    def pk(n, c):  # prediction block matching the replicates a cell can have
+        return "r0-4" if (a.bundle == "required" or c not in CS[n]) else "r0-9"
     runs, hist = {}, {}
     for n in NS:
         for c in CFGS:
@@ -201,8 +209,8 @@ def main() -> int:
     ver: dict = {}
     cells: dict = {}
     for n in NS:
-        P = PJ["cells"][str(n)]["r0-4" if a.bundle == "required" else "r0-9"]
         for c in CFGS:
+            P = PJ["cells"][str(n)][pk(n, c)]
             Ls = [(r, runs.get(tag(n, c, r))) for r in reps]
             Ls = [(r, L) for r, L in Ls if ok(L)]
             if not Ls:
@@ -255,8 +263,8 @@ def main() -> int:
     # ---- cost ratios to BASE (rev 1 §5.2 / §7.3), DIRECT reference with RECON fallback
     cost = {}
     for n in NS:
-        P = PJ["cells"][str(n)]["r0-4" if a.bundle == "required" else "r0-9"]
         for c in CFGS[1:]:
+            P = PJ["cells"][str(n)][pk(n, c)]
             rows = []
             for r in reps:
                 kb, kk = runs.get(tag(n, "BASE", r)), runs.get(tag(n, c, r))
@@ -265,13 +273,15 @@ def main() -> int:
                 row = {"rep": r}
                 for b in BOUNDS:
                     row[f"R_RECON_{b}"] = kk["x"]["recon_per_turn_s"][b] / kb["x"]["recon_per_turn_s"][b]
-                    row[f"R_PRED_{b}"] = P[b][c]["R_PRED_per_rep"][list(reps).index(r)]
+                    row[f"R_PRED_{b}"] = P[b][c]["R_PRED_per_rep"][r]
                 if kb["direct_ok"] and kk["direct_ok"]:
                     row["R_DIRECT"] = kk["x"]["direct_per_turn_s"] / kb["x"]["direct_per_turn_s"]
                 if kb["direct_ok_g10"] and kk["direct_ok_g10"]:
                     row["R_DIRECT_g10rule"] = kk["x"]["direct_per_turn_s"] / kb["x"]["direct_per_turn_s"]
                 row["calls_ratio"] = kk["calls"] / kb["calls"]
                 rows.append(row)
+            if not rows:
+                continue
             nd = sum(1 for x in rows if "R_DIRECT" in x)
             ref = "DIRECT" if nd >= MIN_DIRECT else "RECON (공통 비용 모형 아래)"
             ent = {"rows": rows, "direct_valid_pairs": nd, "ref": ref}
@@ -282,7 +292,7 @@ def main() -> int:
                     continue
                 m = statistics.median(x[refk] for x in jr)
                 ci = list(G.boot_ci([x[refk] for x in jr], BOOT_SEED))
-                pred = P[b][c]["R_PRED_median"]
+                pred = statistics.median(x[f"R_PRED_{b}"] for x in jr)
                 if ci[0] <= 1 <= ci[1]:
                     basic = abs(pred - 1) <= TOL_COST
                 else:
@@ -313,7 +323,7 @@ def main() -> int:
     def obs_rows(n):
         rr = []
         for r in reps:
-            Ls = {c: runs.get(tag(n, c, r)) for c in CFGS}
+            Ls = {c: runs.get(tag(n, c, r)) for c in CS[n]}
             if not all(ok(L) for L in Ls.values()):
                 continue
             row = {"rep": r}
@@ -345,28 +355,30 @@ def main() -> int:
             dr = [x for x in rows if x.get(f"{ch}_BASE") is not None]
             if not dr:
                 continue
-            ratios = {c: ratio_med(dr, c, "BASE", ch) for c in CFGS}
-            best = min(CFGS, key=lambda c: (ratios[c], CFGS.index(c)))
+            cs = CS[n]
+            ratios = {c: ratio_med(dr, c, "BASE", ch) for c in cs}
+            best = min(cs, key=lambda c: (ratios[c], CFGS.index(c)))
 
             def gap_of(s, rc=rec, bc=best, ch=ch):
                 rcm = statistics.median(x[f"{ch}_{rc}"] / x[f"{ch}_BASE"] for x in s)
                 bcm = statistics.median(x[f"{ch}_{bc}"] / x[f"{ch}_BASE"] for x in s)
                 return rcm / bcm - 1
             g = ratios[rec] / ratios[best] - 1
-            nb = [ratios[c] for c in CFGS[1:]]
+            nb = [ratios[c] for c in cs if c != "BASE"]
             e = {"ratios_to_base": ratios, "observed_best": best, "gap": g, "gap_ci95": boot_joint(dr, gap_of, BOOT_SEED),
                  "pass": g <= TOL_SEL, "low_discrimination": max(nb) / min(nb) - 1 <= TOL_SEL,
-                 "gap_fix_ref_rec": ratios[rec_fix] / ratios[best] - 1}
+                 "gap_fix_ref_rec": ratios[rec_fix] / ratios[best] - 1 if rec_fix in ratios else None,
+                 "candidates": list(cs)}
             ent[ch] = e
             gs = {}
-            for num in sorted({rec, "POOL+GRID", "POOL2"} - {"POOL"}):
+            for num in sorted(({rec, "POOL+GRID", "POOL2"} - {"POOL"}) & set(cs)):
                 xs = [x[f"{ch}_{num}"] / x[f"{ch}_POOL"] for x in dr]
                 med = statistics.median(xs)
                 ci = list(G.boot_ci(xs, BOOT_SEED))
                 lab = "이점 확인" if ci[1] < 1 else ("손해" if ci[0] > 1 else "동률 또는 INCONCLUSIVE")
                 pr = {}
                 for b in BOUNDS:
-                    Pn = PJ["cells"][str(n)]["r0-4" if a.bundle == "required" else "r0-9"][b]
+                    Pn = PJ["cells"][str(n)][pk(n, num)][b]
                     pr[b] = Pn[num]["R_PRED_median"] / Pn["POOL"]["R_PRED_median"]
                 pm = (pr["lo"] + pr["hi"]) / 2
                 gs[f"{num}/POOL"] = {"median": med, "ci95": ci, "per_rep_range": [min(xs), max(xs)], "label": lab,
@@ -375,8 +387,8 @@ def main() -> int:
             # ranking (rev 1 §5.3), pairs where the lo and hi predictions agree in direction
             Pn = PJ["cells"][str(n)]["r0-4" if a.bundle == "required" else "r0-9"]
             pairs = []
-            for i, c1 in enumerate(CFGS):
-                for c2 in CFGS[i + 1:]:
+            for i, c1 in enumerate(cs):
+                for c2 in cs[i + 1:]:
                     xs = [x[f"{ch}_{c2}"] / x[f"{ch}_{c1}"] for x in dr]
                     ci = list(G.boot_ci(xs, BOOT_SEED))
                     dl = Pn["lo"][c2]["price_per_turn_s"] - Pn["lo"][c1]["price_per_turn_s"]
@@ -419,8 +431,8 @@ def main() -> int:
     sb = {"full": 0.0, "fix_ref": 0.0}
     obs_calls = []
     for n in NS:
-        P = PJ["cells"][str(n)]["r0-4" if a.bundle == "required" else "r0-9"]
         for c in CFGS[1:]:
+            P = PJ["cells"][str(n)][pk(n, c)]
             k = f"{n}/{c}"
             if k not in cells or f"{n}/BASE" not in cells:
                 continue

@@ -15,10 +15,12 @@ Rules (fixed in this file before it is run; the output is whatever it gives):
 * Main predictor (§3.2, = GTASK25): ``gpu_mt_sim`` LRU with
   ``price + c_long * (decode ctx - 128 * decodes)``, c_long of the G-10 long
   context microbenchmark, bounds lo and hi.
-* cycle_s of plan (N, r): analytic v1 GPU instance on that plan, POOL, lo
-  (G10 C used its KV configuration, lo).
+* cycle_s of plan (N, r): analytic v1 GPU instance on that plan, 4,379 blocks
+  (= GPU_LONG_KV = BASE + 762), default grid, lo (G10 C rule; independent of DELTA).
 * N scan (§3.4): N in SCAN_N, plans r0-r4, BASE, pooled reuse (hits / turn>=1
-  summed over the 5 plans). N_A = the N whose BASE reuse lies in
+  summed over the 5 plans). First run scanned N 10-26 and found no N_S (BASE
+  reuse >= 0.83 everywhere); the range was extended to 10-40 before any
+  measurement (amendment in the prereg). N_A = the N whose BASE reuse lies in
   [0.75, 0.85] at both lo and hi, closest (lo/hi mean) to 0.80; N_S = same with
   [0.40, 0.60] and 0.50. Ties -> smaller N.
 * DELTA check (§3.3): POOL reuse of N_A and N_S at lo and hi inside [0.4, 0.9].
@@ -66,7 +68,8 @@ import gpu_cost as C  # noqa: E402
 CTX_LONG = REPO / "experiments/gpu/g10/ctx_long_result/summary.json"
 C_LONG = json.loads(CTX_LONG.read_text())["F1"]["c_ms_per_token"]
 L_PRICE = 128
-SCAN_N = tuple(range(10, 27))
+SCAN_N = tuple(range(10, 41))
+CYCLE_BLOCKS = 4379
 REPS_MAIN, REPS_ALL = 5, 10
 SEED0 = 20271200
 BOUNDS = ("lo", "hi")
@@ -116,13 +119,19 @@ def load_plan(n: int, r: int):
 
 
 def make_plan(job) -> dict:
-    n, r, delta = job
-    prov = P.build(n=n, seed=seed_of(n, r), plan_id=pid(n, r), cycle_s=6.0)
-    pool = cfgs(delta, None)["POOL"]
-    cyc = round(analytic(n, pool, plan_samples([prov]), bound="lo")["cycle_s"], 3)
-    plan = P.build(n=n, seed=seed_of(n, r), plan_id=pid(n, r), cycle_s=cyc)
+    n, r = job
     path = PLAN_DIR / f"{pid(n, r)}.json"
-    sha = P.write(plan, path)
+    if path.exists():   # same code, same seed, same cycle rule (cache across reruns)
+        plan = load_plan(n, r)
+        assert plan.base_seed == seed_of(n, r) and plan.plan_id == pid(n, r)
+        cyc = float(plan.spec["cycle_s"])
+        sha = json.loads(path.read_text())["_sha256"]
+    else:
+        prov = P.build(n=n, seed=seed_of(n, r), plan_id=pid(n, r), cycle_s=6.0)
+        cfgc = GpuConfig("CYCLE", CYCLE_BLOCKS, MAX_SEQS, GRID0)
+        cyc = round(analytic(n, cfgc, plan_samples([prov]), bound="lo")["cycle_s"], 3)
+        plan = P.build(n=n, seed=seed_of(n, r), plan_id=pid(n, r), cycle_s=cyc)
+        sha = P.write(plan, path)
     mx = P.max_context_tokens(plan)
     need = 1 + MAX_SEQS * -(-mx // 16)
     if need > BASE_BLOCKS:
@@ -278,8 +287,8 @@ def main() -> int:
                                        "gpu_mt_model.py": MT / "gpu_mt_model.py",
                                        "paged.py": REPO / "src/continuum/sim/paged.py"}.items()}}}
     # --- scan with DELTA0 plans (cycle_s depends on POOL = BASE + delta)
+    index = list(ex.map(make_plan, [(n, r) for n in SCAN_N for r in range(REPS_MAIN)]))
     for delta in DELTA_ALT:
-        index = list(ex.map(make_plan, [(n, r, delta) for n in SCAN_N for r in range(REPS_ALL)]))
         c0 = cfgs(delta, None)
         jobs = [(n, r, cn, c0[cn], b) for n in SCAN_N for r in range(REPS_MAIN) for cn in ("BASE", "POOL")
                 for b in BOUNDS]
@@ -306,6 +315,8 @@ def main() -> int:
             print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in s.items()}, flush=True)
         if ok or n_a is None or n_s is None:
             break
+    index += list(ex.map(make_plan, [(n, r) for n in (n_a, n_s) if n is not None
+                                     for r in range(REPS_MAIN, REPS_ALL)]))
     log["plans"] = index
     log["delta"], log["N_A"], log["N_S"] = delta, n_a, n_s
     if not ok:
