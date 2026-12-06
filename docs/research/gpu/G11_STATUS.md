@@ -32,3 +32,5 @@ DRIVER_PID: 679099
 STATE: JUDGED 두 판정 commit 확인, 다음 보고 표·GTASK30·GPU_INDEX
 - 2026-12-06 20:05 UTC (12/07 05:05 KST) | 호출 2 | 보고 표 집계 script `experiments/gpu/g11r/report_cg.py`(post_hoc 표 조립, 판정 재계산 없음; 관측 합계가 판정 JSON과 같은지 assert) 실행 → `experiments/gpu/g11r/result/report_cg.json`, `docs/research/gpu/G11R_CTXGROW_{CELLS,TURNS,REPLICATES}.csv` | 발견: 추가 묶음 판정의 작업 C 값이 POOL+GRID(r0–4) 호출 수를 BASE(r0–9)와 나눠 0.53이 됨(판정 script 결함, 판정은 고치지 않음) → 같은 replicate로 맞춘 사후 재계산 `부분`(필수 묶음 판정과 같음) | 다음: `G11R_CTXGROW_RESULT.md`, GTASK30, `GPU_INDEX.md`
 STATE: REPORTING 표 집계 완료, 다음 결과 문서·GTASK30·GPU_INDEX
+- 2026-12-06 20:30 UTC (12/07 05:30 KST) | 호출 2 | **완료**: 결과 문서 [G11R_CTXGROW_RESULT.md](G11R_CTXGROW_RESULT.md)(§3.8 표 1–5, 작업 C 표), 기록 [GTASK30](GTASK30.md)(PARTIAL), `GPU_INDEX.md` 갱신. 필수 묶음 판정 요약: 재사용 요청·token PASS, 비용 비 lo PASS / hi FAIL(N30 POOL 1 cell), 순위·h PASS, 선택 격차 PASS(두 N, 추천 POOL2 = 관측 최저), `POOL2/POOL` 이점 확인(두 N), 작업 C `부분` | 남은 일(이 supervisor 밖): Mac 세션 반영(`docs/research/INDEX.md`·원고·기존 17 cell 사후 계산), 비용 비 hi FAIL 서술에 대한 사용자 결정
+STATE: DONE

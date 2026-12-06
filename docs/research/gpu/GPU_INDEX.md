@@ -15,6 +15,8 @@
 
 **GPU Stage 0 `PASS`** ([GTASK02](GTASK02.md), 선등록 [GPU_STAGE0_PREREG.md](GPU_STAGE0_PREREG.md) `7bb07f5` → 측정 08:52:18 UTC). [GTASK01](GTASK01.md)에서 환경 inventory, `vllm 0.22.0`(CUDA 13.0 빌드, NPU upstream과 같은 버전) 설치, `Qwen/Qwen3-4B@1cfa9a72…`(NPU와 같은 revision·byte 수) download, source 감사 9항목을 마쳤다. GTASK02에서 KV pool(`--num-gpu-blocks-override`)과 decode 격자(`cudagraph_capture_sizes`)가 server 인자로 고정·확인됐고, hit 공식 `floor(min(shared, query−1)/16)·16`이 5/5로 맞았으며, **decode 생성 token도 캐시됨**(H5 1,024)을 확인했다. Qwen3-4B는 기본으로 model runner v2에서 돌며 v2에서는 `--cudagraph-metrics`가 비어 있다. v1 runner(L3)는 FlashInfer sampler의 JIT build가 `nvcc`를 요구해 기동하지 못했다. descriptor 초안은 [`a6000_vllm_0220_draft.py`](../../../experiments/gpu/substrate/a6000_vllm_0220_draft.py)이며 `SubstrateDescriptor`와의 적합성 문제 11건을 보고했다.
 
+**G-11(12/05 지시문, 학위논문 심사 대응; GTASK30, 2026-12-06)**: 무인 실행([G11_STATUS.md](G11_STATUS.md)). 작업 B(기존 로그 재집계, post_hoc) [G11R_B_REAGG.md](G11R_B_REAGG.md). 작업 A·C: 선등록 `a541581` → 문맥 증가 워크로드 `CTXGROW` N24·N30 × BASE/POOL/POOL+GRID/POOL2 70 lifecycle 전부 유효, preemption 0. 필수 묶음 판정: 재사용(요청·token)·순위·h·선택 격차(두 N, 추천 = 관측 최저 = POOL2) **PASS**, 비용 비 lo PASS / **hi FAIL**(N30 POOL 1 cell), 작업 C **`부분`**(호출 수 비는 `full` 우세, 재사용률은 차이 부족). 결과 [G11R_CTXGROW_RESULT.md](G11R_CTXGROW_RESULT.md). 참고: 10/09 지시문 "G-11"의 GTASK26–28(29는 기록 미작성)은 이 색인 표에 행이 없다 — 이번 작업에서 손대지 않았다.
+
 **G-10 (GTASK23–25, 2026-10-08)**: G-08의 실험 종료 뒤 Advisor 지시로 추가 측정을 했다(SIGMETRICS 본문 마감 전).
 - **A**(GTASK23): CUDA event 실행 구간 계측(DIRECT_EXEC). ON/OFF 영향 |중앙| ≤ 0.12 %로 `OK`. 포화 FULL decode에서 DIRECT = dispatch 주기(비 0.998–1.001). exec 층은 site-packages에 **적용된 채로** 있다(`apply_exec.sh revert`로 되돌림).
 - **B**(GTASK24): 선등록 판정 **`NA`**. 80/80 lifecycle이 겹침 검사(0.01 ms)에 걸렸고, 원인은 float32 시각 간격(s ≥ 2¹⁷ ms에서 0.0156 ms)이다. 사후 보정 판정에서는 N28 R_DIRECT 0.896, N25 0.875, RECON·PRED 차 ≤ 0.021, 감소 `CONFIRMED`로 모든 기준을 통과했다(선등록 판정 아님).
@@ -116,7 +118,10 @@
 | [GTASK23](GTASK23.md) | DONE | 실행 구간 직접 계측과 계측 영향 점검 (G-10 A) | 선등록 `c4cf5d2` → 40/40 유효. CUDA event 층(e0 `[GSTEP]`·e1 forward·e2 sample 끝, 동기화 없음, 사용자 승인 후 적용). ON/OFF 처리율·decode 간격 \|중앙\| ≤ 0.12 % → `OK`. 누락·겹침 0. FULL decode DIRECT = dispatch 주기(0.998–1.001; 예측 0.85–0.98 빗나감). HW_ACTIVE `NA` |
 | [GTASK24](GTASK24.md) | PARTIAL | 포화 비용 비 독립 시간 검증 N28·25 (G-10 B) | 선등록 `8bfeee8` → 40/40 유효(+재측정 40), preemption 0. **선등록 판정 `NA`**: 겹침 허용 0.01 ms < float32 간격 0.0156 ms(s ≥ 2¹⁷ ms), 80/80 결함. 사후 보정: N28 R_DIRECT 0.896(RECON −0.014/−0.018, PRED −0.009/−0.016), N25 0.875, 감소 CI 상한 < 1, sign 10/0. DIRECT 절대 = RECON의 1.19–1.21배. 사건 재현 11,194/11,194 |
 | [GTASK25](GTASK25.md) | PARTIAL | 긴 도구 출력 재사용·비용 (G-10 C) | microbenchmark c_long 2.108e-4(L ≤ 7,000). 선등록 `c2f37d3` → N24, pool 3,617/4,379, 20/20 유효, preemption 0. C1 lo PASS·hi FAIL(LONG/BASE 0.052), C2 lo FAIL(0.054·0.050)·hi PASS, C3 PASS, C4·C5 `NA`(사후 PASS, LONG 차 −0.011/−0.015). 사건 재현 5,307/5,307 → 오차는 시간 입력(LONG wall 1.12배, mixed DIRECT 142 대 가격 108 ms) |
+| [GTASK30](GTASK30.md) | PARTIAL | 문맥 증가 워크로드 사전 선택 검증·두 모형 사전 비교 (G-11(12/05) A·C, B 포함) | 선등록 `a541581` → 측정 15:15:52 UTC, 70/70 유효, preemption 0, 판정 자동 commit `8e60b86`·`2435a9b`. 재사용 요청·token PASS(평균 과대 +0.013/+0.021), 비용 비 lo PASS·hi FAIL(N30 POOL 0.850 대 DIRECT 0.888), 순위·h PASS, 선택 격차 0(두 N, POOL2), `POOL2/POOL` 이점 확인(N24 0.985, N30 0.928), 작업 C `부분`. 추가 묶음 작업 C 값은 판정 script 결함(replicate 불일치) → 사후 재계산 `부분` |
 
 ## 다음 작업
 
 GPU 실험은 종료됐다(G-08). G-09(기존 로그 계산)는 [GTASK22](GTASK22.md)로, G-10(Advisor 지시 추가 측정)은 [GTASK23](GTASK23.md)–[GTASK25](GTASK25.md)로 끝났다. G-10 결정 3건(위 "Advisor 결정 대기")에 대한 답 없이 새 GPU 측정은 하지 않는다. exec 층 되돌림 여부도 Advisor 결정에 따른다. 남은 일은 NPU 에이전트의 통합 단계(context 비용 descriptor 도입과 GPU 예측 재현 확인)와 `gpu-a6000` → `main` merge(Advisor 지시 시)다. merge 준비 확인은 [GTASK21](GTASK21.md)에 있다.
+
+G-11(12/05)은 [GTASK30](GTASK30.md)으로 끝났다(무인 실행 `STATE: DONE`). 남은 일은 Mac 세션의 반영(`docs/research/INDEX.md`, 원고, 기존 GPU 17 cell 두 모형 사후 계산)과 비용 비 hi FAIL 서술에 대한 사용자 결정이다. 지시 없이 새 GPU 측정은 하지 않는다.
