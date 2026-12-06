@@ -30,3 +30,5 @@ STATE: MEASURING driver 실행 중 (필수 40 + 추가 30 lifecycle)
 DRIVER_PID: 679099
 - 2026-12-06 19:47 UTC (12/07 04:47 KST) | 호출 2 | driver(pid 679099) 종료 확인: 70/70 lifecycle rc=0, 재실행 0(`retry_*.txt` 비어 있음). 판정 자동 commit 확인 — 필수 `8e60b86`(17:48 UTC, `experiments/gpu/g11r/result/verdict_required.json`), 추가 `2435a9b`(19:44 UTC, `verdict_extra.json`), 둘 다 judge rc=0, `origin/gpu-a6000` push 확인 | 다음: 보고 표(§3.8, `docs/research/gpu/G11R_CTXGROW_RESULT.md`), GTASK30, `GPU_INDEX.md`
 STATE: JUDGED 두 판정 commit 확인, 다음 보고 표·GTASK30·GPU_INDEX
+- 2026-12-06 20:05 UTC (12/07 05:05 KST) | 호출 2 | 보고 표 집계 script `experiments/gpu/g11r/report_cg.py`(post_hoc 표 조립, 판정 재계산 없음; 관측 합계가 판정 JSON과 같은지 assert) 실행 → `experiments/gpu/g11r/result/report_cg.json`, `docs/research/gpu/G11R_CTXGROW_{CELLS,TURNS,REPLICATES}.csv` | 발견: 추가 묶음 판정의 작업 C 값이 POOL+GRID(r0–4) 호출 수를 BASE(r0–9)와 나눠 0.53이 됨(판정 script 결함, 판정은 고치지 않음) → 같은 replicate로 맞춘 사후 재계산 `부분`(필수 묶음 판정과 같음) | 다음: `G11R_CTXGROW_RESULT.md`, GTASK30, `GPU_INDEX.md`
+STATE: REPORTING 표 집계 완료, 다음 결과 문서·GTASK30·GPU_INDEX
