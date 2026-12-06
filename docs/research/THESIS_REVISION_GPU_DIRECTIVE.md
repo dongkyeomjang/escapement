@@ -63,7 +63,9 @@ G-10에서 알려진 것(이번 사전 예측에 적는다): 긴 prefix 위 pref
 
 ### 2.2 무인 실행 (사용자가 세션을 떠나도 끝까지 가는 방식)
 
-사용자가 시작 지시에서 "무인으로 진행"이라고 하면 아래를 따른다. 사용자는 세션에 없고 질문에 답할 수 없다고 가정한다.
+사용자가 시작 지시에서 "무인으로 진행"이라고 하거나, `tools/unattended_agent.sh`(supervisor)가 [G11_UNATTENDED_PROMPT.md](G11_UNATTENDED_PROMPT.md)로 호출하면 아래를 따른다. 사용자는 세션에 없고 질문에 답할 수 없다고 가정한다.
+
+**supervisor 방식**: 터미널 세션을 살려 두지 않는다. supervisor가 분리된 process로 돌면서 headless CLI를 상태 파일이 `DONE`·`STOPPED`가 될 때까지 반복 호출한다. 각 호출은 빈 문맥에서 시작하므로 **상태는 상태 파일과 git 이력에만 둔다.** 호출 하나가 죽어도(API 오류, 문맥 한도, process 종료) 다음 호출이 상태 파일을 읽고 이어받는다. 측정 driver가 도는 동안에는 supervisor가 CLI를 부르지 않고 기다린다.
 
 **결정은 규칙으로 한다.** 이 지시문이 규칙을 준 곳(Δ 조정 §3.3, N 선택 §3.4, 범위 축소 §3.5, DIRECT 대체 §3.7)은 그 규칙대로 정하고 근거를 선등록에 적는다. 질문하려고 멈추지 않는다.
 
@@ -75,11 +77,11 @@ G-10에서 알려진 것(이번 사전 예측에 적는다): 긴 prefix 위 pref
 - preemption이 구조적으로 불가한 용량을 만들 수 없음, 또는 규칙으로 정할 수 없는 설계 선택
 - 연구 원칙을 어겨야만 진행되는 상황(선등록 없이 측정, 기준 완화 등)
 
-**상태 파일**: `docs/research/gpu/G11_STATUS.md`에 단계마다 한 줄씩 덧붙인다(시각 UTC·KST, 단계, 결과, 다음 단계, 예상 종료 시각). 적어도 다음 시점에 commit·push한다 — merge·parity 뒤, 선등록 commit 뒤(요약 포함), 측정 시작 뒤(예상 종료 시각), 측정·판정 뒤, 표와 GTASK 기록 뒤. 사용자와 Mac 세션은 `git fetch` 후 이 파일만 보고 진행을 안다.
+**상태 파일**: `docs/research/gpu/G11_STATUS.md`에 단계마다 한 줄씩 덧붙인다(시각 UTC·KST, 단계, 결과, 다음 단계, 예상 종료 시각). 그 뒤에 기계가 읽는 줄 `STATE: <PREP|PREREG_DONE|MEASURING|JUDGED|REPORTING|DONE|STOPPED> [설명]`을 덧붙이고, 측정 driver를 띄웠으면 `DRIVER_PID: <pid>` 줄도 덧붙인다(마지막 줄이 현재 값이다). 다음 호출이 이 파일만 읽고 이어받을 수 있도록, 끝난 단계의 산출물 경로와 아직 안 한 일을 적는다. 적어도 다음 시점에 commit·push한다 — merge·parity 뒤, 선등록 commit 뒤(요약 포함), 측정 시작 뒤(예상 종료 시각), 측정·판정 뒤, 표와 GTASK 기록 뒤. 사용자와 Mac 세션은 `git fetch` 후 이 파일만 보고 진행을 안다.
 
 **측정은 세션과 분리된 driver로 돈다.** `experiments/gpu/g10/run_c.sh`와 같은 구조로 만든다 — 순서 파일대로 lifecycle 실행, 규칙에 따른 1회 재실행, 판정 script 1회, 판정 JSON 자동 commit("기계 생성, 해석 전"). `setsid nohup`으로 띄워 Claude 세션이 끊겨도 끝까지 돈다. 필수 묶음과 추가 묶음을 한 driver가 이어서 돌리고, 추가 묶음은 필수 묶음의 판정 commit 뒤에 시작한다. driver와 판정 script는 선등록 commit에 포함하며 측정 중에는 고치지 않는다.
 
-**push**: 원격 push는 사용자가 시작 지시에서 명시적으로 허락한 경우에만 한다(`gpu-a6000` branch만, force 금지, `main`에는 push하지 않는다). 허락이 있으면 driver도 자동 commit 뒤 `git push origin gpu-a6000`을 한다. 허락이 없으면 local commit만 하고 상태 파일에 "push 대기"라고 적는다.
+**push**: 원격 push는 사용자가 시작 지시에서 명시적으로 허락한 경우(supervisor라면 `--allow-push gpu-a6000`으로 띄운 경우)에만 한다(`gpu-a6000` branch만, force 금지, `main`에는 push하지 않는다). 허락이 있으면 driver도 자동 commit 뒤 `git push origin gpu-a6000`을 한다. 허락이 없으면 local commit만 하고 상태 파일에 "push 대기"라고 적는다.
 
 **세션이 살아 있으면** driver가 끝난 뒤 보고 표(§3.8), GTASK 기록, `GPU_INDEX.md` 갱신까지 하고 commit·push한다. 세션이 중간에 죽었으면 driver의 자동 commit까지만 원격에 남고, 해석과 표는 다음 세션이 `G11_STATUS.md`를 읽고 이어서 한다.
 
