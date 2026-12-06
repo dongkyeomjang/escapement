@@ -101,7 +101,20 @@ class SimConfig:
     Turn 0 is not covered -- it is not a re-arrival. A missing key for a turn
     that does occur is an error rather than a silent fall-back to the computed
     time, because a half-pinned series is neither model.
+
+    With ``successor`` set, the first turn of a successor session is a
+    completion-driven arrival too (it starts when its predecessor finishes),
+    so the map must then also carry ``(successor_index, 0)``.
     """
+
+    fixed_arrivals_causal: bool = False
+    """Floor a pinned arrival at the completion that releases it.
+
+    Off (TASK68): the pinned time is used as given, even if the session's
+    previous turn has not finished by then. On: the request arrives at
+    ``max(pinned, finish + client_overhead_s)`` -- a session cannot send its
+    next turn before the previous one returned. Needed when the pinned series
+    comes from a different, faster schedule than the one being simulated."""
 
     dummy_block: bool = False
     """Charge the outer pool one extra slot while the decode batch is short.
@@ -205,11 +218,14 @@ class SimConfig:
                 "at inner granularity"
             )
         if self.fixed_arrivals is not None:
+            followers = ({j for j in self.successor if j is not None}
+                         if self.successor is not None else set())
             for (idx, turn), at in self.fixed_arrivals.items():
-                if turn < 1:
+                if turn < 1 and not (turn == 0 and idx in followers):
                     raise ValueError(
                         f"fixed_arrivals covers turn {turn} of session {idx}; "
-                        "only re-arrivals (turn >= 1) have an arrival to pin"
+                        "only re-arrivals (turn >= 1) and the first turn of a "
+                        "successor session have an arrival to pin"
                     )
                 if at < 0:
                     raise ValueError(f"fixed arrival {at} is negative")
@@ -490,6 +506,16 @@ def simulate(
                     rank.get(p.session_index, p.session_index), p.turn)
         return (p.arrival_s, p.seq)
 
+    def _pinned(key: tuple[int, int], at: float) -> float:
+        if key not in config.fixed_arrivals:
+            raise RuntimeError(
+                f"fixed_arrivals has no entry for session {key[0]} turn {key[1]}"
+            )
+        pinned = config.fixed_arrivals[key]
+        if config.fixed_arrivals_causal:
+            return max(pinned, at + config.client_overhead_s)
+        return pinned
+
     def _finish(r: dict, at: float) -> None:
         pool.release(r["session"])
         records.append(RequestRecord(
@@ -506,24 +532,21 @@ def simulate(
                 and config.successor[r["session_index"]] is not None:
             j = config.successor[r["session_index"]]
             s2 = by_index[j]
+            start = at + config.client_overhead_s
+            if config.fixed_arrivals is not None:
+                start = _pinned((j, 0), at)
             pending.append(_Pending(
                 session=s2.session_id, session_index=j, turn=0,
                 prompt_tokens=_prompt_tokens(s2, 0),
                 generation_tokens=s2.turns[0].generation_tokens,
                 gap_after_s=s2.turns[0].gap_after_s, gap_start_s=at,
-                arrival_s=at + config.client_overhead_s,
-                ready_s=at + config.client_overhead_s, seq=next(counter),
+                arrival_s=start,
+                ready_s=start, seq=next(counter),
             ))
         if nxt < len(sess.turns):
             arrival = at + r["gap_after_s"] + config.client_overhead_s
             if config.fixed_arrivals is not None:
-                key = (r["session_index"], nxt)
-                if key not in config.fixed_arrivals:
-                    raise RuntimeError(
-                        f"fixed_arrivals has no entry for session "
-                        f"{r['session_index']} turn {nxt}"
-                    )
-                arrival = config.fixed_arrivals[key]
+                arrival = _pinned((r["session_index"], nxt), at)
             pending.append(_Pending(
                 session=r["session"], session_index=r["session_index"], turn=nxt,
                 prompt_tokens=_prompt_tokens(sess, nxt),

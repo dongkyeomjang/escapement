@@ -32,3 +32,6 @@ paper/latex/figures/
 
 # 익명화 대상 전체 위치 목록 (tools/anon_export.py --report-only로 재생성, TASK99)
 tools/anon_occurrences.csv
+
+# 공개 trace 원본 (TraceLab v0.0.2, 재배포하지 않는다). 분석 산출물은 docs/research/tracelab/
+/tracelab/
